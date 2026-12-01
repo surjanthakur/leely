@@ -57,7 +57,7 @@ async def log_response_time(request: Request, call_next):
 
 
 # include routes to app
-app.include_router(router=search_routes.router, prefix=f"{settings.API_V1_STR}/agent")
+app.include_router(router=search_routes.router, prefix=f"{settings.API_V1_STR}/topics/")
 
 
 # health check route
