@@ -12,19 +12,24 @@ class Settings(BaseSettings):
         env_file_encoding="utf-8",
         extra="ignore",
     )
-    # app configs
+
+    # project configs
+    APP_NAME: str = "Leely"
     VERSION: str
-    APP_NAME: str
-    ENVIRONMENT: str
-    LOG_LEVEL: str
-    API_V1_STR: str
-    FRONTEND_ORIGIN: str
-    FRONTEND_HOST: str
-    BACKEND_HOST: str
+    APP_ENVIRONMENT: str
+    API_V2_PATH: str
 
-    # platform keys configs
+    #cors configs
+    FRONTEND_ORIGIN: str = "http://localhost:5173"
+    FRONTEND_HOSTNAME: str
+    BACKEND_HOSTNAME: str
+
+    # logs configs
+    LOG_LEVEL: str = "DEBUG"
+    PRODUCTION_SENTRY_URL: str
+
+    # tavily configs
     TRAVILY_API_KEY: str
-    SENTRY_URL: str | None = None
 
 
-settings = Settings()
+project_env_settings = Settings()

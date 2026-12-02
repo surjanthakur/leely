@@ -6,9 +6,8 @@ from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 
-from .core import get_logger, settings, setup_logging
+from .core import get_logger, project_env_settings, setup_logging
 from .core.errors import register_leely_exception_handlers
-from .routes import search_routes
 from .utils.rate_limiter import rate_limiter
 
 logger = get_logger(__name__)
@@ -17,34 +16,39 @@ setup_logging()
 
 
 app = FastAPI(
-    title=settings.APP_NAME,
-    version=settings.VERSION,
+    title=project_env_settings.APP_NAME,
+    version=project_env_settings.VERSION,
     description="API for LeelyAgent.",
-    docs_url="/docs" if settings.ENVIRONMENT != "production" else None,
-    redoc_url="/redoc" if settings.ENVIRONMENT != "production" else None,
-    openapi_url=f"{settings.API_V1_STR}/openapi.json",
+    docs_url="/docs" if project_env_settings.APP_ENVIRONMENT != "production" else None,
+    redoc_url="/redoc"
+    if project_env_settings.APP_ENVIRONMENT != "production"
+    else None,
+    openapi_url=f"{project_env_settings.API_V2_PATH}/openapi.json",
 )
 
 
 app.state.limiter = rate_limiter
-
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 register_leely_exception_handlers(app)
+normalized_allowed_origins: list[str] = [project_env_settings.FRONTEND_ORIGIN.strip()]
 
 
 # CORS middleware
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[settings.FRONTEND_ORIGIN.rstrip("/")],
+    allow_origins=normalized_allowed_origins,
     allow_credentials=True,
-    allow_methods=["POST"],
+    allow_methods=["POST ,GET"],
     allow_headers=["*"],
 )
 
 
 app.add_middleware(
     TrustedHostMiddleware,
-    allowed_hosts=[settings.FRONTEND_HOST, settings.BACKEND_HOST],
+    allowed_hosts=[
+        project_env_settings.BACKEND_HOSTNAME,
+        project_env_settings.FRONTEND_HOSTNAME,
+    ],
 )
 
 
@@ -54,12 +58,10 @@ async def log_response_time(request: Request, call_next):
     start_time = perf_counter()
     response = await call_next(request)
     process_time = perf_counter() - start_time
-    logger.info(f"Request: {request.url.path} completed in {process_time:.4f} seconds.")
+    logger.info(
+        f"Request: {request.url.path} [{request.base_url}] completed in {process_time:.4f} seconds."
+    )
     return response
-
-
-# include routes to app
-app.include_router(router=search_routes.router, prefix=f"{settings.API_V1_STR}")
 
 
 # health check route
