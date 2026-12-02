@@ -1,0 +1,86 @@
+import asyncio
+
+from groq import (
+    APIConnectionError,
+    APIStatusError,
+    APITimeoutError,
+    AuthenticationError,
+    RateLimitError,
+)
+from langchain_core.messages import (
+    AIMessage,
+    HumanMessage,
+    SystemMessage,
+)
+from langchain_groq import ChatGroq
+
+from ..errors import LeelyBaseError, LeelyErrorCodes
+
+
+class LlmModelProvider:
+    def __init__(
+        self,
+        api_key: str,
+        model_name: str,
+        temperature: float,
+        system_prompt: str,
+    ) -> None:
+
+        self.system_prompt = system_prompt
+
+        # Initialize model once
+        self.init_model = ChatGroq(
+            api_key=api_key,
+            model=model_name,
+            name="leely",
+            temperature=temperature,
+        )
+
+    async def get_llm_response(
+        self,
+        user_query: str,
+    ) -> AIMessage:
+
+        messages = [
+            SystemMessage(content=self.system_prompt),
+            HumanMessage(content=user_query),
+        ]
+
+        try:
+            response = await asyncio.create_task(self.init_model.ainvoke(messages))
+            return response
+
+        except AuthenticationError as exc:
+            raise LeelyBaseError(
+                error_codes=LeelyErrorCodes.UNAUTHENTICATED,
+                detail="not authenticated to use groq api",
+            ) from exc
+
+        except RateLimitError as exc:
+            raise LeelyBaseError(
+                error_codes=LeelyErrorCodes.RATE_LIMITED, detail="api max req reached"
+            ) from exc
+
+        except APITimeoutError as exc:
+            raise LeelyBaseError(
+                error_codes=LeelyErrorCodes.TIMEOUT_ERROR, detail="api timeout error."
+            ) from exc
+
+        except APIConnectionError as exc:
+            raise LeelyBaseError(
+                error_codes=LeelyErrorCodes.LLM_PROVIDER_ERROR,
+                detail=f"{exc.message}",
+            ) from exc
+
+        except APIStatusError as exc:
+            raise LeelyBaseError(
+                error_codes=LeelyErrorCodes.LLM_PROVIDER_ERROR,
+                detail=f"{exc.message.title()}",
+                status_code_override=exc.status_code,
+            ) from exc
+
+        except Exception as exc:
+            raise LeelyBaseError(
+                error_codes=LeelyErrorCodes.LLM_PROVIDER_ERROR,
+                detail="unexpected error",
+            ) from exc

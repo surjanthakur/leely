@@ -7,9 +7,12 @@ requires-python = ">=3.11"
 dependencies = [
     "fastapi[standard]>=0.141.1",
     "greenlet>=3.2.4",
+    "groq>=1.7.0",
     "httpx>=0.28.1",
     "httpx2>=2.13.1",
     "itsdangerous>=2.2.0",
+    "langchain-groq>=1.2.1",
+    "langgraph>=1.2.25",
     "pathlib>=1.0.1",
     "pydantic>=2.12.5,<2.13.0",
     "pytest>=9.1.1",

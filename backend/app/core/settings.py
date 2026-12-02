@@ -1,4 +1,5 @@
 from pathlib import Path
+from xxlimited import Str
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -19,7 +20,7 @@ class Settings(BaseSettings):
     APP_ENVIRONMENT: str
     API_V2_PATH: str
 
-    #cors configs
+    # cors configs
     FRONTEND_ORIGIN: str = "http://localhost:5173"
     FRONTEND_HOSTNAME: str
     BACKEND_HOSTNAME: str
@@ -30,6 +31,9 @@ class Settings(BaseSettings):
 
     # tavily configs
     TRAVILY_API_KEY: str
+
+    # llm configs
+    GROQ_API_KEY: Str
 
 
 project_env_settings = Settings()

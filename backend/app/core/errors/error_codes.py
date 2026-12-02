@@ -57,6 +57,7 @@ class LeelyErrorCodes(Enum):
     # Rate Limiting / Quotas (429 / 402)
     # --------------------------------------------------------------------------
     RATE_LIMITED = ("RATE_LIMITED", 429)
+    TIMEOUT_ERROR = ("API_TIMEOUT_ERROR" , 408)
 
     # --------------------------------------------------------------------------
     # Connector / Credential Errors (400-range)
