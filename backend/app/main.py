@@ -6,6 +6,7 @@ from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 
+from .core.errors import LeelyBaseException
 from .core.logginig import get_logger, setup_logging
 from .core.settings import settings
 from .routes import search_routes
@@ -29,6 +30,7 @@ app = FastAPI(
 app.state.limiter = rate_limiter
 
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
+app.add_exception_handler(handler=LeelyBaseException)
 
 # CORS middleware
 app.add_middleware(
@@ -57,7 +59,7 @@ async def log_response_time(request: Request, call_next):
 
 
 # include routes to app
-app.include_router(router=search_routes.router, prefix=f"{settings.API_V1_STR}/topics/")
+app.include_router(router=search_routes.router, prefix=f"{settings.API_V1_STR}")
 
 
 # health check route
