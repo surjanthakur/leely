@@ -1,7 +1,7 @@
 from tavily import AsyncTavilyClient
 
-from ..schema import SearchRequest
-from .settings import settings
+from ...schema import SearchRequest
+from ..settings import settings
 
 tavily_client = AsyncTavilyClient(api_key=settings.TRAVILY_API_KEY)
 
@@ -25,7 +25,7 @@ class TavilySearchApiProvider:
         result = await tavily_client.search(
             query=req_data.user_query,
             search_depth=req_data.search_depth,
-            max_results=req_data.max_results ,
+            max_results=req_data.max_results,
             include_domains=req_data.include_domains,
             include_domains_mode="prefer",
             exclude_domains=EXCLUDED_DOMAINS,
