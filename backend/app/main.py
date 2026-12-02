@@ -6,9 +6,8 @@ from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 
+from .core import get_logger, settings, setup_logging
 from .core.errors import register_leely_exception_handlers
-from .core.logginig import get_logger, setup_logging
-from .core.settings import settings
 from .routes import search_routes
 from .utils.rate_limiter import rate_limiter
 
