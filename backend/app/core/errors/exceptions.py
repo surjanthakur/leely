@@ -37,9 +37,19 @@ def _log_leely_error(exc: LeelyBaseError):
     status_code = exc.status_code
 
     if status_code >= 500:
-        logger.error("LeelyError %s: %s", exc.error_codes.error_code, detail)
+        logger.error(
+            "LeelyError %s: %s",
+            exc.error_codes.error_code,
+            detail,
+            exc_info=exc.extra if exc.extra else {},
+        )
     elif status_code >= 400:
-        logger.warning("LeelyError %s: %s", exc.error_codes.error_code, detail)
+        logger.warning(
+            "LeelyError %s: %s",
+            exc.error_codes.error_code,
+            detail,
+            exc_info=exc.extra if exc.extra else {},
+        )
 
 
 def _leely_error_to_json_response(exc: LeelyBaseError) -> JSONResponse:

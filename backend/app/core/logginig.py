@@ -1,15 +1,12 @@
 import logging
 import logging.config
 
-import sentry_sdk
-from sentry_sdk.integrations.logging import LoggingIntegration
-
-from .settings import settings
+from .settings import project_env_settings
 
 
 def setup_logging() -> None:
     """Configure application logs for local development and production."""
-    log_level = (settings.LOG_LEVEL or "INFO").upper()
+    log_level = (project_env_settings.LOG_LEVEL or "INFO").upper()
 
     logging.config.dictConfig(
         {
@@ -44,17 +41,6 @@ def setup_logging() -> None:
             },
             "root": {"level": log_level, "handlers": ["console", "file"]},
         }
-    )
-
-    sentry_sdk.init(
-        dsn=settings.SENTRY_URL or None,
-        environment=settings.ENVIRONMENT,
-        release=f"{settings.APP_NAME}@{settings.VERSION}",
-        integrations=[
-            LoggingIntegration(level=logging.INFO, event_level=logging.ERROR)
-        ],
-        send_default_pii=True,
-        enable_logs=True,
     )
 
 
