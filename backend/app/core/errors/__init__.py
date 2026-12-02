@@ -1,1 +1,1 @@
-from .exceptions import LeelyBaseException
+from .exceptions import LeelyBaseError, register_leely_exception_handlers

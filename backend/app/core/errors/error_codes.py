@@ -94,7 +94,8 @@ class LeelyErrorCodes(Enum):
                 return member_tuple
             return cls.INTERNAL_ERROR
 
-    def structure_detail(self, message: str | None = None) -> dict[str, str]:
+
+    def structure_detail(self, detail: str | None = None) -> dict[str, str]:
         """Build a structured error detail dict.
 
         Returns a dict like:
@@ -105,7 +106,7 @@ class LeelyErrorCodes(Enum):
         return {
             "status_code": self.http_status_code,
             "error_code": self.error_code,
-            "detail": message or self.error_code,
+            "detail": detail or self.error_code,
         }
 
 
