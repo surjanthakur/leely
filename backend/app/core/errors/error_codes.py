@@ -72,27 +72,41 @@ class LeelyErrorCodes(Enum):
     SERVICE_UNAVAILABLE = ("SERVICE_UNAVAILABLE", 503)
     LLM_PROVIDER_ERROR = ("LLM_PROVIDER_ERROR", 502)
 
-    def __init__(self, code: str, status_code: int) -> None:
-        self.code = code
-        self.status_code = status_code
+    def __init__(self, error_code: str, http_status_code: int) -> None:
+        self.error_code = error_code
+        self.http_status_code = http_status_code
 
     @classmethod
-    def for_status_code(cls, status_code: int) -> "LeelyErrorCodes":
-        """A stable code vocabulary (code:str , status_code:int) for client machine"""
-        get_status = _CODE_FOR_STATUS.get(status_code)
+    def standardaized_status_code(cls, http_status_code: int) -> "LeelyErrorCodes":
+        """return a standardaized application error code contain (error_code:str = INTERNAL_ERROR , http_status_code:int = 500)"""
+        get_status = _CODE_FOR_STATUS.get(http_status_code)
         if get_status is not None:
             return get_status
-        return cls.INTERNAL_ERROR if status_code >= 500 else cls.BAD_REQUEST
+        return cls.INTERNAL_ERROR if http_status_code >= 500 else cls.BAD_REQUEST
 
     @classmethod
-    def for_readable_code(cls, code: str) -> "LeelyBaseException":
-        """each member is a tuple in class (code:str , http_status_code:int).\n
+    def standardaized_error_code(cls, code: str) -> "LeelyBaseException":
+        """each member is a tuple in class (error_code:str , http_status_code:int).\n
         them member who's string code is 'code:str'\n
         return INTERNAL_ERROR when none matches"""
-        for member in cls:
-            if member.code == code:
-                return member
+        for member_tuple in cls:
+            if member_tuple.error_code == code:
+                return member_tuple
             return cls.INTERNAL_ERROR
+
+    def structure_detail(self, message: str | None = None) -> dict[str, str]:
+        """Build a structured error detail dict.
+
+        Returns a dict like:
+            {"status_code":401 , "error_code": "UNAUTHENTICATED", "detail": "Token expired"}
+
+        If no message is supplied, the error code itself is used as the detail.
+        """
+        return {
+            "status_code": self.http_status_code,
+            "error_code": self.error_code,
+            "detail": message or self.error_code,
+        }
 
 
 _CODE_FOR_STATUS: dict[int, LeelyErrorCodes] = {
