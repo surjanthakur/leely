@@ -34,6 +34,7 @@ class LlmModelProvider:
             model=model_name,
             name="leely",
             temperature=temperature,
+            timeout=30.4,
         )
 
     async def get_llm_response(

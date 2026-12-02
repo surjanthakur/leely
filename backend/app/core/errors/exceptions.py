@@ -72,7 +72,7 @@ def register_leely_exception_handlers(app: FastAPI) -> None:
     """
 
     @app.exception_handler(LeelyBaseError)
-    async def _handle_onyx_error(
+    async def _handle_leely_error(
         request: Request,  # noqa: ARG001
         exc: LeelyBaseError,
     ) -> JSONResponse:
