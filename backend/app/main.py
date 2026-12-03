@@ -81,5 +81,11 @@ def health_checks_route(request: Request):  # noqa: ARG001
     return {"status": "ok"}
 
 
-if __name__ == "main.py":
-    uvicorn.run(app=app, host="localhost")
+if __name__ == "__main__":
+    logger.info(
+        "Starting leely Backend on http://%s:%s/",
+        project_env_settings.APP_HOST,
+        str(project_env_settings.APP_PORT),
+    )
+
+    uvicorn.run(app, host=project_env_settings.APP_HOST, port=project_env_settings.APP_PORT)

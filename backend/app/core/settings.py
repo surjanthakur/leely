@@ -18,6 +18,8 @@ class Settings(BaseSettings):
     VERSION: str
     APP_ENVIRONMENT: str
     API_V2_PATH: str
+    APP_HOST: str
+    APP_PORT: str
 
     # cors configs
     FRONTEND_ORIGIN: str = "http://localhost:5173"
@@ -32,9 +34,9 @@ class Settings(BaseSettings):
     TRAVILY_API_KEY: str
 
     # llm configs
-    GROQ_API_KEY:str
-    MODEL_NAME:str
-    LLM_TEMPERATURE:float
+    GROQ_API_KEY: str
+    MODEL_NAME: str
+    LLM_TEMPERATURE: float
 
 
 project_env_settings = Settings()
