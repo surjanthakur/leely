@@ -14,6 +14,7 @@ from .core import (
     register_leely_exception_handlers,
     setup_logging,
 )
+from .routes import search_router
 from .utils.rate_limiter import rate_limiter
 
 logger = get_logger(__name__)
@@ -68,6 +69,9 @@ async def log_response_time(request: Request, call_next):
         f"Request: {request.url.path} [{request.base_url}] completed in {process_time:.4f} seconds."
     )
     return response
+
+
+app.include_router(router=search_router)
 
 
 # health check route
