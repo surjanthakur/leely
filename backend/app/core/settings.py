@@ -34,6 +34,8 @@ class Settings(BaseSettings):
 
     # llm configs
     GROQ_API_KEY: Str
+    MODEL_NAME:str
+    LLM_TEMPERATURE:float
 
 
 project_env_settings = Settings()

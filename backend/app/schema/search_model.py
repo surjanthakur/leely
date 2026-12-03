@@ -13,10 +13,14 @@ class SearchRequest(BaseModel):
     search_depth: Literal["advanced", "basic", "fast", "ultra-fast"] = Field(
         default="fast", title="dept of search result"
     )
-    include_domains: list[str] = Field(default=["x.com" , "reddit.com" , "medium.com"], min_length=1)
+    include_domains: list[str] = Field(
+        default=["x.com", "reddit.com", "medium.com"], min_length=1
+    )
 
 
 class SearchResponse(BaseModel):
-    found_resources: list[dict] = Field(
-        description="Resources discovered by searching the query on the web."
-    )
+    title: str = Field(..., min_length=1, max_length=100)
+    website_link: str = Field(..., min_length=1)
+    score: float = Field(..., gt=0)
+    category: str = Field(..., min_length=1, max_length=50)
+    about: str = Field(..., min_length=1, max_length=500)

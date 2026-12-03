@@ -1,10 +1,6 @@
 from tavily import AsyncTavilyClient
 
-from ...schema import SearchRequest
-from ..settings import settings
-
-tavily_client = AsyncTavilyClient(api_key=settings.TRAVILY_API_KEY)
-
+from ...schema import SearchRequest, SearchResponse
 
 EXCLUDED_DOMAINS = [
     "youtube.com",
@@ -19,11 +15,15 @@ class TavilySearchApiProvider:
     """
 
     def __init__(self, api_key: str) -> None:
-        pass
+        self._tavily_client = AsyncTavilyClient(api_key=api_key)
 
-    async def get_resources(req_data: SearchRequest):
-        result = await tavily_client.search(
-            query=req_data.user_query,
+    async def get_resources(
+        self,
+        query: str,
+        req_data: SearchRequest,
+    ):
+        results = await self._tavily_client.search(
+            query=req_data.user_query if req_data.user_query else query,
             search_depth=req_data.search_depth,
             max_results=req_data.max_results,
             include_domains=req_data.include_domains,
@@ -33,4 +33,9 @@ class TavilySearchApiProvider:
             include_raw_content=False,
             language="en",
         )
-        return result
+        return SearchResponse(
+            title=results.get("results").get("title"),
+            website_link=results.get("results").get("url"),
+            score=results.get("results").get("score"),
+            about=results.get("answer"),
+        )
