@@ -26,12 +26,12 @@ class LlmModelProvider:
         system_prompt: str,
     ) -> None:
 
-        self.system_prompt = system_prompt
+        self._system_prompt = system_prompt
 
         # Initialize model once
-        self.init_model = ChatGroq(
+        self._init_model = ChatGroq(
             api_key=api_key,
-            model=model_name,
+            model=model_name or "openai/gpt-oss-20b",
             name="leely",
             temperature=temperature,
             timeout=30.4,
@@ -43,12 +43,12 @@ class LlmModelProvider:
     ) -> AIMessage:
 
         messages = [
-            SystemMessage(content=self.system_prompt),
+            SystemMessage(content=self._system_prompt),
             HumanMessage(content=user_query),
         ]
 
         try:
-            response = await asyncio.create_task(self.init_model.ainvoke(messages))
+            response = await asyncio.create_task(self._init_model.ainvoke(messages))
             return response
 
         except AuthenticationError as exc:
