@@ -15,6 +15,7 @@ from langchain_core.messages import (
 from langchain_groq import ChatGroq
 
 from ..errors import LeelyBaseError, LeelyErrorCodes
+from .system_prompt import SYSTEM_PROMPT
 
 
 class LlmModelProvider:
@@ -23,10 +24,9 @@ class LlmModelProvider:
         api_key: str,
         model_name: str,
         temperature: float,
-        system_prompt: str,
     ) -> None:
 
-        self._system_prompt = system_prompt
+        self._system_prompt = SYSTEM_PROMPT
 
         # Initialize model once
         self._init_model = ChatGroq(
