@@ -6,7 +6,7 @@ from ..core.errors import LeelyBaseError, LeelyErrorCodes
 from ..schema import SearchRequest, SearchResponse
 
 
-def _json_structure_resource(req_data: str):
+def _json_queries_parser(req_data: str):
     try:
         result: list[str] = json.loads(req_data, object_hook=list[str])
 
@@ -53,5 +53,5 @@ async def search_resources_service(req_data: SearchRequest) -> list[SearchRespon
             error_codes=LeelyErrorCodes.QUERY_REJECTED, detail="can't get llm response"
         )
 
-    result = _json_structure_resource(response)
+    result = _json_queries_parser(response)
     return result
