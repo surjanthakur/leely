@@ -1,8 +1,22 @@
 import asyncio
+import json
 
 from ..core import LlmModelProvider, TavilySearchApiProvider, project_env_settings
 from ..core.errors import LeelyBaseError, LeelyErrorCodes
 from ..schema import SearchRequest, SearchResponse
+
+
+def _json_structure_resource(req_data: str):
+    try:
+        result: list[str] = json.loads(req_data, object_hook=list[str])
+
+    except ValueError:
+        raise LeelyBaseError(
+            error_codes=LeelyErrorCodes.INVALID_INPUT,
+            detail="the JSON object must be str, bytes or bytearray,",
+        )
+
+    return result
 
 
 async def _parallel_query_execution(
@@ -31,7 +45,6 @@ async def search_resources_service(req_data: SearchRequest) -> list[SearchRespon
         api_key=project_env_settings.GROQ_API_KEY,
         model_name=project_env_settings.MODEL_NAME,
         temperature=project_env_settings.LLM_TEMPERATURE,
-        system_prompt="",
     )
 
     response = await llm.get_llm_response(req_data.user_query)
@@ -39,4 +52,6 @@ async def search_resources_service(req_data: SearchRequest) -> list[SearchRespon
         raise LeelyBaseError(
             error_codes=LeelyErrorCodes.QUERY_REJECTED, detail="can't get llm response"
         )
-    return response
+
+    result = _json_structure_resource(response)
+    return result
