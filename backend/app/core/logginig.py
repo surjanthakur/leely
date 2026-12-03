@@ -10,7 +10,7 @@ def setup_logging() -> None:
 
     logging.config.dictConfig(
         {
-            "version": 2,
+            "version": 1,
             "disable_existing_loggers": False,
             "formatters": {
                 "default": {

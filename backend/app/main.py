@@ -1,13 +1,19 @@
 from time import perf_counter
 
+import uvicorn
 from fastapi import FastAPI, Request, status
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.middleware.trustedhost import TrustedHostMiddleware
+
+# from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 
-from .core import get_logger, project_env_settings, setup_logging
-from .core.errors import register_leely_exception_handlers
+from .core import (
+    get_logger,
+    project_env_settings,
+    register_leely_exception_handlers,
+    setup_logging,
+)
 from .utils.rate_limiter import rate_limiter
 
 logger = get_logger(__name__)
@@ -69,3 +75,7 @@ async def log_response_time(request: Request, call_next):
 @rate_limiter.limit("10/minute")
 def health_checks_route(request: Request):  # noqa: ARG001
     return {"status": "ok"}
+
+
+if __name__ == "main.py":
+    uvicorn.run(app=app, host="localhost")
