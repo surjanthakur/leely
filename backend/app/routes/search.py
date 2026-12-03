@@ -1,16 +1,19 @@
-from fastapi import APIRouter, Request, status
+from fastapi import APIRouter, status
 
+from ..core import project_env_settings
 from ..core.errors import LeelyBaseError, LeelyErrorCodes
 from ..schema import SearchRequest
+from ..services import search_resources_service
 
-router = APIRouter()
+router = APIRouter(prefix=f"{project_env_settings.API_V2_PATH}")
 
 
-@router.post("/search/by{user_id}", status_code=status.HTTP_200_OK, name="search route")
-async def search_resources(user_id: str, req_data: SearchRequest, req: Request):
-    if not user_id:
+@router.post("/search", status_code=status.HTTP_200_OK, name="search route")
+async def search_resources(req_data: SearchRequest):
+    if not req_data.user_query:
         raise LeelyBaseError(
             error_codes=LeelyErrorCodes.VALIDATION_ERROR,
-            detail="user id not found",
-            extra={"path": req.url.path, "base_url": req.base_url},
+            detail="invalid input field user_query.",
         )
+    response = await search_resources_service(req_data)
+    return response

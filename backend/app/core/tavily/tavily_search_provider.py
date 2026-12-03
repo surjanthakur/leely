@@ -1,12 +1,14 @@
 from tavily import AsyncTavilyClient
 
-from ...schema import SearchRequest, SearchResponse
+from ...schema import SearchRequest
 
-EXCLUDED_DOMAINS = [
+EXCLUDE_DOMAINS = [
     "youtube.com",
     "instagram.com",
     "tiktok.com",
 ]
+
+INCLUDE_DOMAINS = ["reddit.com" , "x.com" , "medium.com" ,"scholar.google.com" , "www.reddit.com" , "thehackernews.com"]
 
 
 class TavilySearchApiProvider:
@@ -23,19 +25,14 @@ class TavilySearchApiProvider:
         req_data: SearchRequest,
     ):
         results = await self._tavily_client.search(
-            query=req_data.user_query if req_data.user_query else query,
-            search_depth=req_data.search_depth,
-            max_results=req_data.max_results,
-            include_domains=req_data.include_domains,
+            query=query or req_data.user_query,
+            search_depth=req_data.search_depth or "ultra-fast",
+            max_results=req_data.max_results or 1,
+            include_domains=req_data.include_domains or  INCLUDE_DOMAINS,
             include_domains_mode="prefer",
-            exclude_domains=EXCLUDED_DOMAINS,
+            exclude_domains=EXCLUDE_DOMAINS,
             include_published_date=True,
             include_raw_content=False,
             language="en",
         )
-        return SearchResponse(
-            title=results.get("results").get("title"),
-            website_link=results.get("results").get("url"),
-            score=results.get("results").get("score"),
-            about=results.get("answer"),
-        )
+        return results.get("results")

@@ -49,7 +49,7 @@ class LlmModelProvider:
 
         try:
             response = await asyncio.create_task(self._init_model.ainvoke(messages))
-            return response
+            return response.text()
 
         except AuthenticationError as exc:
             raise LeelyBaseError(

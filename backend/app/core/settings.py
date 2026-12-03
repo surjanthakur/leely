@@ -1,5 +1,4 @@
 from pathlib import Path
-from xxlimited import Str
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -33,7 +32,7 @@ class Settings(BaseSettings):
     TRAVILY_API_KEY: str
 
     # llm configs
-    GROQ_API_KEY: Str
+    GROQ_API_KEY:str
     MODEL_NAME:str
     LLM_TEMPERATURE:float
 

@@ -1,0 +1,1 @@
+from .search_services import search_resources_service

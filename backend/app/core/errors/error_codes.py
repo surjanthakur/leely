@@ -1,6 +1,6 @@
 from enum import Enum
 
-from backend.app.core.errors.exceptions import LeelyBaseException
+from .exceptions import LeelyBaseError
 
 
 class LeelyErrorCodes(Enum):
@@ -86,7 +86,7 @@ class LeelyErrorCodes(Enum):
         return cls.INTERNAL_ERROR if http_status_code >= 500 else cls.BAD_REQUEST
 
     @classmethod
-    def standardaized_error_code(cls, code: str) -> "LeelyBaseException":
+    def standardaized_error_code(cls, code: str) -> "LeelyBaseError":
         """each member is a tuple in class (error_code:str , http_status_code:int).\n
         them member who's string code is 'code:str'\n
         return INTERNAL_ERROR when none matches"""
