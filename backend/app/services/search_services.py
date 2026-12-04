@@ -13,10 +13,9 @@ logger = logging.getLogger(__name__)
 def _json_queries_parser(req_data: str) -> ParsedQueriesValidation:
     try:
         parsed_queries = json.loads(req_data)
-        logger.log(
-            level="INFO",
+        logger.info(
             msg="parsed json structured queries",
-            exc_info={
+            extra={
                 "structured_query_obj": ParsedQueriesValidation(queries=parsed_queries)
             },
         )
@@ -42,6 +41,10 @@ async def _parallel_queries_execution(
         ],
         return_exceptions=True,
     )
+    logger.info(
+        msg="got asyncio.gather() parallel query execution of awaitable coroutine func's results from tavily search api.",
+        extra={"taily_result_resources": results},
+    )
     return results
 
 
@@ -53,14 +56,19 @@ async def search_resources_service(req_data: SearchRequest) -> Any:
         temperature=project_env_settings.LLM_TEMPERATURE,
     )
 
-    response = await llm.get_llm_response(req_data.user_query)
+    llm_response = await llm.get_llm_response(req_data.user_query)
 
-    if not response:
+    if not llm_response or llm_response is None:
         raise LeelyBaseError(
             error_codes=LeelyErrorCodes.QUERY_REJECTED, detail="can't get llm response"
         )
 
-    parsed_queries = _json_queries_parser(response)
+    logger.info(
+        msg=f"llm generated response for original query:{req_data.user_query}.",
+        extra={"llm_queries": llm_response},
+    )
+
+    parsed_queries = _json_queries_parser(llm_response)
 
     tavily_search_api = TavilySearchApiProvider(
         api_key=project_env_settings.TRAVILY_API_KEY
