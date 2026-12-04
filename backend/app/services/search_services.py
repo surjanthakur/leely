@@ -12,9 +12,14 @@ logger = logging.getLogger(__name__)
 
 def _json_queries_parser(req_data: str) -> ParsedQueriesValidation:
     try:
-        logger.info("executing json parser func")
         parsed_queries = json.loads(req_data)
-
+        logger.log(
+            level="INFO",
+            msg="parsed json structured queries",
+            exc_info={
+                "structured_query_obj": ParsedQueriesValidation(queries=parsed_queries)
+            },
+        )
         return ParsedQueriesValidation(queries=parsed_queries)
 
     except ValueError:
@@ -29,7 +34,6 @@ async def _parallel_queries_execution(
     tavily_search_api: TavilySearchApiProvider,
     req_data: SearchRequest,
 ):
-    logger.info("Calling asyncio gather")
 
     results = await asyncio.gather(
         *[
@@ -42,14 +46,12 @@ async def _parallel_queries_execution(
 
 
 async def search_resources_service(req_data: SearchRequest) -> Any:
-    logger.info("creating llm model object")
 
     llm = LlmModelProvider(
         api_key=project_env_settings.GROQ_API_KEY,
         model_name=project_env_settings.MODEL_NAME,
         temperature=project_env_settings.LLM_TEMPERATURE,
     )
-    logger.info("calling for llm response")
 
     response = await llm.get_llm_response(req_data.user_query)
 
@@ -57,24 +59,15 @@ async def search_resources_service(req_data: SearchRequest) -> Any:
         raise LeelyBaseError(
             error_codes=LeelyErrorCodes.QUERY_REJECTED, detail="can't get llm response"
         )
-    logger.info("llm returned response successfully")
 
     parsed_queries = _json_queries_parser(response)
-
-    logger.info("json parser returned successfully")
-
-    logger.info("creating tavily class object")
 
     tavily_search_api = TavilySearchApiProvider(
         api_key=project_env_settings.TRAVILY_API_KEY
     )
 
-    logger.info("executing parallel queries")
-
     results = await _parallel_queries_execution(
         parsed_queries, tavily_search_api, req_data
     )
-
-    logger.info("get resources successfully")
 
     return results
