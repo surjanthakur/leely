@@ -23,3 +23,8 @@ class SearchResponse(BaseModel):
 
 class ParsedQueriesValidation(BaseModel):
     queries: list[str] = Field(default=[], min_length=1, max_length=10)
+
+
+class UnsortedResourcesResponse(BaseModel):
+    original_query: str = Field(..., min_length=1, max_length=100)
+    unsorted_resources: list[list[dict]] = Field(..., min_length=1)

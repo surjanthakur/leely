@@ -1,1 +1,1 @@
-from .search_model import SearchRequest  ,SearchResponse , ParsedQueriesValidation
+from .search_model import SearchRequest  ,SearchResponse , ParsedQueriesValidation , UnsortedResourcesResponse

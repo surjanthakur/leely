@@ -5,7 +5,7 @@ from typing import Any
 
 from ..core import LlmModelProvider, TavilySearchApiProvider, project_env_settings
 from ..core.errors import LeelyBaseError, LeelyErrorCodes
-from ..schema import ParsedQueriesValidation, SearchRequest
+from ..schema import ParsedQueriesValidation, SearchRequest, UnsortedResourcesResponse
 
 logger = logging.getLogger(__name__)
 
@@ -28,9 +28,9 @@ async def _asyncio_queries_execution(
     optimized_queries: ParsedQueriesValidation,
     tavily_search_api: TavilySearchApiProvider,
     req_data: SearchRequest,
-):
+) -> UnsortedResourcesResponse:
 
-    results = await asyncio.gather(
+    fetched_reosurces = await asyncio.gather(
         *[
             tavily_search_api.get_resources(query, req_data)
             for query in optimized_queries.queries
@@ -38,9 +38,12 @@ async def _asyncio_queries_execution(
         return_exceptions=True,
     )
     logger.info(
-        msg=f"got asyncio.gather() parallel query execution of awaitable coroutine func's results from tavily search api. {results}",
+        msg="got asyncio.gather() parallel query execution of awaitable coroutine func's results from tavily search api",
     )
-    return results
+    return UnsortedResourcesResponse(
+        original_query=req_data.user_query,
+        unsorted_resources=fetched_reosurces,
+    )
 
 
 async def search_resources_service(req_data: SearchRequest) -> Any:
