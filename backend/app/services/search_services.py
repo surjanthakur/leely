@@ -14,13 +14,9 @@ def _json_queries_parser(req_data: str) -> ParsedQueriesValidation:
     try:
         parsed_queries = json.loads(req_data)
         logger.info(
-            msg="parsed json structured queries",
-            extra={
-                "structured_query_obj": ParsedQueriesValidation(queries=parsed_queries)
-            },
+            msg=f"parsed json structured queries: {ParsedQueriesValidation(queries=parsed_queries)}"
         )
         return ParsedQueriesValidation(queries=parsed_queries)
-
     except ValueError:
         raise LeelyBaseError(
             error_codes=LeelyErrorCodes.INVALID_INPUT,
@@ -28,7 +24,7 @@ def _json_queries_parser(req_data: str) -> ParsedQueriesValidation:
         )
 
 
-async def _parallel_queries_execution(
+async def _asyncio_queries_execution(
     optimized_queries: ParsedQueriesValidation,
     tavily_search_api: TavilySearchApiProvider,
     req_data: SearchRequest,
@@ -42,8 +38,7 @@ async def _parallel_queries_execution(
         return_exceptions=True,
     )
     logger.info(
-        msg="got asyncio.gather() parallel query execution of awaitable coroutine func's results from tavily search api.",
-        extra={"taily_result_resources": results},
+        msg=f"got asyncio.gather() parallel query execution of awaitable coroutine func's results from tavily search api. {results}",
     )
     return results
 
@@ -64,8 +59,7 @@ async def search_resources_service(req_data: SearchRequest) -> Any:
         )
 
     logger.info(
-        msg=f"llm generated response for original query:{req_data.user_query}.",
-        extra={"llm_queries": llm_response},
+        msg=f"llm generated response for original query:{req_data.user_query} is => {llm_response}"
     )
 
     parsed_queries = _json_queries_parser(llm_response)
@@ -74,7 +68,7 @@ async def search_resources_service(req_data: SearchRequest) -> Any:
         api_key=project_env_settings.TRAVILY_API_KEY
     )
 
-    results = await _parallel_queries_execution(
+    results = await _asyncio_queries_execution(
         parsed_queries, tavily_search_api, req_data
     )
 
