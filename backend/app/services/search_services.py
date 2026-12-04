@@ -5,12 +5,17 @@ from typing import Any
 
 from ..core import LlmModelProvider, TavilySearchApiProvider, project_env_settings
 from ..core.errors import LeelyBaseError, LeelyErrorCodes
-from ..schema import ParsedQueriesValidation, SearchRequest, UnsortedResourcesResponse
+from ..schema import (
+    ParsedQueriesValidation,
+    SearchRequest,
+    SortedResourcesResposne,
+    UnsortedResourcesResponse,
+)
 
 logger = logging.getLogger(__name__)
 
 
-def _json_queries_parser(req_data: str) -> ParsedQueriesValidation:
+def _llm_queries_parser(req_data: str) -> ParsedQueriesValidation:
     try:
         parsed_queries = json.loads(req_data)
         logger.info(
@@ -24,7 +29,7 @@ def _json_queries_parser(req_data: str) -> ParsedQueriesValidation:
         )
 
 
-async def _asyncio_queries_execution(
+async def _executes_queries_parallely(
     optimized_queries: ParsedQueriesValidation,
     tavily_search_api: TavilySearchApiProvider,
     req_data: SearchRequest,
@@ -46,6 +51,12 @@ async def _asyncio_queries_execution(
     )
 
 
+async def _sort_resources(
+    unsort_resources: UnsortedResourcesResponse,
+) -> SortedResourcesResposne:
+    pass
+
+
 async def search_resources_service(req_data: SearchRequest) -> Any:
 
     llm = LlmModelProvider(
@@ -65,13 +76,13 @@ async def search_resources_service(req_data: SearchRequest) -> Any:
         msg=f"llm generated response for original query:{req_data.user_query} is => {llm_response}"
     )
 
-    parsed_queries = _json_queries_parser(llm_response)
+    parsed_queries = _llm_queries_parser(llm_response)
 
     tavily_search_api = TavilySearchApiProvider(
         api_key=project_env_settings.TRAVILY_API_KEY
     )
 
-    results = await _asyncio_queries_execution(
+    results = await _executes_queries_parallely(
         parsed_queries, tavily_search_api, req_data
     )
 

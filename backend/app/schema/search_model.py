@@ -14,13 +14,6 @@ class SearchRequest(BaseModel):
     )
 
 
-class SearchResponse(BaseModel):
-    title: str = Field(..., min_length=1, max_length=100)
-    website_link: str = Field(..., min_length=1)
-    score: float = Field(..., gt=0)
-    about: str = Field(..., min_length=1, max_length=500)
-
-
 class ParsedQueriesValidation(BaseModel):
     queries: list[str] = Field(default=[], min_length=1, max_length=10)
 
@@ -28,3 +21,8 @@ class ParsedQueriesValidation(BaseModel):
 class UnsortedResourcesResponse(BaseModel):
     original_query: str = Field(..., min_length=1, max_length=100)
     unsorted_resources: list[list[dict]] = Field(..., min_length=1)
+
+
+class SortedResourcesResposne(BaseModel):
+    original_query: str = Field(..., min_length=1, max_length=100)
+    unsorted_resources: list[dict] = Field(..., min_length=1)
