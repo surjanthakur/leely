@@ -72,6 +72,20 @@ async def search_resources_service(search_query: SearchQueryRequest) -> Any:
         search_query_req=search_query,
     )
 
-    for resource_list_of_one_query in all_resources:
-        for resource_dict in resource_list_of_one_query:
-            return resource_dict
+    sorted_resources: list[dict] = []
+
+    for query_results_index, query_results in enumerate(all_resources):
+        if isinstance(query_results, Exception) or not isinstance(query_results, list):
+            raise LeelyBaseError(
+                error_codes=LeelyErrorCodes.BAD_REQUEST,
+                detail=f"search query {query_results_index} failed",
+            )
+
+        sorted_resources.extend(
+            item for item in query_results if isinstance(item, dict)
+        )
+
+        sorted_resources.sort(
+            key=lambda resource: resource.get("score", 0) or 0, reverse=True
+        )
+    return sorted_resources
