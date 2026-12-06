@@ -2,13 +2,18 @@ from fastapi import APIRouter, status
 
 from ..core import project_env_settings
 from ..core.errors import LeelyBaseError, LeelyErrorCodes
-from ..schema import SearchQueryRequest
+from ..schema import SearchQueryRequest, SortedResoursesResponse
 from ..services import search_resources_service
 
 router = APIRouter(prefix=f"{project_env_settings.API_V2_PATH}")
 
 
-@router.post("/search", status_code=status.HTTP_200_OK, name="search route")
+@router.post(
+    "/search",
+    status_code=status.HTTP_200_OK,
+    name="search route",
+    response_model=SortedResoursesResponse,
+)
 async def search_resources(search_query: SearchQueryRequest):
     if not search_query.query:
         raise LeelyBaseError(

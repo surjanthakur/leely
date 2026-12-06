@@ -7,7 +7,9 @@ from ..core import LlmModelProvider, TavilySearchApiProvider, project_env_settin
 from ..core.errors import LeelyBaseError, LeelyErrorCodes
 from ..schema import (
     ParsedQueriesResponse,
+    ResourceResponse,
     SearchQueryRequest,
+    SortedResoursesResponse,
 )
 
 logger = logging.getLogger(__name__)
@@ -46,7 +48,9 @@ async def _executes_queries_parallely(
     return all_queries_resources
 
 
-async def search_resources_service(search_query: SearchQueryRequest) -> Any:
+async def search_resources_service(
+    search_query: SearchQueryRequest,
+) -> SortedResoursesResponse:
 
     llm = LlmModelProvider(
         api_key=project_env_settings.GROQ_API_KEY,
@@ -72,7 +76,7 @@ async def search_resources_service(search_query: SearchQueryRequest) -> Any:
         search_query_req=search_query,
     )
 
-    sorted_resources: list[dict] = []
+    sorted_resources: dict[str, ResourceResponse] = {}
 
     for query_results_index, query_results in enumerate(all_resources):
         if isinstance(query_results, Exception) or not isinstance(query_results, list):
@@ -81,11 +85,23 @@ async def search_resources_service(search_query: SearchQueryRequest) -> Any:
                 detail=f"search query {query_results_index} failed",
             )
 
-        sorted_resources.extend(
-            item for item in query_results if isinstance(item, dict)
-        )
+        for item in query_results:
+            resource = ResourceResponse(
+                title=item["title"],
+                link=item["url"],
+                about=item["content"],
+                score=item["score"],
+                published_in="recent"
+                if not item["published_date"]
+                else item["published_date"],
+            )
+            existing_resource = sorted_resources.get(resource.link)
+            if existing_resource and resource.score > existing_resource.score:
+                sorted_resources[resource.link] = resource
 
-        sorted_resources.sort(
-            key=lambda resource: resource.get("score", 0) or 0, reverse=True
-        )
-    return sorted_resources
+            sorted_resources = sorted(
+                sorted_resources.values(),
+                key=lambda resource: resource.score or 0,
+                reverse=True,
+            )
+    return SortedResoursesResponse(resources=sorted_resources)

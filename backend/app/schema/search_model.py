@@ -1,7 +1,6 @@
 from typing import Literal
 
 from pydantic import BaseModel, Field
-from pydantic_core import Url
 
 
 class SearchQueryRequest(BaseModel):
@@ -14,13 +13,16 @@ class SearchQueryRequest(BaseModel):
 
 
 class ResourceResponse(BaseModel):
-    title:str
-    about:str
-    link:Url
-    score:float
+    title: str
+    link: str
+    about: str
+    score: float
+    published_in: str
 
 
 class ParsedQueriesResponse(BaseModel):
-    queries: list[str] = Field(... , min_length=1, max_length=10)
+    queries: list[str] = Field(..., min_length=1, max_length=10)
 
 
+class SortedResoursesResponse(BaseModel):
+    resources: list[ResourceResponse]

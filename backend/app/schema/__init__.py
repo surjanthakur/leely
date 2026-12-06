@@ -1,1 +1,6 @@
-from .search_model import ParsedQueriesResponse, ResourceResponse, SearchQueryRequest
+from .search_model import (
+    ParsedQueriesResponse,
+    ResourceResponse,
+    SearchQueryRequest,
+    SortedResoursesResponse,
+)
