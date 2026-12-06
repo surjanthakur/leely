@@ -14,6 +14,14 @@ class SearchRequest(BaseModel):
     )
 
 
+class ResourceValidation(BaseModel):
+    title: str
+    website_link: str
+    score: float
+    content: str
+    published_in: str = Field(default="recent")
+
+
 class ParsedQueriesValidation(BaseModel):
     queries: list[str] = Field(default=[], min_length=1, max_length=10)
 
@@ -25,4 +33,4 @@ class UnsortedResourcesResponse(BaseModel):
 
 class SortedResourcesResposne(BaseModel):
     original_query: str = Field(..., min_length=1, max_length=100)
-    unsorted_resources: list[dict] = Field(..., min_length=1)
+    sorted_resources: list[dict] = Field(..., min_length=1)

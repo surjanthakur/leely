@@ -52,7 +52,7 @@ async def _executes_queries_parallely(
 
 
 async def _sort_resources(
-    unsort_resources: UnsortedResourcesResponse,
+    unsorted_resources: UnsortedResourcesResponse,
 ) -> SortedResourcesResposne:
     pass
 
