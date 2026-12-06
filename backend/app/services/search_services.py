@@ -7,6 +7,7 @@ from ..core import LlmModelProvider, TavilySearchApiProvider, project_env_settin
 from ..core.errors import LeelyBaseError, LeelyErrorCodes
 from ..schema import (
     ParsedQueriesValidation,
+    ResourceValidation,
     SearchRequest,
     SortedResourcesResposne,
     UnsortedResourcesResponse,
@@ -54,7 +55,15 @@ async def _executes_queries_parallely(
 async def _sort_resources(
     unsorted_resources: UnsortedResourcesResponse,
 ) -> SortedResourcesResposne:
-    pass
+    for resources_list in unsorted_resources.unsorted_resources:
+        for resource_dict in resources_list:
+            return ResourceValidation(
+                title=resource_dict.get("title"),
+                website_link=resource_dict.get("url"),
+                score=resource_dict.get("score"),
+                content=resource_dict.get("content"),
+                published_in=resource_dict.get("published_date"),
+            )
 
 
 async def search_resources_service(req_data: SearchRequest) -> Any:

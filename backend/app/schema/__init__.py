@@ -1,6 +1,7 @@
 from .search_model import (
-    SearchRequest,
     ParsedQueriesValidation,
-    UnsortedResourcesResponse,
+    ResourceValidation,
+    SearchRequest,
     SortedResourcesResposne,
+    UnsortedResourcesResponse,
 )
