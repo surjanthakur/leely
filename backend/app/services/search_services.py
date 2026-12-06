@@ -6,23 +6,20 @@ from typing import Any
 from ..core import LlmModelProvider, TavilySearchApiProvider, project_env_settings
 from ..core.errors import LeelyBaseError, LeelyErrorCodes
 from ..schema import (
-    ParsedQueriesValidation,
-    ResourceValidation,
-    SearchRequest,
-    SortedResourcesResposne,
-    UnsortedResourcesResponse,
+    ParsedQueriesResponse ,
+    SearchQueryRequest,
 )
 
 logger = logging.getLogger(__name__)
 
 
-def _llm_queries_parser(req_data: str) -> ParsedQueriesValidation:
+def _llm_queries_parser(req_data: str) -> ParsedQueriesResponse:
     try:
         parsed_queries = json.loads(req_data)
         logger.info(
-            msg=f"parsed json structured queries: {ParsedQueriesValidation(queries=parsed_queries)}"
+            msg=f"parsed json structured queries: {ParsedQueriesResponse(queries=parsed_queries)}"
         )
-        return ParsedQueriesValidation(queries=parsed_queries)
+        return ParsedQueriesResponse(queries=parsed_queries)
     except ValueError:
         raise LeelyBaseError(
             error_codes=LeelyErrorCodes.INVALID_INPUT,
@@ -31,10 +28,10 @@ def _llm_queries_parser(req_data: str) -> ParsedQueriesValidation:
 
 
 async def _executes_queries_parallely(
-    optimized_queries: ParsedQueriesValidation,
+    optimized_queries:list[str],
     tavily_search_api: TavilySearchApiProvider,
-    req_data: SearchRequest,
-) -> UnsortedResourcesResponse:
+    original_query:str
+) -> list[Any, BaseException | None]:
 
     fetched_reosurces = await asyncio.gather(
         *[
@@ -46,33 +43,10 @@ async def _executes_queries_parallely(
     logger.info(
         msg="got asyncio.gather() parallel query execution of awaitable coroutine func's results from tavily search api",
     )
-    return UnsortedResourcesResponse(
-        original_query=req_data.user_query,
-        unsorted_resources=fetched_reosurces,
-    )
+    return fetched_reosurces
 
 
-async def _sort_resources(
-    req_data: SearchRequest,
-    unsorted_resources_Data: UnsortedResourcesResponse,
-) -> SortedResourcesResposne:
-    sorted_resources = []
-    for resources_list in unsorted_resources_Data.unsorted_resources:
-        for resource_dict in resources_list:
-            resource = ResourceValidation(
-                title=resource_dict.get("title"),
-                website_link=resource_dict.get("url"),
-                score=resource_dict.get("score"),
-                content=resource_dict.get("content"),
-                published_in=resource_dict.get("published_date"),
-            )
-            sorted_resources.append(resource)
-
-    return SortedResourcesResposne(
-        original_query=req_data.user_query,
-        sorted_resources=resources_list,
-    )
-
+def _sort_resources(resources: list[list[dict]]) -> SortedResourcesResposne:
 
 async def search_resources_service(req_data: SearchRequest) -> Any:
 
@@ -103,6 +77,6 @@ async def search_resources_service(req_data: SearchRequest) -> Any:
         parsed_queries, tavily_search_api, req_data
     )
 
-    sorted_resources = _sort_resources(req_data, results)
+    sorted_resources = _sort_resources(results)
 
     return sorted_resources

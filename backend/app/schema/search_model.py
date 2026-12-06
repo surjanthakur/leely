@@ -1,34 +1,26 @@
 from typing import Literal
 
 from pydantic import BaseModel, Field
+from pydantic_core import Url
 
 
-class SearchRequest(BaseModel):
-    user_query: str = Field(..., min_length=1, max_length=100)
-    max_results: int = Field(default=5, title="results of resources", gt=0, le=10)
+class SearchQueryRequest(BaseModel):
+    query: str = Field(..., min_length=1, max_length=100)
+    max_results: int = Field(default=5, gt=0, le=10)
     search_depth: Literal["advanced", "basic", "fast", "ultra-fast"] = Field(
         default="fast"
     )
-    include_domains: list[str] = Field(
-        default=["x.com", "reddit.com", "medium.com"], min_length=1
-    )
+    include_domains: list[str] = Field(..., min_length=1)
 
 
-class ResourceValidation(BaseModel):
-    title: str
-    website_link: str
-    score: float
-    content: str
-    published_in: str = Field(default="recent")
+class ResourceResponse(BaseModel):
+    title:str
+    about:str
+    link:Url
+    score:float
 
 
-class ParsedQueriesValidation(BaseModel):
-    queries: list[str] = Field(default=[], min_length=1, max_length=10)
+class ParsedQueriesResponse(BaseModel):
+    queries: list[str] = Field(... , min_length=1, max_length=10)
 
 
-class UnsortedResourcesResponse(BaseModel):
-    unsorted_resources: list[list[dict]] = Field(..., min_length=1)
-
-
-class SortedResourcesResposne(BaseModel):
-    sorted_resources: list[ResourceValidation] = Field(..., min_length=1)
