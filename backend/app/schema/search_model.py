@@ -33,4 +33,4 @@ class UnsortedResourcesResponse(BaseModel):
 
 class SortedResourcesResposne(BaseModel):
     original_query: str = Field(..., min_length=1, max_length=100)
-    sorted_resources: list[dict] = Field(..., min_length=1)
+    sorted_resources: list[ResourceValidation] = Field(..., min_length=1)
