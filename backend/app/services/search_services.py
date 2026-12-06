@@ -53,17 +53,25 @@ async def _executes_queries_parallely(
 
 
 async def _sort_resources(
-    unsorted_resources: UnsortedResourcesResponse,
+    req_data: SearchRequest,
+    unsorted_resources_Data: UnsortedResourcesResponse,
 ) -> SortedResourcesResposne:
-    for resources_list in unsorted_resources.unsorted_resources:
+    sorted_resources = []
+    for resources_list in unsorted_resources_Data.unsorted_resources:
         for resource_dict in resources_list:
-            return ResourceValidation(
+            resource = ResourceValidation(
                 title=resource_dict.get("title"),
                 website_link=resource_dict.get("url"),
                 score=resource_dict.get("score"),
                 content=resource_dict.get("content"),
                 published_in=resource_dict.get("published_date"),
             )
+            sorted_resources.append(resource)
+
+    return SortedResourcesResposne(
+        original_query=req_data.user_query,
+        sorted_resources=resources_list,
+    )
 
 
 async def search_resources_service(req_data: SearchRequest) -> Any:
@@ -95,4 +103,6 @@ async def search_resources_service(req_data: SearchRequest) -> Any:
         parsed_queries, tavily_search_api, req_data
     )
 
-    return results
+    sorted_resources = _sort_resources(req_data, results)
+
+    return sorted_resources
