@@ -6,7 +6,7 @@ from typing import Any
 from ..core import LlmModelProvider, TavilySearchApiProvider, project_env_settings
 from ..core.errors import LeelyBaseError, LeelyErrorCodes
 from ..schema import (
-    ParsedQueriesResponse ,
+    ParsedQueriesResponse,
     SearchQueryRequest,
 )
 
@@ -28,27 +28,25 @@ def _llm_queries_parser(req_data: str) -> ParsedQueriesResponse:
 
 
 async def _executes_queries_parallely(
-    optimized_queries:list[str],
+    optimized_queries: list[str],
     tavily_search_api: TavilySearchApiProvider,
-    original_query:str
+    search_query_req: SearchQueryRequest,
 ) -> list[Any, BaseException | None]:
 
-    fetched_reosurces = await asyncio.gather(
+    fetched_resources = await asyncio.gather(
         *[
-            tavily_search_api.get_resources(query, req_data)
-            for query in optimized_queries.queries
+            tavily_search_api.get_resources(llm_optm_query, search_query_req)
+            for llm_optm_query in optimized_queries
         ],
         return_exceptions=True,
     )
     logger.info(
         msg="got asyncio.gather() parallel query execution of awaitable coroutine func's results from tavily search api",
     )
-    return fetched_reosurces
+    return fetched_resources
 
 
-def _sort_resources(resources: list[list[dict]]) -> SortedResourcesResposne:
-
-async def search_resources_service(req_data: SearchRequest) -> Any:
+async def search_resources_service(search_query: SearchQueryRequest) -> Any:
 
     llm = LlmModelProvider(
         api_key=project_env_settings.GROQ_API_KEY,
@@ -56,27 +54,22 @@ async def search_resources_service(req_data: SearchRequest) -> Any:
         temperature=project_env_settings.LLM_TEMPERATURE,
     )
 
-    llm_response = await llm.get_llm_response(req_data.user_query)
-
-    if not llm_response or llm_response is None:
-        raise LeelyBaseError(
-            error_codes=LeelyErrorCodes.QUERY_REJECTED, detail="can't get llm response"
-        )
+    llm_response = await llm.get_llm_response(search_query.query)
 
     logger.info(
-        msg=f"llm generated response for original query:{req_data.user_query} is => {llm_response}"
+        msg=f"llm generated response for original query:'{search_query.query}' is => {llm_response}"
     )
 
     parsed_queries = _llm_queries_parser(llm_response)
 
-    tavily_search_api = TavilySearchApiProvider(
+    tavily_search = TavilySearchApiProvider(
         api_key=project_env_settings.TRAVILY_API_KEY
     )
 
     results = await _executes_queries_parallely(
-        parsed_queries, tavily_search_api, req_data
+        optimized_queries=parsed_queries.queries,
+        tavily_search_api=tavily_search,
+        search_query_req=search_query,
     )
 
-    sorted_resources = _sort_resources(results)
-
-    return sorted_resources
+    return results
