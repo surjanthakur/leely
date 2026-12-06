@@ -43,18 +43,7 @@ class TavilySearchApiProvider:
             include_raw_content=False,
             language="en",
         )
-        normalized_resources = []
-        resources_list: list[dict] = results.get("results")
-
-        for resource in resources_list:
-            n_resource = {
-                "title": resource.get("title"),
-                "about": resource.get("content"),
-                "link": resource.get("url"),
-                "score": resource.get("score"),
-            }
-            normalized_resources.append(n_resource)
-        return normalized_resources
+        return results.get("results")
 
 
 test1 = TavilySearchApiProvider(api_key=project_env_settings.TRAVILY_API_KEY)

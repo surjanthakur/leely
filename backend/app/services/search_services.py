@@ -33,7 +33,7 @@ async def _executes_queries_parallely(
     search_query_req: SearchQueryRequest,
 ) -> list[Any, BaseException | None]:
 
-    fetched_resources = await asyncio.gather(
+    all_queries_resources = await asyncio.gather(
         *[
             tavily_search_api.get_resources(llm_optm_query, search_query_req)
             for llm_optm_query in optimized_queries
@@ -43,7 +43,7 @@ async def _executes_queries_parallely(
     logger.info(
         msg="got asyncio.gather() parallel query execution of awaitable coroutine func's results from tavily search api",
     )
-    return fetched_resources
+    return all_queries_resources
 
 
 async def search_resources_service(search_query: SearchQueryRequest) -> Any:
@@ -66,10 +66,12 @@ async def search_resources_service(search_query: SearchQueryRequest) -> Any:
         api_key=project_env_settings.TRAVILY_API_KEY
     )
 
-    results = await _executes_queries_parallely(
+    all_resources = await _executes_queries_parallely(
         optimized_queries=parsed_queries.queries,
         tavily_search_api=tavily_search,
         search_query_req=search_query,
     )
 
-    return results
+    for resource_list_of_one_query in all_resources:
+        for resource_dict in resource_list_of_one_query:
+            return resource_dict
