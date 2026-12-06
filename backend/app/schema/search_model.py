@@ -27,10 +27,8 @@ class ParsedQueriesValidation(BaseModel):
 
 
 class UnsortedResourcesResponse(BaseModel):
-    original_query: str = Field(..., min_length=1, max_length=100)
     unsorted_resources: list[list[dict]] = Field(..., min_length=1)
 
 
 class SortedResourcesResposne(BaseModel):
-    original_query: str = Field(..., min_length=1, max_length=100)
     sorted_resources: list[ResourceValidation] = Field(..., min_length=1)
