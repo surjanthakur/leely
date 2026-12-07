@@ -53,8 +53,8 @@ class LlmModelProvider:
 
         except AuthenticationError as exc:
             raise LeelyBaseError(
-                error_codes=LeelyErrorCodes.UNAUTHENTICATED,
-                detail="not authenticated to use groq api",
+                error_codes=LeelyErrorCodes.LLM_PROVIDER_ERROR,
+                detail="API authenctication failed to connection to groq model 'groq api_key error' ",
             ) from exc
 
         except RateLimitError as exc:

@@ -85,7 +85,7 @@ class LeelyErrorCodes(Enum):
     @classmethod
     def standardaized_error_code(cls, code: str):
         """each member is a tuple in class (error_code:str , http_status_code:int).\n
-        them member who's string code is 'code:str'\n
+         member who's string code is 'code:str'\n
         return INTERNAL_ERROR when none matches"""
         for member_tuple in cls:
             if member_tuple.error_code == code:
