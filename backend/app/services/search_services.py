@@ -43,6 +43,7 @@ async def _executes_queries_parallely(
         return_exceptions=True,
     )
     for query_results in all_queries_resources:
+
         # Handle cancellation separately
         if isinstance(query_results, asyncio.CancelledError):
             raise query_results
