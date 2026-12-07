@@ -40,7 +40,6 @@ class LeelyErrorCodes(Enum):
     # Not Found (404)
     # --------------------------------------------------------------------------
     NOT_FOUND = ("NOT_FOUND", 404)
-    CONNECTOR_NOT_FOUND = ("CONNECTOR_NOT_FOUND", 404)
     CREDENTIAL_NOT_FOUND = ("CREDENTIAL_NOT_FOUND", 404)
     SESSION_NOT_FOUND = ("SESSION_NOT_FOUND", 404)
     USER_NOT_FOUND = ("USER_NOT_FOUND", 404)

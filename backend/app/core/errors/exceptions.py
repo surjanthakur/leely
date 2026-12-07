@@ -54,13 +54,9 @@ def _log_leely_error(exc: LeelyBaseError):
 
 def _leely_error_to_json_response(exc: LeelyBaseError) -> JSONResponse:
     content = exc.error_codes.detail(exc.detail)
-    if exc.extra:
-        # extra first so the error_code/detail can't be overwritten.
-        content = {**exc.extra, **content}
     return JSONResponse(
         status_code=exc.status_code,
         content=content,
-        headers=exc.headers,
     )
 
 

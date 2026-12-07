@@ -42,9 +42,32 @@ async def _executes_queries_parallely(
         ],
         return_exceptions=True,
     )
-    logger.info(
-        msg="got asyncio.gather() parallel query execution of awaitable coroutine func's results from tavily search api",
-    )
+    for query_results in all_queries_resources:
+        # Handle cancellation separately
+        if isinstance(query_results, asyncio.CancelledError):
+            raise query_results
+
+        if isinstance(query_results, TimeoutError):
+            raise LeelyBaseError(
+                error_codes=LeelyErrorCodes.TIMEOUT_ERROR,
+                detail="tavily search api timeout error.",
+                extra={"error": query_results},
+            )
+
+        elif isinstance(query_results, ConnectionError):
+            raise LeelyBaseError(
+                error_codes=LeelyErrorCodes.SERVICE_UNAVAILABLE,
+                detail="tavily api Connection error",
+                extra={"error": query_results},
+            )
+
+        elif isinstance(query_results, BaseException):
+            raise LeelyBaseError(
+                error_codes=LeelyErrorCodes.INTERNAL_ERROR,
+                detail="unexcepted error while running coroutine func object.",
+                extra={"error": query_results},
+            )
+
     return all_queries_resources
 
 
@@ -76,15 +99,9 @@ async def search_resources_service(
         search_query_req=search_query,
     )
 
-    sorted_resources: dict[str, ResourceResponse] = {}
+    sorted_resources: list[ResourceResponse] = []
 
-    for query_results_index, query_results in enumerate(all_resources):
-        if isinstance(query_results, Exception) or not isinstance(query_results, list):
-            raise LeelyBaseError(
-                error_codes=LeelyErrorCodes.BAD_REQUEST,
-                detail=f"search query {query_results_index} failed",
-            )
-
+    for query_results in all_resources:
         for item in query_results:
             resource = ResourceResponse(
                 title=item["title"],
@@ -95,13 +112,8 @@ async def search_resources_service(
                 if not item["published_date"]
                 else item["published_date"],
             )
-            existing_resource = sorted_resources.get(resource.link)
-            if existing_resource and resource.score > existing_resource.score:
-                sorted_resources[resource.link] = resource
-
-            sorted_resources = sorted(
-                sorted_resources.values(),
-                key=lambda resource: resource.score or 0,
-                reverse=True,
-            )
+            logger.info(f"adding resource '{resource.title}' in sorted resources")
+            sorted_resources.append(resource)
+        logger.info("sorted resources by score.")
+        sorted_resources.sort(key=lambda resource: resource.score or 0, reverse=True)
     return SortedResoursesResponse(resources=sorted_resources)
