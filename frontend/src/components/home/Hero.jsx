@@ -39,7 +39,7 @@ export default function HeroPage() {
         >
           Tell us what you want to learn.
           <br />
-          <span className="mt-2 inline px-3 py-1 [-webkit-box-decoration-break:clone] [box-decoration-break:clone] bg-[#fcd0e8]">
+          <span className="mt-2 inline px-3 py-1 [-webkit-box-decoration-break:clone] [box-decoration-break:clone]">
             Leely finds the best blogs or articles for you.
           </span>
         </motion.h1>
