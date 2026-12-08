@@ -71,7 +71,7 @@ async def executes_queries_parallely(
             status = query_results.response.status_code
             if status == 422:
                 raise LeelyBaseError(
-                    error_codes=LeelyErrorCodes.SERVICE_UNAVAILABLE,
+                    error_codes=LeelyErrorCodes.standardaized_status_code(422),
                     detail=query_results.response.text,
                     extra={"error": repr(query_results)},
                 )
