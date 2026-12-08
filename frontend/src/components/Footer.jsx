@@ -69,7 +69,8 @@ export default function Footer() {
               <span className="font-['Space_Grotesk'] text-[26px] font-bold leading-none tracking-[-0.02em] text-[#171717]">
                 leely
               </span>
-              <PipHeadphonesSticker size={40} peel />
+              <PipHeadphonesSticker size={90} peel />
+              <ascii-art piece="edge-orbit"></ascii-art>
             </a>
             <p className="text-[15px] leading-[1.65] text-[#5F5B68]">
               Leely helps you discover useful articles, blogs, discussions, and research — all from
