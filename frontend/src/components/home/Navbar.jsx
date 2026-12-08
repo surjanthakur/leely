@@ -1,16 +1,16 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Link } from 'react-router-dom';
-import LeelyLogo from '../../assets/read_with_leely_logo.png';
 import { DashboardRedirectButton } from '../export.js';
 import { EASE, NAV } from './homeData.js';
 import { Marquee } from './homeShared.jsx';
+import { PipDetectiveSticker } from 'stick-it-up';
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className=" backdrop-blur-md">
+    <header className="sticky top-0 z-50 backdrop-blur-md">
       <div className="border-b-2 border-black bg-black py-1.5 text-white">
         <Marquee
           speed={34}
@@ -32,9 +32,9 @@ export default function Navbar() {
 
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 sm:py-2 sm:px-8 lg:px-12">
         <a href="#home" className="group flex items-center gap-2.5">
-          <img src={LeelyLogo} alt="" className="h-18 w-18 object-contain" />
-          <span className="font-serif text-xl text-black font-bold leading-none tracking-tight">
-            my personal Leely
+          <PipDetectiveSticker size={50} peel />
+          <span className=" text-xl text-black font-bold leading-none tracking-tight">
+            try leely
           </span>
         </a>
 

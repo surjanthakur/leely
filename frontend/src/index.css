@@ -3,6 +3,19 @@
 @import 'tailwindcss';
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Global font configuration */
+@theme {
+  --font-sans: 'Inter', sans-serif;
+  --font-heading: 'DM Sans', sans-serif;
+  --font-display: 'Cinzel', serif;
+  --font-poppins: 'Poppins', sans-serif;
+  --font-montserrat: 'Montserrat', sans-serif;
+  --font-roboto: 'Roboto', sans-serif;
+  --font-open-sans: 'Open Sans', sans-serif;
+  --font-lato: 'Lato', sans-serif;
+}
+
+/* Global styles */
 * {
   box-sizing: border-box;
 }
@@ -20,4 +33,5 @@ body {
   margin: 0;
   padding: 0;
   min-width: 320px;
+  font-family: var(--font-sans);
 }

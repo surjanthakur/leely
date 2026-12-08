@@ -12,15 +12,6 @@ export function Features() {
       id="features"
       className="relative scroll-mt-24 overflow-hidden bg-linear-to-b from-[#a3d2ff] via-[#c2e0ff] to-[#f9f6f0] px-5 py-20 text-black sm:px-8 lg:px-12 lg:py-28"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-40 top-0 h-96 w-96 rounded-full bg-lime-300/30 blur-[130px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-32 bottom-0 h-96 w-96 rounded-full bg-[#f2a9dd]/30 blur-[130px]"
-      />
-
       <div className="relative mx-auto max-w-7xl">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">

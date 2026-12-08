@@ -6,20 +6,18 @@ import { Navbar } from '../components/export.js';
 export default function MainLayout() {
   return (
     <>
-      <div className="min-h-screen bg-[#f7f6f0]">
+      <main className="min-h-screen">
         <Navbar />
-        <main>
-          <ToastContainer
-            position="top-center"
-            autoClose={3000}
-            hideProgressBar={false}
-            closeOnClick
-            pauseOnHover
-          />
-          <HomePage />
-        </main>
-        <Footer />
-      </div>
+        <ToastContainer
+          position="top-center"
+          autoClose={3000}
+          hideProgressBar={false}
+          closeOnClick
+          pauseOnHover
+        />
+        <HomePage />
+      </main>
+      <Footer />
     </>
   );
 }

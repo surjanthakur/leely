@@ -25,6 +25,7 @@
     "react-router-dom": "^7.18.4",
     "react-toastify": "^11.1.0",
     "reicon-react": "^1.2.0",
+    "stick-it-up": "^0.4.0",
     "tailwindcss": "^4.3.3"
   },
   "devDependencies": {
