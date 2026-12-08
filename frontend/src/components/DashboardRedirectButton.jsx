@@ -1,6 +1,6 @@
-import './DashboardButton.css';
+import './DashboardRedirectButton.css';
 import { useNavigate } from 'react-router-dom';
-import { Messages3 } from 'reicon-react';
+import { FlameSticker } from 'stick-it-up';
 
 export default function DashboardRedirectButton() {
   const navigate = useNavigate();
@@ -14,7 +14,7 @@ export default function DashboardRedirectButton() {
     <>
       <button type="button" onClick={handleClick} className="button">
         open Dashboard
-        <Messages3 size={24} />
+        <FlameSticker size={25} peel />
       </button>
     </>
   );

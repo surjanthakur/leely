@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { motion } from 'framer-motion';
 import DashboardRedirectButton from '../DashboardRedirectButton';
+import { PeaceHandSticker, NazarSticker, CuriousGlobeSticker } from 'stick-it-up';
 
 // Reusable animation variants
 const containerVariants = {
@@ -38,10 +39,13 @@ export default function HeroPage() {
           variants={itemVariants}
           className="font-serif text-4xl font-normal leading-[1.1] tracking-tight text-gray-900 text-balance sm:text-6xl lg:text-[72px] lg:tracking-[-2px]"
         >
+          <PeaceHandSticker size={80} peel />
           Tell us what you want to learn.
           <br />
           <span className="mt-2 inline px-3 py-1 [-webkit-box-decoration-break:clone] [box-decoration-break:clone]">
-            Leely finds the best blogs or articles for you.
+            Leely finds the best bl
+            <CuriousGlobeSticker size={55} />
+            gs or articles for you. <NazarSticker size={80} peel />
           </span>
         </motion.h1>
 

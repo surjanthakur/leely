@@ -1,6 +1,6 @@
-import LeelyLogo from '../../assets/read_with_leely_logo.png';
 import { DashboardRedirectButton } from '../export.js';
 import { Reveal } from './homeShared.jsx';
+import { PipThinkingSticker } from 'stick-it-up';
 
 export function FinalCTA() {
   return (
@@ -16,18 +16,15 @@ export function FinalCTA() {
       />
 
       <Reveal className="relative mx-auto flex max-w-3xl flex-col items-center text-center">
-        <img src={LeelyLogo} alt="Leely" className="h-100 w-100 object-contain" />
-
+        <PipThinkingSticker size={200} peel />
         <h2 className="mt-8 font-serif text-[34px] leading-[1.04] tracking-[-1.2px] text-balance sm:text-[48px] lg:text-[60px] lg:tracking-[-2px]">
           Stop searching.
           <br />
           Start reading.
         </h2>
-
         <p className="mt-6 max-w-lg font-mono text-sm leading-6 text-black/65">
           Tell Leely what you want to learn and get a ranked, de-duplicated reading list in seconds.
         </p>
-
         <div className="mt-9">
           <DashboardRedirectButton />
         </div>

@@ -3,9 +3,9 @@ import { useRef, useState, useEffect } from 'react';
 import { SettingsPopupWindow, DashboardInputSection } from '../components/export.js';
 import { toast } from 'react-toastify';
 import { AgentLoader } from '../components/export.js';
-import LeelyLogo from '../assets/read_with_leely_logo.png';
 import { Link } from 'react-router-dom';
 import useThemeContext from '../context/useThemeContext.js';
+import { PipCoffeeSticker } from 'stick-it-up';
 
 /* ------------------------------------------------------------------ */
 /*  Dashboard                                                          */
@@ -84,11 +84,7 @@ export default function Dashboard() {
               {chats.length === 0 && !isAgentLoading && (
                 <div className="flex min-h-[50vh] items-center justify-center">
                   <div className="relative max-w-lg -rotate-1 rounded-3xl border-4 border-black bg-lime-200 p-8 text-center shadow-[12px_12px_0px_0px_#000] dark:border-0 dark:shadow-white/30">
-                    <img
-                      src={LeelyLogo}
-                      alt="LeelyAgent"
-                      className="mx-auto mb-4 h-30 w-30 object-cover"
-                    />
+                    <PipCoffeeSticker size={50} peel className="mx-auto" />
 
                     <h1 className="font-serif text-3xl font-bold tracking-tight text-black sm:text-4xl">
                       Tell me what you want to learn.

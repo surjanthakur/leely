@@ -1,8 +1,9 @@
-import { Settings2, Trash2, Magicpen } from 'reicon-react';
+import { Settings2, Trash2 } from 'reicon-react';
 import { useEffect, useState, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { CallAgent } from '../api/agent.api';
 import { toast } from 'react-toastify';
+import { SparkleTrioSticker } from 'stick-it-up';
 
 /* ------------------------------------------------------------------ */
 /*  Search configuration (mirrors the backend `SearchRequest` model)   */
@@ -58,8 +59,8 @@ function OptionButton({ active, onClick, label, description }) {
         'shrink-0 rounded-lg border-2 px-2.5 py-1.5 text-[11px] font-black uppercase leading-none tracking-wide transition-all duration-150',
         'focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-black dark:focus-visible:outline-[#c4f75d]',
         active
-          ? '-translate-y-0.5 border-black bg-[#c4f75d] text-black shadow-[2px_2px_0px_0px_#000]'
-          : 'border-transparent text-neutral-500 hover:-translate-y-0.5 hover:border-black hover:bg-[#f4f4f0] hover:text-black hover:shadow-[2px_2px_0px_0px_#000] dark:text-neutral-400 dark:hover:border-neutral-400 dark:hover:bg-neutral-700 dark:hover:text-white dark:hover:shadow-[2px_2px_0px_0px_#c4f75d]',
+          ? '-translate-y-0.5  bg-blue-300 text-black shadow-[2px_2px_0px_0px_#000]'
+          : 'border-transparent text-neutral-500 hover:-translate-y-0.5 hover:bg-[#f4f4f0] hover:text-black hover:shadow-[2px_2px_0px_0px_#000] dark:text-neutral-400 dark:hover:border-neutral-400 dark:hover:bg-neutral-700 dark:hover:text-white dark:hover:shadow-[2px_2px_0px_0px_#c4f75d]',
       ].join(' ')}
     >
       {label}
@@ -232,7 +233,7 @@ export default function DashboardInputSection({
                   type="button"
                   onClick={handleSettings}
                   aria-label="Settings"
-                  className="flex h-12 w-12 items-center justify-center rounded-xl border-2 border-transparent text-neutral-500 transition hover:border-black hover:bg-[#f4f4f0] hover:text-black hover:shadow-[2px_2px_0px_0px_#000] dark:text-neutral-300 dark:hover:border-neutral-400 dark:hover:bg-neutral-700 dark:hover:text-white dark:hover:shadow-[2px_2px_0px_0px_#c4f75d]"
+                  className="flex h-12 w-12 items-center justify-center rounded-xl border-2 border-transparent text-neutral-500 transition hover:border-black hover:bg-blue-200 hover:text-black hover:shadow-[2px_2px_0px_0px_#000] dark:text-neutral-300 dark:hover:border-neutral-400 dark:hover:bg-neutral-700 dark:hover:text-white dark:hover:shadow-[2px_2px_0px_0px_#c4f75d]"
                 >
                   <Settings2 size={22} />
                 </button>
@@ -240,7 +241,7 @@ export default function DashboardInputSection({
                   type="button"
                   onClick={deleteAllChats}
                   aria-label="Delete all chats"
-                  className="flex h-12 w-12 items-center justify-center rounded-xl border-2 border-transparent text-red-500 transition hover:border-black hover:bg-[#ff8ae2] hover:text-black hover:shadow-[2px_2px_0px_0px_#000] dark:hover:border-neutral-400 dark:hover:shadow-[2px_2px_0px_0px_#c4f75d]"
+                  className="flex h-12 w-12 items-center justify-center rounded-xl border-2 border-transparent text-red-500 transition hover:border-black hover:bg-red-500 hover:text-black hover:shadow-[2px_2px_0px_0px_#000] dark:hover:border-neutral-400 dark:hover:shadow-[2px_2px_0px_0px_#c4f75d]"
                 >
                   <Trash2 size={22} />
                 </button>
@@ -268,9 +269,9 @@ export default function DashboardInputSection({
                 type="submit"
                 aria-label="Send message"
                 disabled={isAgentLoading}
-                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-2 border-black bg-lime-200 text-black shadow-[2px_2px_0px_0px_#000] transition-all hover:bg-[#b0e64a] active:translate-y-1 active:shadow-none disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-300 text-black shadow-[2px_2px_0px_0px_#000] transition-all hover:bg-blue-400 active:translate-y-1 active:shadow-none disabled:cursor-not-allowed disabled:opacity-50"
               >
-                <Magicpen size={22} />
+                <SparkleTrioSticker size={25} />
               </button>
             </div>
           </form>

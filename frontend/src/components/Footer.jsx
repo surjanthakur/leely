@@ -2,7 +2,7 @@
 import { motion, useReducedMotion } from 'motion/react';
 import { Ascii } from 'ascii.rest/react';
 import { bigText } from 'ascii.rest/pieces';
-import LeelyLogo from '../assets/read_with_leely_logo.png';
+import { PipHeadphonesSticker } from 'stick-it-up';
 
 const currentYear = new Date().getFullYear();
 
@@ -69,7 +69,7 @@ export default function Footer() {
               <span className="font-['Space_Grotesk'] text-[26px] font-bold leading-none tracking-[-0.02em] text-[#171717]">
                 leely
               </span>
-              <img src={LeelyLogo} className="h-50 w-50 object-cover" />
+              <PipHeadphonesSticker size={40} peel />
             </a>
             <p className="text-[15px] leading-[1.65] text-[#5F5B68]">
               Leely helps you discover useful articles, blogs, discussions, and research — all from
