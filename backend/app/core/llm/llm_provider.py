@@ -54,17 +54,17 @@ class LlmModelProvider:
         except AuthenticationError as exc:
             raise LeelyBaseError(
                 error_codes=LeelyErrorCodes.LLM_PROVIDER_ERROR,
-                detail="API authenctication failed to connection to groq model 'groq api_key error' ",
+                detail=f"{exc.message}",
             ) from exc
 
         except RateLimitError as exc:
             raise LeelyBaseError(
-                error_codes=LeelyErrorCodes.RATE_LIMITED, detail="api max req reached"
+                error_codes=LeelyErrorCodes.RATE_LIMITED, detail=f"{exc.message}"
             ) from exc
 
         except APITimeoutError as exc:
             raise LeelyBaseError(
-                error_codes=LeelyErrorCodes.TIMEOUT_ERROR, detail="api timeout error."
+                error_codes=LeelyErrorCodes.TIMEOUT_ERROR, detail=f"{exc.message}"
             ) from exc
 
         except APIConnectionError as exc:
@@ -76,7 +76,7 @@ class LlmModelProvider:
         except APIStatusError as exc:
             raise LeelyBaseError(
                 error_codes=LeelyErrorCodes.LLM_PROVIDER_ERROR,
-                detail=f"{exc.message.title()}",
+                detail=f"{exc.message}",
                 status_code_override=exc.status_code,
             ) from exc
 

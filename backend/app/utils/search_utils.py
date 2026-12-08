@@ -3,6 +3,8 @@ import json
 import logging
 from typing import Any
 
+import httpx
+
 from ..core import TavilySearchApiProvider
 from ..core.errors import LeelyBaseError, LeelyErrorCodes
 from ..schema import (
@@ -41,28 +43,49 @@ async def executes_queries_parallely(
         return_exceptions=True,
     )
     for query_results in all_queries_resources:
+        if not isinstance(query_results, BaseException):
+            continue
+
+        logger.error("tavily query failed: %r", query_results, exc_info=query_results)
+
         if isinstance(query_results, asyncio.CancelledError):
             raise query_results
 
-        if isinstance(query_results, TimeoutError):
+        if isinstance(query_results, (TimeoutError, httpx.TimeoutException)):
             raise LeelyBaseError(
                 error_codes=LeelyErrorCodes.TIMEOUT_ERROR,
                 detail="tavily search api timeout error.",
-                extra={"error": query_results},
+                extra={"error": repr(query_results)},
             )
 
-        elif isinstance(query_results, ConnectionError):
+        if isinstance(
+            query_results, (ConnectionError, httpx.ConnectError, httpx.NetworkError)
+        ):
             raise LeelyBaseError(
                 error_codes=LeelyErrorCodes.SERVICE_UNAVAILABLE,
-                detail="tavily api Connection error",
-                extra={"error": query_results},
+                detail="tavily api connection error",
+                extra={"error": repr(query_results)},
             )
 
-        elif isinstance(query_results, BaseException):
+        if isinstance(query_results, httpx.HTTPStatusError):
+            status = query_results.response.status_code
+            if status == 422:
+                raise LeelyBaseError(
+                    error_codes=LeelyErrorCodes.SERVICE_UNAVAILABLE,
+                    detail=query_results.response.text,
+                    extra={"error": repr(query_results)},
+                )
             raise LeelyBaseError(
-                error_codes=LeelyErrorCodes.INTERNAL_ERROR,
-                detail="unexcepted error while running coroutine func object.",
-                extra={"error": query_results},
+                error_codes=LeelyErrorCodes.SERVICE_UNAVAILABLE,
+                status_code_override=status,
+                detail=f"tavily returned: {status}",
+                extra={"error": repr(query_results)},
             )
+
+        raise LeelyBaseError(
+            error_codes=LeelyErrorCodes.INTERNAL_ERROR,
+            detail="unexpected error while running coroutine func.",
+            extra={"error": repr(query_results)},
+        )
 
     return all_queries_resources

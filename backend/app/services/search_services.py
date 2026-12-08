@@ -29,7 +29,7 @@ async def search_resources_service(
     )
 
     all_resources = await executes_queries_parallely(
-        optimized_queries=parsed_queries,
+        optimized_queries=parsed_queries.queries,
         tavily_search_api=tavily_search,
         search_query_req=search_query,
     )
