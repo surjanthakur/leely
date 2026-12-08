@@ -23,6 +23,3 @@ class ResourceResponse(BaseModel):
 class ParsedQueriesResponse(BaseModel):
     queries: list[str] = Field(..., min_length=1, max_length=10)
 
-
-class SortedResoursesResponse(BaseModel):
-    resources: list[ResourceResponse]

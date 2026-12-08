@@ -4,7 +4,6 @@ from ..core import LlmModelProvider, TavilySearchApiProvider, project_env_settin
 from ..schema import (
     ResourceResponse,
     SearchQueryRequest,
-    SortedResoursesResponse,
 )
 from ..utils import executes_queries_parallely, llm_queries_parser
 
@@ -13,7 +12,7 @@ logger = logging.getLogger(__name__)
 
 async def search_resources_service(
     search_query: SearchQueryRequest,
-) -> SortedResoursesResponse:
+) -> list[ResourceResponse]:
 
     llm = LlmModelProvider(
         api_key=project_env_settings.GROQ_API_KEY,
@@ -52,4 +51,5 @@ async def search_resources_service(
             sorted_resources.append(resource)
         logger.info("sorted resources by score.")
         sorted_resources.sort(key=lambda resource: resource.score or 0, reverse=True)
-    return SortedResoursesResponse(resources=sorted_resources)
+
+    return sorted_resources
