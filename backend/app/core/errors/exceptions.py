@@ -56,6 +56,7 @@ def _leely_error_to_json_response(exc: LeelyBaseError) -> JSONResponse:
     return JSONResponse(
         status_code=exc.status_code,
         content=exc.error_codes.error_code,
+        media_type="application/json",
     )
 
 

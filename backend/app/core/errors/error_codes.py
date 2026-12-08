@@ -92,20 +92,6 @@ class LeelyErrorCodes(Enum):
                 return member_tuple
             return cls.INTERNAL_ERROR
 
-    def structure_detail(self, detail: str | None = None) -> dict[str, str]:
-        """Build a structured error detail dict.
-
-        Returns a dict like:
-            {"status_code":401 , "error_code": "UNAUTHENTICATED", "detail": "Token expired"}
-
-        If no message is supplied, the error code itself is used as the detail.
-        """
-        return {
-            "status_code": self.http_status_code,
-            "error_code": self.error_code,
-            "detail": detail or self.error_code,
-        }
-
 
 _CODE_FOR_STATUS: dict[int, LeelyErrorCodes] = {
     400: LeelyErrorCodes.BAD_REQUEST,
