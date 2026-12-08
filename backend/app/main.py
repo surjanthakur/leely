@@ -15,7 +15,6 @@ from .core import (
     setup_logging,
 )
 from .routes import search_router
-from .utils.rate_limiter import rate_limiter
 
 logger = get_logger(__name__)
 
@@ -34,7 +33,6 @@ app = FastAPI(
 )
 
 
-app.state.limiter = rate_limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 register_leely_exception_handlers(app)
 normalized_allowed_origins: list[str] = [project_env_settings.FRONTEND_ORIGIN.strip()]
@@ -76,8 +74,7 @@ app.include_router(router=search_router)
 
 # health check route
 @app.get("/api/v1/health", status_code=status.HTTP_200_OK, tags=["health_check route"])
-@rate_limiter.limit("10/minute")
-def health_checks_route(request: Request):  # noqa: ARG001
+def health_checks_route():
     return {"status": "ok"}
 
 
@@ -88,4 +85,6 @@ if __name__ == "__main__":
         str(project_env_settings.APP_PORT),
     )
 
-    uvicorn.run(app, host=project_env_settings.APP_HOST, port=project_env_settings.APP_PORT)
+    uvicorn.run(
+        app, host=project_env_settings.APP_HOST, port=project_env_settings.APP_PORT
+    )
