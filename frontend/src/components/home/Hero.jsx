@@ -22,8 +22,8 @@ export function Hero() {
         className="pointer-events-none absolute inset-0"
         style={{
           backgroundImage:
-            'linear-gradient(#deddd5 1px, transparent 1px), linear-gradient(90deg, #deddd5 1px, transparent 1px)',
-          backgroundSize: '28px 28px',
+            'linear-gradient(#e9e9e4 1px, transparent 1px), linear-gradient(90deg, #e9e9e4 1px, transparent 1px)',
+          backgroundSize: '54px 54px',
         }}
       />
       <div

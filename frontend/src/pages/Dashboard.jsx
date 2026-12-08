@@ -58,7 +58,7 @@ export default function Dashboard() {
           theme === 'dark'
             ? 'linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px)'
             : 'linear-gradient(rgba(0,0,0,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.05) 1px, transparent 1px)',
-        backgroundSize: '24px 24px',
+        backgroundSize: '54px 54px',
       }}
     >
       <div className="mx-auto flex h-full w-full max-w-6xl flex-col bg-transparent">
