@@ -1,11 +1,9 @@
-import { Hero } from '../components/home/Hero.jsx';
-import { Features } from '../components/home/Features.jsx';
-import { FinalCTA } from '../components/home/FinalCTA.jsx';
+import { HeroPage, Features, FinalCTA } from '../components/export.js';
 
 export default function HomePage() {
   return (
     <>
-      <Hero />
+      <HeroPage />
       <Features />
       <FinalCTA />
     </>

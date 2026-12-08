@@ -2,6 +2,7 @@
 import { motion, useReducedMotion } from 'motion/react';
 import { Ascii } from 'ascii.rest/react';
 import { bigText } from 'ascii.rest/pieces';
+import LeelyLogo from '../assets/read_with_leely_logo.png';
 
 const currentYear = new Date().getFullYear();
 
@@ -68,10 +69,7 @@ export default function Footer() {
               <span className="font-['Space_Grotesk'] text-[26px] font-bold leading-none tracking-[-0.02em] text-[#171717]">
                 leely
               </span>
-              <span
-                aria-hidden="true"
-                className="mb-1 inline-block h-2 w-2 rounded-full bg-[#7655E8] transition-transform duration-200 ease-out group-hover:scale-125"
-              />
+              <img src={LeelyLogo} className="h-50 w-50 object-cover" />
             </a>
             <p className="text-[15px] leading-[1.65] text-[#5F5B68]">
               Leely helps you discover useful articles, blogs, discussions, and research — all from
@@ -83,7 +81,7 @@ export default function Footer() {
           <div className="grid grid-cols-2 gap-8 sm:gap-12">
             {linkGroups.map((group) => (
               <motion.div key={group.title} variants={fadeUp} className="flex flex-col gap-4">
-                <h3 className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#85818D]">
+                <h3 className="text-[12px] font-semibold uppercase tracking-[0.14em] text-blue-500">
                   {group.title}
                 </h3>
                 <ul className="flex flex-col gap-3">
@@ -112,8 +110,8 @@ export default function Footer() {
           variants={fadeUp}
           className="mt-14 flex flex-col gap-3 border-t border-[#E9E6EF] pt-7 sm:flex-row sm:items-center sm:justify-between"
         >
-          <p className="text-[13px] text-[#85818D]">© {currentYear} Leely. All rights reserved.</p>
-          <p className="text-[13px] text-[#85818D]">
+          <p className="text-[13px] text-blue-500">© {currentYear} Leely. All rights reserved.</p>
+          <p className="text-[13px] text-blue-500">
             Made with care by{' '}
             <a
               href="https://x.com/tsurjan16"

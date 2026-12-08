@@ -6,11 +6,11 @@ import { DashboardRedirectButton } from '../export.js';
 import { EASE, NAV } from './homeData.js';
 import { Marquee } from './homeShared.jsx';
 
-export function Navbar() {
+export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-black/30 bg-[#f7f6f0]/85 backdrop-blur-md">
+    <header className=" backdrop-blur-md">
       <div className="border-b-2 border-black bg-black py-1.5 text-white">
         <Marquee
           speed={34}
@@ -30,7 +30,7 @@ export function Navbar() {
         />
       </div>
 
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-8 lg:px-12">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 sm:py-2 sm:px-8 lg:px-12">
         <a href="#home" className="group flex items-center gap-2.5">
           <img src={LeelyLogo} alt="" className="h-18 w-18 object-contain" />
           <span className="font-serif text-xl text-black font-bold leading-none tracking-tight">
