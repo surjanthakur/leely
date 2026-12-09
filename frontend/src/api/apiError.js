@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-export class ApiErrorClass extends Error {
+class ApiErrorClass extends Error {
   constructor({ message, status = null, fieldErrors = {} }) {
     super(message);
 
@@ -25,7 +25,7 @@ const getDefaultMessage = (status) => {
   return messages[status] || '500: Something went wrong. Please try again.';
 };
 
-export const normalizeApiError = (error) => {
+const NormalizeApiError = (error) => {
   // Don't convert axios cancelled requests into user-facing errors.
   if (axios.isCancel(error) || error.code === 'ERR_CANCELED') {
     return error;
@@ -71,3 +71,5 @@ export const normalizeApiError = (error) => {
     status,
   });
 };
+
+export { ApiErrorClass, NormalizeApiError };

@@ -1,0 +1,20 @@
+import ApiClient from '../../api/apiClient.js';
+import { ApiErrorClass } from '../../api/apiError.js';
+
+const SearchApi = async (payload, { signal } = {}) => {
+  const response = await ApiClient.post('/search', payload, { signal });
+
+  const data = response.data;
+
+  //response validation.
+  if (!data || !Array.isArray(data?.resources)) {
+    throw new ApiErrorClass({
+      message: 'The server returned an unexpected response.',
+      status: 502,
+    });
+  }
+
+  return data;
+};
+
+export default SearchApi;
