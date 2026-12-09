@@ -1,41 +1,16 @@
 import { ArrowToDownLeft, Home6 } from 'reicon-react';
-import { useRef, useState, useEffect } from 'react';
-import { SettingsPopupWindow, DashboardInputSection } from '../components/export.js';
-import { toast } from 'react-toastify';
+import { useRef, useEffect } from 'react';
+import { SettingsPopupWindow } from '../components/indexComponents.js';
+import { SearchForm } from '../features/indexfeatures.js';
 import { AgentLoader } from '../components/export.js';
 import { Link } from 'react-router-dom';
 import useThemeContext from '../context/useThemeContext.js';
 import { PipCoffeeSticker } from 'stick-it-up';
 
-/* ------------------------------------------------------------------ */
-/*  Dashboard                                                          */
-/* ------------------------------------------------------------------ */
-
-export default function Dashboard() {
+export default function Dashboard({ chats, isLoading }) {
   const { theme } = useThemeContext();
-  const [openSettings, setOpenSettings] = useState(false);
-  const [isAgentLoading, setIsAgentLoading] = useState(false);
-
-  const [chats, setChats] = useState(() => {
-    try {
-      const storedChats = localStorage.getItem('lily_chats');
-      return storedChats ? JSON.parse(storedChats) : [];
-    } catch {
-      toast.error("faild to load chat's try again!");
-      return [];
-    }
-  });
 
   const chatWindowRef = useRef(null);
-
-  // Persist chats
-  useEffect(() => {
-    if (chats.length === 0) {
-      localStorage.removeItem('lily_chats');
-    } else {
-      localStorage.setItem('lily_chats', JSON.stringify(chats));
-    }
-  }, [chats]);
 
   // Auto scroll
   useEffect(() => {
@@ -44,11 +19,7 @@ export default function Dashboard() {
     if (chatWindow) {
       chatWindow.scrollTo({ top: chatWindow.scrollHeight, behavior: 'smooth' });
     }
-  }, [chats, isAgentLoading]);
-
-  const handleSettings = () => {
-    setOpenSettings((prev) => !prev);
-  };
+  }, [chats, isLoading]);
 
   return (
     <section
@@ -81,7 +52,7 @@ export default function Dashboard() {
           >
             <div className="mx-auto flex w-full max-w-4xl flex-col gap-8">
               {/* Empty State - Floating Card */}
-              {chats.length === 0 && !isAgentLoading && (
+              {chats.length === 0 && !isLoading && (
                 <div className="flex min-h-[50vh] items-center justify-center">
                   <div className="relative max-w-lg -rotate-1 rounded-3xl border-4 border-black bg-lime-200 p-8 text-center shadow-[12px_12px_0px_0px_#000] dark:border-0 dark:shadow-white/30">
                     <PipCoffeeSticker size={50} peel className="mx-auto" />
@@ -158,7 +129,7 @@ export default function Dashboard() {
               ))}
 
               {/* Agent Loading State */}
-              {isAgentLoading && (
+              {isLoading && (
                 <div className="flex justify-start">
                   <div className="w-full max-w-[98%] sm:max-w-[85%]">
                     <div className="rounded-2xl border-2 border-black bg-white p-5 shadow-[4px_4px_0px_0px_#000] transition-colors duration-300 dark:border-neutral-600 dark:bg-neutral-800 dark:shadow-[4px_4px_0px_0px_#c4f75d]">
@@ -171,18 +142,12 @@ export default function Dashboard() {
           </main>
 
           {/* Input Area - Floating Brutalist Box */}
-          <DashboardInputSection
-            setChats={setChats}
-            chats={chats}
-            isAgentLoading={isAgentLoading}
-            setIsAgentLoading={setIsAgentLoading}
-            handleSettings={handleSettings}
-          />
+          <SearchForm />
         </div>
       </div>
 
       {/* Settings Popup */}
-      <SettingsPopupWindow openSetting={openSettings} setSetting={handleSettings} />
+      <SettingsPopupWindow />
     </section>
   );
 }
