@@ -1,23 +1,45 @@
-import { Footer } from '../components/export.js';
-import { HomePage } from '../pages/export.js';
+import { Suspense } from 'react';
 import { ToastContainer } from 'react-toastify';
-import { Navbar } from '../components/export.js';
+
+import { Navbar, Footer, HeroPage } from '../components/indexComponents.js';
+
+function PageFallback() {
+  return (
+    <div className="grid min-h-[60vh] place-items-center" role="status" aria-live="polite">
+      <span className="animate-pulse text-sm text-gray-500">Loading page...</span>
+    </div>
+  );
+}
 
 export default function MainLayout() {
   return (
-    <>
-      <main className="min-h-screen">
+    <div className="flex min-h-screen flex-col bg-white">
+      {/* Navigation */}
+      <Suspense fallback={<div className="h-16" />}>
         <Navbar />
-        <ToastContainer
-          position="top-center"
-          autoClose={3000}
-          hideProgressBar={false}
-          closeOnClick
-          pauseOnHover
-        />
-        <HomePage />
+      </Suspense>
+
+      {/* Notifications */}
+      <ToastContainer
+        position="top-center"
+        autoClose={3000}
+        hideProgressBar={false}
+        closeOnClick
+        pauseOnHover
+        newestOnTop
+      />
+
+      {/* Main content */}
+      <main id="main-content" className="flex-1">
+        <Suspense fallback={<PageFallback />}>
+          <HeroPage />
+        </Suspense>
       </main>
-      <Footer />
-    </>
+
+      {/* Footer */}
+      <Suspense fallback={null}>
+        <Footer />
+      </Suspense>
+    </div>
   );
 }

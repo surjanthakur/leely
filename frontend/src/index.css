@@ -15,14 +15,17 @@
   --font-lato: 'Lato', sans-serif;
 }
 
-/* Global styles */
-* {
+/* Universal reset */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 html {
   color-scheme: light;
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 html.dark {
@@ -33,5 +36,41 @@ body {
   margin: 0;
   padding: 0;
   min-width: 320px;
+  min-height: 100vh;
+
   font-family: var(--font-sans);
+  line-height: 1.5;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  background-color: #ffffff;
+  color: #111827;
+}
+
+/* React root */
+#root {
+  min-height: 100vh;
+}
+
+/* Better keyboard accessibility */
+:focus-visible {
+  outline: 2px solid #6366f1;
+  outline-offset: 3px;
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
