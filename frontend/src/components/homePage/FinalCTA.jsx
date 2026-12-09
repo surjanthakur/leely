@@ -1,4 +1,4 @@
-import { DashboardRedirectButton } from '../export.js';
+import { DashboardRedirectButton } from '../indexComponents.js';
 import { Reveal } from './homeShared.jsx';
 import { PipThinkingSticker } from 'stick-it-up';
 

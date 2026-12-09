@@ -1,4 +1,4 @@
-import './Loader.css';
+import './agentLoader.css';
 import { useEffect, useState } from 'react';
 
 export default function AgentLoader() {

@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Link } from 'react-router-dom';
-import { DashboardRedirectButton } from '../export.js';
-import { EASE, NAV } from './homeData.js';
-import { Marquee } from './homeShared.jsx';
+import { DashboardRedirectButton } from './export.js';
+import { EASE, NAV } from './homePage/homeData.js';
+import { Marquee } from './homePage/homeShared.jsx';
 import { PipDetectiveSticker } from 'stick-it-up';
 
 export default function Navbar() {

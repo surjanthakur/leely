@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { DashboardRedirectButton } from '../export.js';
+import { DashboardRedirectButton } from '../indexComponents.js';
 import { STEPS, WHY } from './homeData.js';
 import { useItemVariants } from './homeMotion.js';
 import { Eyebrow, Reveal, RevealGroup } from './homeShared.jsx';
