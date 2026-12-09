@@ -9,7 +9,7 @@ class SearchQueryRequest(BaseModel):
     search_depth: Literal["advanced", "basic", "fast", "ultra-fast"] = Field(
         default="fast"
     )
-    include_domains: list[str] = Field(..., min_length=1)
+    include_domains: list[str]
 
 
 class ResourceResponse(BaseModel):
