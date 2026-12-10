@@ -48,7 +48,7 @@ export const useSearch = () => {
   const executeSearch = useCallback(async (payload) => {
     const query = payload?.query?.trim();
     if (!query) {
-      setError('Search query cannot be empty.');
+      setError('Search query cannot be empty');
       return null;
     }
 
