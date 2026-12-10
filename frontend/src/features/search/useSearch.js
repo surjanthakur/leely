@@ -76,7 +76,7 @@ export const useSearch = () => {
       return newChat;
     } catch (err) {
       if (err.name !== 'AbortError') {
-        setError(err.message || 'An error occurred during search.');
+        setError(err.message || 'An error occurred during search');
       }
       return null;
     } finally {
