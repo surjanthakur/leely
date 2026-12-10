@@ -17,7 +17,17 @@ import {
   getStoredSearchDepth,
 } from '../constants';
 
-export default function SearchForm({ deleteAllChats, handleSettings }) {
+export default function SearchForm() {
+  const {
+    executeSearch,
+    isLoading,
+    HandleDeleteAllChats,
+    HandleFiltersWindow,
+    HandleSettingsWindow,
+    setIsFilterOpen,
+    isFilterOpen,
+  } = useSearch();
+
   const {
     register,
     handleSubmit,
@@ -27,11 +37,6 @@ export default function SearchForm({ deleteAllChats, handleSettings }) {
       query: '',
     },
   });
-
-  const { executeSearch, isLoading, error } = useSearch();
-
-  // UI State
-  const [isFilterOpen, setIsFilterOpen] = useState(false);
 
   // Filter State (persisted via localStorage)
   const [maxResults, setMaxResults] = useState(getStoredMaxResults);
@@ -55,7 +60,7 @@ export default function SearchForm({ deleteAllChats, handleSettings }) {
     };
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
+  }, [setIsFilterOpen]);
 
   const toggleDomain = (domain) => {
     setIncludeDomains((prev) =>
@@ -63,7 +68,7 @@ export default function SearchForm({ deleteAllChats, handleSettings }) {
     );
   };
 
-  const onSubmit = (data) => {
+  const onSubmit = async (data) => {
     const payload = {
       query: data.query,
       max_results: maxResults,
@@ -82,7 +87,7 @@ export default function SearchForm({ deleteAllChats, handleSettings }) {
       return;
     }
 
-    executeSearch(payload);
+    await executeSearch(payload);
     setIsFilterOpen(false);
   };
 
@@ -129,18 +134,14 @@ export default function SearchForm({ deleteAllChats, handleSettings }) {
 
           {/* Action Links */}
           <div className="mt-3 flex items-center gap-6 px-2 text-sm font-medium text-blue-400">
-            <button type="button" onClick={handleSettings} className="hover:text-blue-300">
+            <button type="button" onClick={HandleSettingsWindow} className="hover:text-blue-300">
               settings.
             </button>
-            <button type="button" onClick={deleteAllChats} className="hover:text-blue-300">
+            <button type="button" onClick={HandleDeleteAllChats} className="hover:text-blue-300">
               delete all chats.
             </button>
             <div className="relative">
-              <button
-                type="button"
-                onClick={() => setIsFilterOpen(!isFilterOpen)}
-                className="hover:text-blue-300"
-              >
+              <button type="button" onClick={HandleFiltersWindow} className="hover:text-blue-300">
                 apply filters.
               </button>
 
@@ -191,9 +192,6 @@ export default function SearchForm({ deleteAllChats, handleSettings }) {
               )}
             </div>
           </div>
-
-          {/* Global Error display */}
-          {error && <div className="mt-3 px-2 text-sm text-red-400">{error}</div>}
         </form>
       </div>
     </div>
