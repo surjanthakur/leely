@@ -1,21 +1,18 @@
 import { ArrowToDownLeft, Home6 } from 'reicon-react';
 import { useRef, useEffect } from 'react';
-import { SettingsPopupWindow } from '../components/indexComponents.js';
+import { SettingsPopupWindow, AgentLoader } from '../components/indexComponents.js';
 import { SearchForm } from '../features/indexfeatures.js';
-import { AgentLoader } from '../components/export.js';
 import { Link } from 'react-router-dom';
 import useThemeContext from '../context/useThemeContext.js';
 import { PipCoffeeSticker } from 'stick-it-up';
 
-export default function Dashboard({ chats, isLoading }) {
+export default function Dashboard({ chats = [], isLoading }) {
   const { theme } = useThemeContext();
-
   const chatWindowRef = useRef(null);
 
   // Auto scroll
   useEffect(() => {
     const chatWindow = chatWindowRef.current;
-
     if (chatWindow) {
       chatWindow.scrollTo({ top: chatWindow.scrollHeight, behavior: 'smooth' });
     }
@@ -33,8 +30,8 @@ export default function Dashboard({ chats, isLoading }) {
       }}
     >
       <div className="mx-auto flex h-full w-full max-w-6xl flex-col bg-transparent">
-        {/* Header - Neo Brutalist Style */}
-        <header className="flex h-16 shrink-0 items-center justify-between bg-transparent px-4 sm:px-8">
+        {/* ---------- Header ---------- */}
+        <header className="flex h-16 shrink-0 items-center justify-between px-4 sm:px-8">
           <Link
             to="/"
             aria-label="Go to home page"
@@ -44,14 +41,15 @@ export default function Dashboard({ chats, isLoading }) {
           </Link>
         </header>
 
-        {/* Main Chat Area */}
+        {/* ---------- Body: scrollable chat + pinned search ---------- */}
         <div className="relative flex min-h-0 flex-1 flex-col">
+          {/* Scrollable chat history */}
           <main
             ref={chatWindowRef}
             className="min-h-0 flex-1 overflow-y-auto px-4 py-6 sm:px-8 sm:py-10"
           >
             <div className="mx-auto flex w-full max-w-4xl flex-col gap-8">
-              {/* Empty State - Floating Card */}
+              {/* Empty State */}
               {chats.length === 0 && !isLoading && (
                 <div className="flex min-h-[50vh] items-center justify-center">
                   <div className="relative max-w-lg -rotate-1 rounded-3xl border-4 border-black bg-lime-200 p-8 text-center shadow-[12px_12px_0px_0px_#000] dark:border-0 dark:shadow-white/30">
@@ -78,7 +76,7 @@ export default function Dashboard({ chats, isLoading }) {
               {/* Chat History */}
               {chats.map((chat, chatIndex) => (
                 <div key={chatIndex} className="space-y-6 sm:space-y-8">
-                  {/* User Message Bubble */}
+                  {/* User Message */}
                   <div className="flex justify-end">
                     <div className="w-fit max-w-[92%] sm:max-w-[75%]">
                       <div className="rounded-2xl rounded-br-sm border-2 border-black bg-[#1a1a1a] px-5 py-4 shadow-[4px_4px_0px_0px_#c4f75d]">
@@ -98,7 +96,7 @@ export default function Dashboard({ chats, isLoading }) {
                             key={`${resource.url}-${resourceIndex}`}
                             className="rounded-2xl rounded-tl-sm border-2 border-black bg-[#fcf6c5] p-5 shadow-[6px_6px_0px_0px_#000] transition-colors duration-300 hover:-translate-y-1 hover:shadow-[8px_8px_0px_0px_#000] dark:border-neutral-600 dark:bg-neutral-800 dark:shadow-white/30"
                           >
-                            <h3 className="wrap-break-word py-2 text-lg font-black leading-7 text-black dark:text-white sm:text-xl">
+                            <h3 className="wrap-break-word py-2 text-lg font-black leading-7 text-black sm:text-xl dark:text-white">
                               {resource.title}
                             </h3>
 
@@ -128,7 +126,7 @@ export default function Dashboard({ chats, isLoading }) {
                 </div>
               ))}
 
-              {/* Agent Loading State */}
+              {/* Loading State */}
               {isLoading && (
                 <div className="flex justify-start">
                   <div className="w-full max-w-[98%] sm:max-w-[85%]">
@@ -141,8 +139,10 @@ export default function Dashboard({ chats, isLoading }) {
             </div>
           </main>
 
-          {/* Input Area - Floating Brutalist Box */}
-          <SearchForm />
+          {/* ---------- Pinned Search Form ---------- */}
+          <div className="relative z-20 shrink-0 border-t-2 border-black/10 dark:border-white/10">
+            <SearchForm />
+          </div>
         </div>
       </div>
 
