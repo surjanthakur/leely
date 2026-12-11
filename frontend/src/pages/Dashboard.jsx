@@ -4,10 +4,13 @@ import { AgentLoader } from '../components/indexComponents.js';
 import { SearchForm } from '../features/indexfeatures.js';
 import { Link } from 'react-router-dom';
 import useThemeContext from '../context/useThemeContext.js';
+import { useSearch } from '../features/indexfeatures.js';
 import { PipCoffeeSticker } from 'stick-it-up';
 
-export default function Dashboard({ chats = [], isLoading }) {
+export default function Dashboard() {
   const { theme } = useThemeContext();
+  const { chats, isLoading } = useSearch();
+
   const chatWindowRef = useRef(null);
 
   // Auto scroll
