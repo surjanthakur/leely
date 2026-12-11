@@ -1,5 +1,6 @@
 import { useRef } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useScroll, useMotionValue, useMotionValueEvent, useSpring } from 'framer-motion';
+
 import DashboardRedirectButton from '../DashboardRedirectButton';
 import { PeaceHandSticker, NazarSticker, CuriousGlobeSticker } from 'stick-it-up';
 
@@ -14,20 +15,66 @@ const containerVariants = {
 
 const itemVariants = {
   hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease: 'easeOut' },
+  },
 };
 
 export default function HeroPage() {
   const ref = useRef(null);
 
-  return (
-    <section
-      ref={ref}
-      className="relative isolate rounded-t-full overflow-hidden bg-linear-to-b from-[#a3d2ff] via-[#c2e0ff] to-[#f9f6f0] px-4 pt-6 pb-32 sm:px-6 lg:px-8"
-    >
-      {/* Background Decorative Blur (Optional) */}
-      <div className="absolute top-0 left-1/2 -z-10 h-125 w-200 -translate-x-1/2 rounded-full bg-white/40 blur-[120px]"></div>
+  // Track page scrolling
+  const { scrollY } = useScroll();
 
+  // Full rounded initially
+  const targetRadius = useMotionValue(9999);
+
+  // Smooth radius animation
+  const borderRadius = useSpring(targetRadius, {
+    stiffness: 160,
+    damping: 25,
+    mass: 0.8,
+  });
+
+  // Detect scroll direction
+  useMotionValueEvent(scrollY, 'change', (latest) => {
+    const previous = scrollY.getPrevious();
+
+    if (previous === undefined) return;
+
+    if (latest > previous) {
+      // Scrolling down: reduce radius
+      targetRadius.set(48);
+    } else if (latest < previous) {
+      // Scrolling up: increase radius
+      targetRadius.set(9999);
+    }
+  });
+
+  return (
+    <motion.section
+      ref={ref}
+      style={{
+        borderTopLeftRadius: borderRadius,
+        borderTopRightRadius: borderRadius,
+      }}
+      className="
+        relative isolate overflow-hidden
+        bg-linear-to-b from-[#a3d2ff] via-[#c2e0ff] to-[#f9f6f0]
+        px-4 pt-6 pb-32 sm:px-6 lg:px-8
+      "
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-50"
+        style={{
+          backgroundImage:
+            'linear-gradient(#eaf3ff 1px, transparent 1px), linear-gradient(90deg, #eaf3ff 1px, transparent 1px)',
+          backgroundSize: '40px 80px',
+        }}
+      />
       {/* Main Hero Content */}
       <motion.div
         variants={containerVariants}
@@ -45,7 +92,8 @@ export default function HeroPage() {
           <span className="mt-2 inline px-3 py-1 [-webkit-box-decoration-break:clone] [box-decoration-break:clone]">
             Leely finds the best bl
             <CuriousGlobeSticker size={55} />
-            gs or articles for you. <NazarSticker size={80} peel />
+            gs or articles for you.
+            <NazarSticker size={80} peel />
           </span>
         </motion.h1>
 
@@ -54,8 +102,8 @@ export default function HeroPage() {
           className="mx-auto mt-8 max-w-xl text-base leading-relaxed text-gray-600 sm:text-lg"
         >
           Read the best articles and blogs out there.
-          <br className="hidden sm:block" /> Don&apos;t dig through the internet — we&apos;ll find
-          them for you.
+          <br className="hidden sm:block" /> Don't dig through the internet — we'll find them for
+          you.
         </motion.p>
 
         {/* Buttons */}
@@ -64,7 +112,11 @@ export default function HeroPage() {
           className="mt-10 flex w-full flex-col items-center justify-center gap-4 sm:w-auto sm:flex-row"
         >
           <DashboardRedirectButton />
-          <button className="group flex w-full items-center justify-center gap-2 rounded-xl border-2 border-black bg-[#d2ff4d] px-8 py-3.5 text-sm font-bold uppercase tracking-wide text-black shadow-[4px_4px_0_#000] transition-all hover:-translate-y-0.5 active:translate-y-1 active:shadow-none sm:w-auto">
+
+          <a
+            href="#features"
+            className="group flex w-full items-center justify-center gap-2 rounded-xl border-2 border-black bg-[#d2ff4d] px-8 py-3.5 text-sm font-bold uppercase tracking-wide text-black shadow-[4px_4px_0_#000] transition-all hover:-translate-y-0.5 active:translate-y-1 active:shadow-none sm:w-auto"
+          >
             How it works
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -81,9 +133,9 @@ export default function HeroPage() {
               <path d="M5 12h14" />
               <path d="m12 5 7 7-7 7" />
             </svg>
-          </button>
+          </a>
         </motion.div>
       </motion.div>
-    </section>
+    </motion.section>
   );
 }

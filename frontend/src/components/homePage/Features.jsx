@@ -10,7 +10,7 @@ export default function Features() {
   return (
     <section
       id="features"
-      className="relative scroll-mt-24 overflow-hidden bg-linear-to-b from-[#a3d2ff] via-[#c2e0ff] to-[#f9f6f0] px-5 py-20 text-black sm:px-8 lg:px-12 lg:py-28"
+      className="relative scroll-mt-24 overflow-hidden bg-linear-to-b from-[#f9f6f0] via-[#c2e0ff] to-[#a3d2ff] px-5 py-20 text-black sm:px-8 lg:px-12 lg:py-28"
     >
       <div className="relative mx-auto max-w-7xl">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
