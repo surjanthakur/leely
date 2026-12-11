@@ -1,14 +1,13 @@
 import { ArrowToDownLeft, Home6 } from 'reicon-react';
 import { useRef, useEffect } from 'react';
-import { SettingsPopupWindow, AgentLoader } from '../components/indexComponents.js';
-import { SearchForm, useSearch } from '../features/indexfeatures.js';
+import { AgentLoader } from '../components/indexComponents.js';
+import { SearchForm } from '../features/indexfeatures.js';
 import { Link } from 'react-router-dom';
 import useThemeContext from '../context/useThemeContext.js';
 import { PipCoffeeSticker } from 'stick-it-up';
 
 export default function Dashboard({ chats = [], isLoading }) {
   const { theme } = useThemeContext();
-  const { isSettingsOpen, setSettingsOpen } = useSearch();
   const chatWindowRef = useRef(null);
 
   // Auto scroll
@@ -141,9 +140,6 @@ export default function Dashboard({ chats = [], isLoading }) {
           <SearchForm />
         </div>
       </div>
-
-      {/* Settings window Popup */}
-      <SettingsPopupWindow openSetting={isSettingsOpen} setSetting={setSettingsOpen} />
     </section>
   );
 }

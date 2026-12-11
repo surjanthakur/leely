@@ -39,6 +39,7 @@ export const useSearch = () => {
 
   // ---- window toggles ----
   const HandleSettingsWindow = useCallback(() => setSettingsOpen((v) => !v), []);
+
   // ---- chat management ----
   const HandleDeleteAllChats = useCallback(() => setChats([]), []);
 

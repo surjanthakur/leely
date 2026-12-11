@@ -1,56 +1,103 @@
 import { X } from 'reicon-react';
 import useThemeContext from '../context/useThemeContext.js';
 
-export default function SettingsPopupWindow({ openSetting, setSetting }) {
+export default function SettingsPopupWindow({ isSettingsOpen, setSettingsWindow }) {
   const { theme, setTheme } = useThemeContext();
 
-  if (!openSetting) return null;
+  if (!isSettingsOpen) return null;
 
   return (
-    <section className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-sm">
-      {/* Modal Container - Neo-Brutalist Card */}
-      <div className="relative w-full max-w-md rounded-3xl border-4 border-black bg-[#fcf6c5] p-6 text-black shadow-[12px_12px_0px_0px_#000] transition-colors duration-300 dark:border-neutral-500 dark:bg-neutral-900 dark:text-white dark:shadow-[12px_12px_0px_0px_#c4f75d] sm:p-8">
-        {/* Close Button - Floating Circle */}
-        <button
-          type="button"
-          aria-label="Close settings"
-          onClick={() => setSetting(false)} // Assuming setSetting toggles the boolean
-          className="absolute -right-4 -top-4 flex h-12 w-12 items-center justify-center rounded-full border-2 border-black bg-[#ff8ae2] text-black shadow-[3px_3px_0px_0px_#000] transition-all hover:-translate-y-1 hover:shadow-[5px_5px_0px_0px_#000] active:translate-y-1 active:shadow-none"
-        >
-          <X size={24} strokeWidth={3} />
-        </button>
+    <div
+      role="dialog"
+      aria-modal="false"
+      aria-label="Settings"
+      className="
+        absolute bottom-full left-0 z-50 mb-3
+        w-[min(26rem,calc(100vw-2rem))]
+        max-h-[80vh] overflow-y-auto
+        rounded-3xl
+        border border-slate-200/80
+        bg-white p-6
+        shadow-[0_16px_50px_rgba(38,78,150,0.14)]
+        transition-all duration-200 ease-out
+        dark:border-none
+        dark:bg-neutral-900
+        dark:shadow-[0_16px_50px_rgba(0,0,0,0.3)]
+      "
+    >
+      {/* Close button */}
+      <button
+        type="button"
+        aria-label="Close settings"
+        onClick={() => setSettingsWindow(false)}
+        className="
+          absolute right-5 top-5
+          flex h-9 w-9 items-center justify-center
+          rounded-full text-slate-500
+          transition-colors duration-200
+          hover:bg-[#edf5ff] hover:text-[#2450e8]
+          dark:text-slate-400
+          dark:hover:bg-neutral-800 dark:hover:text-white
+        "
+      >
+        <X size={19} strokeWidth={1.8} />
+      </button>
 
-        {/* Header */}
-        <div className="mb-8">
-          <h2 className="text-3xl font-black uppercase tracking-tight text-black dark:text-white">
-            Settings
-          </h2>
-          <p className="mt-2 text-sm font-bold text-neutral-600 dark:text-neutral-300">
-            if you want to take break it's OK.
+      {/* Header */}
+      <div className="mb-8 pr-10">
+        <h2
+          className="
+            font-serif text-3xl font-medium
+            tracking-tight text-slate-900
+            dark:text-white
+          "
+        >
+          Settings
+        </h2>
+
+        <p className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
+          A little space to make Leely feel right for you.
+        </p>
+      </div>
+
+      {/* Appearance */}
+      <section>
+        <div className="mb-3">
+          <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">Appearance</h3>
+
+          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+            Choose how Leely looks on your screen.
           </p>
         </div>
 
-        <div>
-          <h3 className="text-sm font-black uppercase tracking-wide">Appearance</h3>
-          <div className="mt-3 grid grid-cols-2 gap-3">
-            {['light', 'dark'].map((option) => (
+        <div className="grid grid-cols-2 gap-3">
+          {['light', 'dark'].map((option) => {
+            const isActive = theme === option;
+
+            return (
               <button
                 key={option}
                 type="button"
-                aria-pressed={theme === option}
+                aria-pressed={isActive}
                 onClick={() => setTheme(option)}
-                className={`rounded-xl border-2 border-black px-4 py-3 text-sm font-black capitalize shadow-[3px_3px_0px_0px_#000] transition-all duration-200 active:translate-y-0.5 active:shadow-none dark:border-neutral-300 dark:shadow-[3px_3px_0px_0px_#c4f75d] ${
-                  theme === option
-                    ? 'bg-[#c4f75d] text-black'
-                    : 'bg-white text-black hover:bg-neutral-100 dark:bg-neutral-800 dark:text-white dark:hover:bg-neutral-700'
-                }`}
+                className={`
+    rounded-xl border px-4 py-3
+    text-sm font-medium capitalize
+    transition-all duration-200
+    ${
+      isActive
+        ? 'border-[#2450e8] bg-[#2450e8] text-white shadow-[0_4px_12px_rgba(36,80,232,0.2)]'
+        : 'border-slate-200 bg-white text-slate-600 hover:border-[#a8ccff] hover:bg-[#f3f8ff] dark:border-dotted dark:border-slate-500 dark:bg-slate-800/60 dark:text-slate-300 dark:hover:border-slate-400 dark:hover:bg-slate-700'
+    }
+  `}
               >
                 {option}
+                {isActive && <span className="ml-2 text-xs">✓</span>}
               </button>
-            ))}
-          </div>
+            );
+          })}
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }

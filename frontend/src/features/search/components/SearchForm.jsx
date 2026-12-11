@@ -2,11 +2,18 @@
 import { useState, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { useSearch } from '../useSearch.js';
-import { Setting2, Trash2, Filter3 } from 'reicon-react';
-import { FiltersWindow } from '../../../components/indexComponents.js';
+import { Setting2, Trash2, Filter3, Search2 } from 'reicon-react';
+import { FiltersWindow, SettingsPopupWindow } from '../../../components/indexComponents.js';
 
 export default function SearchForm() {
-  const { executeSearch, isLoading, HandleDeleteAllChats, HandleSettingsWindow } = useSearch();
+  const {
+    executeSearch,
+    isLoading,
+    HandleDeleteAllChats,
+    HandleSettingsWindow,
+    isSettingsOpen,
+    setSettingsOpen,
+  } = useSearch();
 
   const {
     register,
@@ -57,12 +64,12 @@ export default function SearchForm() {
   return (
     <>
       <div className="w-full bg-white/80 backdrop-blur-md px-4 pb-6 pt-4 text-neutral-900 transition-colors duration-300 sm:px-8 dark:bg-neutral-950/80 dark:text-neutral-100">
-        <div className="mx-auto w-full max-w-4xl">
+        <div className="mx-auto w-full max-w-3xl">
           <form
             onSubmit={handleSubmit(onSubmit)}
             className="relative rounded-4xl border-10 border-neutral-200 bg-white/50 p-3 shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-colors duration-300 sm:p-4 dark:border-neutral-800 dark:bg-neutral-900 dark:shadow-[0_8px_30px_rgb(0,0,0,0.2)]"
           >
-            <div className="flex flex-col items-stretch gap-4 sm:flex-row sm:items-center">
+            <div className="flex flex-col justify-center align-middle items-stretch gap-4 sm:flex-row sm:items-center">
               {/* Textarea */}
               <div className="min-w-0 flex-1">
                 <textarea
@@ -85,7 +92,7 @@ export default function SearchForm() {
                   }}
                 />
                 {errors.query && (
-                  <span className="block px-4 pb-1 text-xs font-bold text-red-500">
+                  <span className="block px-4 pb-1 text-xs font-bold text-red-900">
                     {errors.query.message}
                   </span>
                 )}
@@ -97,7 +104,8 @@ export default function SearchForm() {
                 disabled={isLoading}
                 className="button shrink-0 self-stretch sm:self-center"
               >
-                {isLoading ? 'Thinking...' : 'Search'}
+                <Search2 size={24} />
+                {isLoading ? 'Searching...' : 'Search'}
               </button>
             </div>
 
@@ -106,17 +114,19 @@ export default function SearchForm() {
               <button
                 type="button"
                 onClick={HandleSettingsWindow}
-                className="transition-colors hover:text-blue-500 dark:hover:text-white"
+                className="flex items-center justify-center gap-1 transition-colors hover:text-blue-500 dark:hover:text-white"
               >
                 <Setting2 size={24} />
+                settings
               </button>
 
               <button
                 type="button"
                 onClick={HandleDeleteAllChats}
-                className="transition-colors hover:text-red-500 dark:hover:text-red-400"
+                className="flex items-center justify-center gap-1 transition-colors hover:text-red-500 dark:hover:text-red-400"
               >
                 <Trash2 size={24} />
+                delete all chats
               </button>
 
               {/* Filters button + popup (popup must live inside this relative wrapper) */}
@@ -124,6 +134,7 @@ export default function SearchForm() {
                 <button
                   type="button"
                   onClick={ToggleFiltersWindow}
+                  disabled={isLoading}
                   aria-expanded={isFiltersWindowOpen}
                   aria-haspopup="dialog"
                   className={`flex items-center justify-center gap-1 align-middle transition-colors hover:text-black dark:hover:text-white ${
@@ -133,7 +144,7 @@ export default function SearchForm() {
                   <Filter3 size={24} />
                   filters
                 </button>
-
+                {/* filters window */}
                 <FiltersWindow
                   isOpen={isFiltersWindowOpen}
                   onClose={ToggleFiltersWindow}
@@ -143,6 +154,12 @@ export default function SearchForm() {
                   setSearchDepth={setSearchDepth}
                   includeDomains={includeDomains}
                   toggleDomain={toggleDomain}
+                />
+
+                {/* settings window */}
+                <SettingsPopupWindow
+                  isSettingsOpen={isSettingsOpen}
+                  setSettingsWindow={setSettingsOpen}
                 />
               </div>
             </div>
