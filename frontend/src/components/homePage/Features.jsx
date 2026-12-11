@@ -4,7 +4,7 @@ import { STEPS, WHY } from './homeData.js';
 import { useItemVariants } from './homeMotion.js';
 import { Eyebrow, Reveal, RevealGroup } from './homeShared.jsx';
 
-export function Features() {
+export default function Features() {
   const item = useItemVariants(28);
 
   return (
@@ -94,5 +94,3 @@ export function Features() {
     </section>
   );
 }
-
-export default Features;

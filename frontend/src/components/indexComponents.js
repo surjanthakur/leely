@@ -2,19 +2,21 @@ import { lazy } from 'react';
 
 const DashboardRedirectButton = lazy(() => import('./DashboardRedirectButton.jsx'));
 
-const HeroPage = lazy(() => import('./homePage/Hero.jsx'));
-const Features = lazy(() => import('./homePage/Features.jsx'));
-const FinalCTA = lazy(() => import('./homePage/FinalCTA.jsx'));
+import HeroPage from './homePage/Hero.jsx';
+import Features from './homePage/Features.jsx';
+import FinalCTA from './homePage/FinalCTA.jsx';
 
-const Footer = lazy(() => import('./Footer.jsx'));
-const Navbar = lazy(() => import('./Navbar.jsx'));
-const AgentLoader = lazy(() => import('./AgentLoader.jsx'));
-const SettingsPopupWindow = lazy(() => import('./settingsWindow.jsx'));
+import Footer from './Footer.jsx';
+import Navbar from './Navbar.jsx';
+import AgentLoader from './AgentLoader.jsx';
+import SettingsPopupWindow from './settingsWindow.jsx';
+import FiltersWindow from './FiltersWindow.jsx';
 
 export {
   SettingsPopupWindow,
   AgentLoader,
   DashboardRedirectButton,
+  FiltersWindow,
   Footer,
   Navbar,
   HeroPage,

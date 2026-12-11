@@ -1,13 +1,14 @@
 import { ArrowToDownLeft, Home6 } from 'reicon-react';
 import { useRef, useEffect } from 'react';
 import { SettingsPopupWindow, AgentLoader } from '../components/indexComponents.js';
-import { SearchForm } from '../features/indexfeatures.js';
+import { SearchForm, useSearch } from '../features/indexfeatures.js';
 import { Link } from 'react-router-dom';
 import useThemeContext from '../context/useThemeContext.js';
 import { PipCoffeeSticker } from 'stick-it-up';
 
 export default function Dashboard({ chats = [], isLoading }) {
   const { theme } = useThemeContext();
+  const { isSettingsOpen, setSettingsOpen } = useSearch();
   const chatWindowRef = useRef(null);
 
   // Auto scroll
@@ -19,135 +20,130 @@ export default function Dashboard({ chats = [], isLoading }) {
   }, [chats, isLoading]);
 
   return (
-    <section
-      className="h-dvh overflow-hidden bg-[#f4f4f0] font-sans text-neutral-900 transition-colors duration-300 selection:bg-[#fcabe7bd] selection:text-black dark:bg-neutral-950 dark:text-neutral-100"
-      style={{
-        backgroundImage:
-          theme === 'dark'
-            ? 'linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px)'
-            : 'linear-gradient(rgba(0,0,0,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.05) 1px, transparent 1px)',
-        backgroundSize: '54px 54px',
-      }}
-    >
-      <div className="mx-auto flex h-full w-full max-w-6xl flex-col bg-transparent">
-        {/* ---------- Header ---------- */}
-        <header className="flex h-16 shrink-0 items-center justify-between px-4 sm:px-8">
-          <Link
-            to="/"
-            aria-label="Go to home page"
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-2 border-black bg-fuchsia-200 shadow-[2px_2px_0px_0px_#000] transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-black active:translate-x-0.5 active:translate-y-0.5 active:shadow-none dark:border-neutral-700 dark:shadow-[2px_2px_0px_0px_#c4f75d]"
-          >
-            <Home6 size={25} />
-          </Link>
-        </header>
+    <section className="relative flex h-dvh flex-col overflow-hidden bg-white font-sans text-neutral-900 transition-colors duration-300 dark:bg-neutral-950 dark:text-neutral-100">
+      {/* Background Pattern (Optional subtle grid) */}
+      <div
+        className="pointer-events-none absolute inset-0 z-0 opacity-40 dark:opacity-20"
+        style={{
+          backgroundImage:
+            theme === 'dark'
+              ? 'radial-gradient(circle at 2px 2px, rgba(255,255,255,0.15) 1px, transparent 0)'
+              : 'radial-gradient(circle at 2px 2px, rgba(0,0,0,0.1) 1px, transparent 0)',
+          backgroundSize: '32px 32px',
+        }}
+      />
 
-        {/* ---------- Body: scrollable chat + pinned search ---------- */}
-        <div className="relative flex min-h-0 flex-1 flex-col">
-          {/* Scrollable chat history */}
-          <main
-            ref={chatWindowRef}
-            className="min-h-0 flex-1 overflow-y-auto px-4 py-6 sm:px-8 sm:py-10"
-          >
-            <div className="mx-auto flex w-full max-w-4xl flex-col gap-8">
-              {/* Empty State */}
-              {chats.length === 0 && !isLoading && (
-                <div className="flex min-h-[50vh] items-center justify-center">
-                  <div className="relative max-w-lg -rotate-1 rounded-3xl border-4 border-black bg-lime-200 p-8 text-center shadow-[12px_12px_0px_0px_#000] dark:border-0 dark:shadow-white/30">
-                    <PipCoffeeSticker size={50} peel className="mx-auto" />
+      {/* Top Navigation Bar */}
+      <header className="relative z-10 flex h-20 shrink-0 items-center justify-between px-4 sm:px-8 dark:border-neutral-900 bg-white/80 backdrop-blur-md dark:bg-neutral-950/80">
+        <Link to="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+          <Home6 className="text-blue-500 hover:text-blue-700" />
+          <span className="font-light text-sm tracking-tight">read your next Artice or Blog</span>
+        </Link>
+      </header>
 
-                    <h1 className="font-serif text-3xl font-bold tracking-tight text-black sm:text-4xl">
-                      Tell me what you want to learn.
-                    </h1>
-                    <div className="mt-4 text-left text-base font-medium leading-6 text-neutral-700">
-                      <p className="font-bold">For example, ask about:</p>
-                      <ul className="mt-2 list-disc space-y-1 pl-6">
-                        <li>First-principles thinking 🤔.</li>
-                        <li>Database management systems 💻.</li>
-                        <li>World War II ⚠️.</li>
-                        <li>CORS, explained from first principles 🧠.</li>
-                        <li>Context engineering 🤖.</li>
-                        <li>Personal finance and budgeting tips 🤑.</li>
-                      </ul>
+      {/* Main Content Area */}
+      <div className="relative z-10 flex flex-1 flex-col min-h-0">
+        {/* Scrollable Chat & Empty State */}
+        <main ref={chatWindowRef} className="flex-1 overflow-y-auto px-4 py-8 sm:px-8">
+          <div className="mx-auto flex w-full max-w-4xl flex-col gap-8">
+            {/* Empty State Hero */}
+            {chats.length === 0 && !isLoading && (
+              <div className="flex min-h-[60vh] flex-col items-center justify-center text-center">
+                <div className="mb-6 flex justify-center">
+                  <PipCoffeeSticker size={80} peel />
+                </div>
+
+                <h1 className="font-serif text-4xl font-bold tracking-tight text-black sm:text-5xl md:text-6xl dark:text-white leading-tight">
+                  Tell us what <br className="hidden sm:block" />
+                  you want to learn.
+                </h1>
+
+                <p className="mt-6 max-w-lg text-base font-medium text-neutral-500 dark:text-neutral-400 leading-relaxed">
+                  Leely finds the best blogs or articles for you. Don't dig through the internet —
+                  we'll find them for you.
+                </p>
+              </div>
+            )}
+
+            {/* Chat History */}
+            {chats.map((chat, chatIndex) => (
+              <div key={chatIndex} className="space-y-6">
+                {/* User Query */}
+                <div className="flex justify-end">
+                  <div className="w-fit max-w-[90%] sm:max-w-[75%]">
+                    <div className="rounded-3xl rounded-br-sm bg-neutral-100 px-6 py-4 text-base font-medium leading-relaxed text-black dark:bg-neutral-800 dark:text-white">
+                      {chat.user_query}
                     </div>
                   </div>
                 </div>
-              )}
 
-              {/* Chat History */}
-              {chats.map((chat, chatIndex) => (
-                <div key={chatIndex} className="space-y-6 sm:space-y-8">
-                  {/* User Message */}
-                  <div className="flex justify-end">
-                    <div className="w-fit max-w-[92%] sm:max-w-[75%]">
-                      <div className="rounded-2xl rounded-br-sm border-2 border-black bg-[#1a1a1a] px-5 py-4 shadow-[4px_4px_0px_0px_#c4f75d]">
-                        <p className="wrap-break-word text-base font-medium leading-6 text-white">
-                          {chat.user_query}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
+                {/* Found Resources */}
+                {chat.found_resources?.length > 0 && (
+                  <div className="flex justify-start">
+                    <div className="w-full max-w-[95%] sm:max-w-[85%] space-y-4">
+                      {chat.found_resources.map((resource, resourceIndex) => (
+                        <article
+                          key={`${resource.url}-${resourceIndex}`}
+                          className="group relative rounded-3xl border border-neutral-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] dark:border-neutral-800 dark:bg-neutral-900 dark:hover:shadow-[0_8px_30px_rgb(0,0,0,0.3)]"
+                        >
+                          <h3 className="text-lg font-bold leading-snug text-black sm:text-xl dark:text-white pr-12">
+                            {resource.title}
+                          </h3>
 
-                  {/* Agent Resources */}
-                  {chat.found_resources?.length > 0 && (
-                    <div className="flex justify-start">
-                      <div className="w-full max-w-[98%] space-y-4 sm:max-w-[85%]">
-                        {chat.found_resources.map((resource, resourceIndex) => (
-                          <article
-                            key={`${resource.url}-${resourceIndex}`}
-                            className="rounded-2xl rounded-tl-sm border-2 border-black bg-[#fcf6c5] p-5 shadow-[6px_6px_0px_0px_#000] transition-colors duration-300 hover:-translate-y-1 hover:shadow-[8px_8px_0px_0px_#000] dark:border-neutral-600 dark:bg-neutral-800 dark:shadow-white/30"
-                          >
-                            <h3 className="wrap-break-word py-2 text-lg font-black leading-7 text-black sm:text-xl dark:text-white">
-                              {resource.title}
-                            </h3>
-
-                            <div className="mt-2 flex items-center gap-2">
-                              <span className="flex items-center rounded-md border-2 border-black bg-[#ff8ae2] px-2 py-1 text-xs font-bold shadow-[2px_2px_0px_0px_#000]">
-                                read <ArrowToDownLeft size={16} className="ml-1" />
-                              </span>
-
-                              <span className="rounded-md border-2 border-black bg-[#c4f75d] px-2 py-1 text-xs font-bold shadow-[2px_2px_0px_0px_#000] dark:text-black">
-                                score: {((resource.score || 0) * 100).toFixed(0)}%
-                              </span>
-                            </div>
-
+                          <div className="mt-4 flex flex-wrap items-center gap-3">
                             <a
                               href={resource.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="mt-4 block break-all text-sm font-bold text-blue-700 underline decoration-2 underline-offset-2 hover:text-blue-900 dark:text-sky-300 dark:hover:text-sky-200"
+                              className="inline-flex items-center gap-1.5 rounded-full bg-[#c4f75d] px-3 py-1.5 text-xs font-bold text-black transition-transform hover:scale-105"
                             >
-                              {resource.url}
+                              read <ArrowToDownLeft size={14} />
                             </a>
-                          </article>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              ))}
+                            <span className="inline-flex items-center rounded-full bg-[#fcabe7] px-3 py-1.5 text-xs font-bold text-black">
+                              score: {((resource.score || 0) * 100).toFixed(0)}%
+                            </span>
+                          </div>
 
-              {/* Loading State */}
-              {isLoading && (
-                <div className="flex justify-start">
-                  <div className="w-full max-w-[98%] sm:max-w-[85%]">
-                    <div className="rounded-2xl border-2 border-black bg-white p-5 shadow-[4px_4px_0px_0px_#000] transition-colors duration-300 dark:border-neutral-600 dark:bg-neutral-800 dark:shadow-[4px_4px_0px_0px_#c4f75d]">
-                      <AgentLoader />
+                          <a
+                            href={resource.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-4 block break-all text-sm font-medium text-[#1a1aff] hover:underline dark:text-blue-400"
+                          >
+                            {resource.url}
+                          </a>
+                        </article>
+                      ))}
                     </div>
                   </div>
-                </div>
-              )}
-            </div>
-          </main>
+                )}
+              </div>
+            ))}
 
-          {/* ---------- Pinned Search Form ---------- */}
-          <div className="relative z-20 shrink-0 border-t-2 border-black/10 dark:border-white/10">
-            <SearchForm />
+            {/* Loading State */}
+            {isLoading && (
+              <div className="flex justify-start">
+                <div className="w-full max-w-[95%] sm:max-w-[85%]">
+                  <div className="rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm dark:border-neutral-800 dark:bg-neutral-900">
+                    <AgentLoader />
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Spacer to prevent content from hiding behind the sticky search form */}
+            <div className="h-4" />
           </div>
+        </main>
+
+        {/* Pinned Search Form at Bottom Center */}
+        <div className="relative z-20 shrink-0 border-t border-neutral-100 bg-white dark:border-neutral-900 dark:bg-neutral-950">
+          <SearchForm />
         </div>
       </div>
 
-      {/* Settings Popup */}
-      <SettingsPopupWindow />
+      {/* Settings window Popup */}
+      <SettingsPopupWindow openSetting={isSettingsOpen} setSetting={setSettingsOpen} />
     </section>
   );
 }

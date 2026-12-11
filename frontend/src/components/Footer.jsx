@@ -70,7 +70,6 @@ export default function Footer() {
                 leely
               </span>
               <PipHeadphonesSticker size={90} peel />
-              <ascii-art piece="edge-orbit"></ascii-art>
             </a>
             <p className="text-[15px] leading-[1.65] text-[#5F5B68]">
               Leely helps you discover useful articles, blogs, discussions, and research — all from

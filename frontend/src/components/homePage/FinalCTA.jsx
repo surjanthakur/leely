@@ -2,9 +2,9 @@ import { DashboardRedirectButton } from '../indexComponents.js';
 import { Reveal } from './homeShared.jsx';
 import { PipThinkingSticker } from 'stick-it-up';
 
-export function FinalCTA() {
+export default function FinalCTA() {
   return (
-    <section className="relative overflow-hidden text-black  bg-linear-to-b from-[#a3d2ff] via-[#c2e0ff] to-[#f9f6f0] px-2 py-5 sm:px-8 lg:px-12 lg:py-28">
+    <section className="relative rounded-b-full overflow-hidden text-black  bg-linear-to-b from-[#a3d2ff] via-[#c2e0ff] to-[#f9f6f0] px-2 py-5 sm:px-8 lg:px-12 lg:py-28">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-50"
@@ -32,5 +32,3 @@ export function FinalCTA() {
     </section>
   );
 }
-
-export default FinalCTA;

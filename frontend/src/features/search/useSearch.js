@@ -39,8 +39,6 @@ export const useSearch = () => {
 
   // ---- window toggles ----
   const HandleSettingsWindow = useCallback(() => setSettingsOpen((v) => !v), []);
-  const HandleFiltersWindow = useCallback(() => setFilterOpen((v) => !v), []);
-
   // ---- chat management ----
   const HandleDeleteAllChats = useCallback(() => setChats([]), []);
 
@@ -96,6 +94,8 @@ export const useSearch = () => {
     // state
     isLoading,
     isSettingsOpen,
+    setSettingsOpen,
+    setFilterOpen,
     isFilterOpen,
     error,
     chats,
@@ -106,6 +106,5 @@ export const useSearch = () => {
     executeSearch,
     HandleDeleteAllChats,
     HandleSettingsWindow,
-    HandleFiltersWindow,
   };
 };

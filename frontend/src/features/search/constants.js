@@ -19,24 +19,3 @@ export const INCLUDE_DOMAINS_OPTIONS = [
   { domain: 'scholar.google.com', name: 'googleScholar' },
   { domain: 'news.ycombinator.com', name: 'hacker news' },
 ];
-
-// Local storage helpers
-export function getStoredMaxResults() {
-  try {
-    const stored = Number(localStorage.getItem(MAX_RESULTS_KEY));
-    return MAX_RESULTS_OPTIONS.includes(stored) ? stored : DEFAULT_MAX_RESULTS;
-  } catch {
-    return DEFAULT_MAX_RESULTS;
-  }
-}
-
-export function getStoredSearchDepth() {
-  try {
-    const stored = localStorage.getItem(SEARCH_DEPTH_KEY);
-    return SEARCH_DEPTH_OPTIONS.some((option) => option.value === stored)
-      ? stored
-      : DEFAULT_SEARCH_DEPTH;
-  } catch {
-    return DEFAULT_SEARCH_DEPTH;
-  }
-}

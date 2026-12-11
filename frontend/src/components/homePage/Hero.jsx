@@ -23,7 +23,7 @@ export default function HeroPage() {
   return (
     <section
       ref={ref}
-      className="relative isolate overflow-hidden bg-linear-to-b from-[#a3d2ff] via-[#c2e0ff] to-[#f9f6f0] px-4 pt-6 pb-32 sm:px-6 lg:px-8"
+      className="relative isolate rounded-t-full overflow-hidden bg-linear-to-b from-[#a3d2ff] via-[#c2e0ff] to-[#f9f6f0] px-4 pt-6 pb-32 sm:px-6 lg:px-8"
     >
       {/* Background Decorative Blur (Optional) */}
       <div className="absolute top-0 left-1/2 -z-10 h-125 w-200 -translate-x-1/2 rounded-full bg-white/40 blur-[120px]"></div>
@@ -83,16 +83,6 @@ export default function HeroPage() {
             </svg>
           </button>
         </motion.div>
-      </motion.div>
-
-      {/* Dashboard Mockup UI */}
-      <motion.div
-        initial={{ opacity: 0, y: 40 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.4 }}
-        className="relative mx-auto mt-20 max-w-6xl rounded-[2.5rem] border border-white/60 bg-white/80 p-3 shadow-2xl backdrop-blur-xl sm:p-5"
-      >
-        <div className="rounded-4xl bg-[#f8f9fc] p-4 sm:p-6 lg:p-8">demo video</div>
       </motion.div>
     </section>
   );
