@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { motion, useScroll, useMotionValue, useMotionValueEvent, useSpring } from 'framer-motion';
+import { motion, useScroll, useMotionValue, useMotionValueEvent } from 'framer-motion';
 
 import DashboardRedirectButton from '../DashboardRedirectButton';
 import { PeaceHandSticker, NazarSticker, CuriousGlobeSticker } from 'stick-it-up';
@@ -31,13 +31,6 @@ export default function HeroPage() {
   // Full rounded initially
   const targetRadius = useMotionValue(9999);
 
-  // Smooth radius animation
-  const borderRadius = useSpring(targetRadius, {
-    stiffness: 160,
-    damping: 25,
-    mass: 0.8,
-  });
-
   // Detect scroll direction
   useMotionValueEvent(scrollY, 'change', (latest) => {
     const previous = scrollY.getPrevious();
@@ -56,25 +49,13 @@ export default function HeroPage() {
   return (
     <motion.section
       ref={ref}
-      style={{
-        borderTopLeftRadius: borderRadius,
-        borderTopRightRadius: borderRadius,
-      }}
       className="
         relative isolate overflow-hidden
         bg-linear-to-b from-[#a3d2ff] via-[#c2e0ff] to-[#f9f6f0]
         px-4 pt-6 pb-32 sm:px-6 lg:px-8
       "
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-50"
-        style={{
-          backgroundImage:
-            'linear-gradient(#eaf3ff 1px, transparent 1px), linear-gradient(90deg, #eaf3ff 1px, transparent 1px)',
-          backgroundSize: '40px 80px',
-        }}
-      />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-50" />
       {/* Main Hero Content */}
       <motion.div
         variants={containerVariants}
