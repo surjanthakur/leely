@@ -15,8 +15,8 @@ createRoot(document.getElementById('root')).render(
       <BrowserRouter>
         <Suspense
           fallback={
-            <div className="p-10 align-middle justify-center text-center bg-black/50" role="status">
-              <ascii-art piece="morse" options='{"text":"loading page"}'></ascii-art>
+            <div className="p-10 align-middle justify-center text-center" role="status">
+              Wait Loading Page...
             </div>
           }
         >

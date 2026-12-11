@@ -53,6 +53,8 @@ export default function SearchForm() {
       include_domains: includeDomains,
     };
 
+    console.log(payload);
+
     if (payload.query.length > 100) {
       alert('Query exceeds maximum length of 100 characters.');
       return;
@@ -144,6 +146,7 @@ export default function SearchForm() {
                   <Filter3 size={24} />
                   filters
                 </button>
+
                 {/* filters window */}
                 <FiltersWindow
                   isOpen={isFiltersWindowOpen}
