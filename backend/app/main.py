@@ -34,13 +34,12 @@ app = FastAPI(
 
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 register_leely_exception_handlers(app)
-normalized_allowed_origins: list[str] = [project_env_settings.FRONTEND_ORIGIN.strip()]
 
 
 # CORS middleware
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=normalized_allowed_origins,
+    allow_origins=[project_env_settings.FRONTEND_ORIGIN],
     allow_credentials=True,
     allow_methods=["POST ,GET"],
     allow_headers=["*"],
