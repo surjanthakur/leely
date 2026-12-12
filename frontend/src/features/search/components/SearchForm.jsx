@@ -6,6 +6,12 @@ import { Setting2, Trash2, Filter3, Search2 } from 'reicon-react';
 import { FiltersWindow, SettingsPopupWindow } from '../../../components/indexComponents.js';
 
 export default function SearchForm() {
+  const [maxResults, setMaxResults] = useState(null);
+  const [searchDepth, setSearchDepth] = useState(null);
+  const [includeDomains, setIncludeDomains] = useState([]);
+
+  const filtersWrapperRef = useRef(null);
+
   const {
     executeSearch,
     isLoading,
@@ -13,8 +19,10 @@ export default function SearchForm() {
     HandleSettingsWindow,
     isSettingsOpen,
     setSettingsOpen,
+    ToggleFiltersWindow,
+    isFiltersWindowOpen,
     error,
-  } = useSearch();
+  } = useSearch(); // seach hook
 
   const {
     register,
@@ -23,17 +31,6 @@ export default function SearchForm() {
   } = useForm({
     defaultValues: { query: '' },
   });
-
-  const [maxResults, setMaxResults] = useState(null);
-  const [searchDepth, setSearchDepth] = useState(null);
-  const [includeDomains, setIncludeDomains] = useState([]);
-  const [isFiltersWindowOpen, setIsFiltersWindowOpen] = useState(false);
-
-  const filtersWrapperRef = useRef(null);
-
-  const ToggleFiltersWindow = () => {
-    setIsFiltersWindowOpen((prev) => !prev);
-  };
 
   const toggleDomain = (domain) => {
     setIncludeDomains((prev) =>
@@ -61,7 +58,9 @@ export default function SearchForm() {
       return;
     }
     try {
-      await executeSearch(payload);
+      console.log('search form: executing executeSearch function.');
+      const newchat = await executeSearch(payload);
+      console.log(newchat);
     } catch {
       alert(error);
     }
@@ -135,6 +134,12 @@ export default function SearchForm() {
                 delete all chats
               </button>
 
+              {/* settings window */}
+              <SettingsPopupWindow
+                isSettingsOpen={isSettingsOpen}
+                setSettingsWindow={setSettingsOpen}
+              />
+
               {/* Filters button + popup (popup must live inside this relative wrapper) */}
               <div className="relative" ref={filtersWrapperRef}>
                 <button
@@ -161,12 +166,6 @@ export default function SearchForm() {
                   setSearchDepth={setSearchDepth}
                   includeDomains={includeDomains}
                   toggleDomain={toggleDomain}
-                />
-
-                {/* settings window */}
-                <SettingsPopupWindow
-                  isSettingsOpen={isSettingsOpen}
-                  setSettingsWindow={setSettingsOpen}
                 />
               </div>
             </div>

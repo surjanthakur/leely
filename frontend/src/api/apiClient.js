@@ -15,6 +15,7 @@ const ApiClient = axios.create({
 // Handle successful and failed HTTP responses centrally.
 ApiClient.interceptors.response.use(
   (response) => {
+    console.log('apiclient return response.');
     return response; //return the backend response structure.
   },
 

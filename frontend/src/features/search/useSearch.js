@@ -9,7 +9,7 @@ const RECENT_COUNT = 5;
 export const useSearch = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [isSettingsOpen, setSettingsOpen] = useState(false);
-  const [isFilterOpen, setFilterOpen] = useState(false);
+  const [isFiltersWindowOpen, setIsFiltersWindowOpen] = useState(false);
   const [error, setError] = useState(null);
 
   const [chats, setChats] = useState(() => {
@@ -40,14 +40,19 @@ export const useSearch = () => {
   // ---- window toggles ----
   const HandleSettingsWindow = useCallback(() => setSettingsOpen((v) => !v), []);
 
+  const ToggleFiltersWindow = useCallback(() => setIsFiltersWindowOpen((v) => !v), []);
+
   // ---- chat management ----
   const HandleDeleteAllChats = useCallback(() => setChats([]), []);
 
   // ---- main api call action ----
   const executeSearch = useCallback(async (payload) => {
+    console.log('checking if user query exists or not');
+
     const query = payload?.query?.trim();
+
     if (!query) {
-      setError('Search query cannot be empty');
+      alert('search query cannot be empty.');
       return null;
     }
 
@@ -60,6 +65,8 @@ export const useSearch = () => {
     setError(null);
 
     try {
+      console.log('calling searchApi with payload and signal of abort req.');
+
       const data = await SearchApi({ ...payload, query }, { signal: controller.signal });
 
       // canonical chat record: query first, then results, then metadata
@@ -70,8 +77,10 @@ export const useSearch = () => {
         results_from: payload.include_domains,
         createdAt: new Date().toISOString(),
       };
+      console.log(`updating chats state with new chat_data: ${newChat}`);
 
       setChats((prev) => [newChat, ...prev].slice(0, MAX_HISTORY));
+
       return newChat;
     } catch (err) {
       if (err.name !== 'AbortError') {
@@ -96,8 +105,8 @@ export const useSearch = () => {
     isLoading,
     isSettingsOpen,
     setSettingsOpen,
-    setFilterOpen,
-    isFilterOpen,
+    isFiltersWindowOpen,
+    ToggleFiltersWindow,
     error,
     chats,
     recentChats,
