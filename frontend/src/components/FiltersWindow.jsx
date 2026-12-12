@@ -1,3 +1,4 @@
+import { AnimatePresence, motion } from 'motion/react';
 import { X } from 'reicon-react';
 
 import {
@@ -57,111 +58,136 @@ function FiltersWindow({
   toggleDomain,
 }) {
   return (
-    <div
-      role="dialog"
-      aria-modal="false"
-      aria-hidden={!isOpen}
-      aria-label="Search filters"
-      className={`
-        absolute bottom-full left-0 z-50 mb-3 w-[min(30rem,calc(100vw-2rem))]
-        max-h-[80vh] overflow-y-auto rounded-3xl border border-slate-200/80
-        bg-white p-6 shadow-[0_16px_50px_rgba(38,78,150,0.14)]
-        transition-all duration-200 ease-out dark:border-none dark:bg-neutral-900
-        dark:shadow-[0_16px_50px_rgba(0,0,0,0.3)] backdrop-blur-3xl
-        ${
-          isOpen
-            ? 'pointer-events-auto translate-y-0 opacity-100'
-            : 'pointer-events-none translate-y-2 opacity-0'
-        }
-      `}
-    >
-      {/* Close button */}
-      <button
-        type="button"
-        onClick={onClose}
-        aria-label="Close filters"
-        tabIndex={isOpen ? 0 : -1}
-        className="
-          absolute right-5 top-5
-          flex h-9 w-9 items-center justify-center
-          rounded-full
-          text-slate-500
-          transition-colors duration-200
-          hover:bg-[#edf5ff] hover:text-[#2450e8]
-          focus-visible:outline-none
-          focus-visible:ring-2 focus-visible:ring-[#2450e8]
-          dark:text-slate-400
-          dark:hover:bg-slate-800 dark:hover:text-white
-        "
-      >
-        <X size={19} strokeWidth={1.8} />
-      </button>
-
-      {/* Header */}
-      <div className="mb-8 pr-10">
-        <h2
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          role="dialog"
+          aria-modal="false"
+          aria-label="Search filters"
+          initial={{
+            opacity: 0,
+            y: 12,
+            scale: 0.96,
+          }}
+          animate={{
+            opacity: 1,
+            y: 0,
+            scale: 1,
+          }}
+          exit={{
+            opacity: 0,
+            y: 8,
+            scale: 0.97,
+            transition: {
+              duration: 0.13,
+              ease: [0.4, 0, 1, 1],
+            },
+          }}
+          transition={{
+            duration: 0.2,
+            ease: [0.16, 1, 0.3, 1],
+          }}
+          style={{ transformOrigin: 'bottom left' }}
           className="
-            font-serif text-3xl font-medium
-            tracking-tight text-slate-900
-            dark:text-white
+            absolute bottom-full left-0 z-50 mb-3
+            w-[min(30rem,calc(100vw-2rem))]
+            max-h-[80vh] overflow-y-auto
+            rounded-3xl border border-slate-200/80
+            bg-white p-6
+            shadow-[0_16px_50px_rgba(38,78,150,0.14)]
+            dark:border-none dark:bg-neutral-900
+            dark:shadow-[0_16px_50px_rgba(0,0,0,0.3)]
+            backdrop-blur-3xl
           "
         >
-          Search filters
-        </h2>
+          {/* Close button */}
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close filters"
+            className="
+              absolute right-5 top-5
+              flex h-9 w-9 items-center justify-center
+              rounded-full
+              text-slate-500
+              transition-colors duration-200
+              hover:bg-[#edf5ff] hover:text-[#2450e8]
+              focus-visible:outline-none
+              focus-visible:ring-2 focus-visible:ring-[#2450e8]
+              dark:text-slate-400
+              dark:hover:bg-slate-800 dark:hover:text-white
+            "
+          >
+            <X size={19} strokeWidth={1.8} />
+          </button>
 
-        <p className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
-          Fine-tune your search and discover better reads.
-        </p>
-      </div>
+          {/* Header */}
+          <div className="mb-8 pr-10">
+            <h2
+              className="
+                font-serif text-3xl font-medium
+                tracking-tight text-slate-900
+                dark:text-white
+              "
+            >
+              Search filters
+            </h2>
 
-      <div className="flex flex-col gap-7">
-        {/* Max results */}
-        <FilterSection title="Max results" description="How many articles should Leely find?">
-          {MAX_RESULTS_OPTIONS.map((val) => (
-            <FilterOption
-              key={val}
-              label={val.toString()}
-              isActive={maxResults === val}
-              onClick={() => setMaxResults(val)}
-            />
-          ))}
-        </FilterSection>
+            <p className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
+              Fine-tune your search and discover better reads.
+            </p>
+          </div>
 
-        <div className="h-px bg-slate-100 dark:bg-slate-800" />
+          <div className="flex flex-col gap-7">
+            {/* Max results */}
+            <FilterSection title="Max results" description="How many articles should Leely find?">
+              {MAX_RESULTS_OPTIONS.map((val) => (
+                <FilterOption
+                  key={val}
+                  label={val.toString()}
+                  isActive={maxResults === val}
+                  onClick={() => setMaxResults(val)}
+                />
+              ))}
+            </FilterSection>
 
-        {/* Reasoning effort */}
-        <FilterSection
-          title="Reasoning effort"
-          description="Choose how deeply Leely explores your topic."
-        >
-          {SEARCH_DEPTH_OPTIONS.map((opt) => (
-            <FilterOption
-              key={opt.value}
-              label={opt.label}
-              isActive={searchDepth === opt.value}
-              onClick={() => setSearchDepth(opt.value)}
-            />
-          ))}
-        </FilterSection>
+            <div className="h-px bg-slate-100 dark:bg-slate-800" />
 
-        <div className="h-px bg-slate-100 dark:bg-slate-800" />
+            {/* Reasoning effort */}
+            <FilterSection
+              title="Reasoning effort"
+              description="Choose how deeply Leely explores your topic."
+            >
+              {SEARCH_DEPTH_OPTIONS.map((opt) => (
+                <FilterOption
+                  key={opt.value}
+                  label={opt.label}
+                  isActive={searchDepth === opt.value}
+                  onClick={() => setSearchDepth(opt.value)}
+                />
+              ))}
+            </FilterSection>
 
-        {/* Search domains */}
-        <FilterSection
-          title="Search from"
-          description="Select the sources you'd like Leely to explore."
-        >
-          {INCLUDE_DOMAINS_OPTIONS.map((opt) => (
-            <FilterOption
-              key={opt.domain}
-              label={opt.name}
-              isActive={includeDomains.includes(opt.domain)}
-              onClick={() => toggleDomain(opt.domain)}
-            />
-          ))}
-        </FilterSection>
-      </div>
-    </div>
+            <div className="h-px bg-slate-100 dark:bg-slate-800" />
+
+            {/* Search domains */}
+            <FilterSection
+              title="Search from"
+              description="Select the sources you'd like Leely to explore."
+            >
+              {INCLUDE_DOMAINS_OPTIONS.map((opt) => (
+                <FilterOption
+                  key={opt.domain}
+                  label={opt.name}
+                  isActive={includeDomains.includes(opt.domain)}
+                  onClick={() => toggleDomain(opt.domain)}
+                />
+              ))}
+            </FilterSection>
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }
 
