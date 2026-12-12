@@ -13,6 +13,7 @@ export default function SearchForm() {
     HandleSettingsWindow,
     isSettingsOpen,
     setSettingsOpen,
+    error,
   } = useSearch();
 
   const {
@@ -59,8 +60,11 @@ export default function SearchForm() {
       alert('Query exceeds maximum length of 100 characters.');
       return;
     }
-
-    await executeSearch(payload);
+    try {
+      await executeSearch(payload);
+    } catch {
+      alert(error);
+    }
   };
 
   return (

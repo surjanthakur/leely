@@ -45,18 +45,9 @@ const NormalizeApiError = (error) => {
 
   // Handle FastAPI/Pydantic req validation errors.
   if (status === 422 && Array.isArray(data?.detail)) {
-    const fieldErrors = {};
-
-    data.detail.forEach((item) => {
-      const field = item.loc?.[item.loc.length - 1] || 'form';
-
-      fieldErrors[field] = item.msg || 'Invalid value.';
-    });
-
     return new ApiErrorClass({
       message: 'Please check your input and try again.',
       status,
-      fieldErrors,
     });
   }
 
