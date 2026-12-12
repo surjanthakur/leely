@@ -42,7 +42,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[project_env_settings.FRONTEND_ORIGIN],
     allow_credentials=True,
-    allow_methods=["POST ,GET"],
+    allow_methods=["*"],
     allow_headers=["*"],
 )
 
@@ -66,6 +66,7 @@ async def log_response_time(request: Request, call_next):
         f"Request: {request.url.path} [{request.base_url}] completed in {process_time:.4f} seconds."
     )
     return response
+
 
 # routers
 app.include_router(router=search_router)

@@ -1,10 +1,6 @@
 // hooks/useSearch.js
-import { useState, useCallback, useEffect, useRef } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import SearchApi from './searchApi.js';
-
-const STORAGE_KEY = 'lily_chats';
-const MAX_HISTORY = 100;
-const RECENT_COUNT = 5;
 
 export const useSearch = () => {
   const [isLoading, setIsLoading] = useState(false);
@@ -12,9 +8,9 @@ export const useSearch = () => {
   const [isFiltersWindowOpen, setIsFiltersWindowOpen] = useState(false);
   const [error, setError] = useState(null);
 
-  const [chats, setChats] = useState(() => {
+  const [allChats, setAllChats] = useState(() => {
     try {
-      const stored = localStorage.getItem(STORAGE_KEY);
+      const stored = localStorage.getItem('leely_chats');
       const parsed = stored ? JSON.parse(stored) : [];
       return Array.isArray(parsed) ? parsed : [];
     } catch {
@@ -23,27 +19,22 @@ export const useSearch = () => {
     }
   });
 
-  const abortRef = useRef(null);
-
-  // Cancel in-flight request on unmount
-  useEffect(() => () => abortRef.current?.abort(), []);
-
-  // Single source of truth: any chats change is persisted
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(chats));
-    } catch {
-      console.error('Failed to update chats in localstorage');
-    }
-  }, [chats]);
-
   // ---- window toggles ----
   const HandleSettingsWindow = useCallback(() => setSettingsOpen((v) => !v), []);
 
   const ToggleFiltersWindow = useCallback(() => setIsFiltersWindowOpen((v) => !v), []);
 
   // ---- chat management ----
-  const HandleDeleteAllChats = useCallback(() => setChats([]), []);
+  const HandleDeleteAllChats = useCallback(() => setAllChats([]), []);
+
+  // update chats
+  useEffect(() => {
+    try {
+      localStorage.setItem('leely_chats', JSON.stringify(allChats));
+    } catch (error) {
+      console.error('Failed to save chats:', error);
+    }
+  }, [allChats]);
 
   // ---- main api call action ----
   const executeSearch = useCallback(async (payload) => {
@@ -56,18 +47,13 @@ export const useSearch = () => {
       return null;
     }
 
-    // cancel previous search + arm a fresh one
-    abortRef.current?.abort();
-    const controller = new AbortController();
-    abortRef.current = controller;
-
     setIsLoading(true);
     setError(null);
 
     try {
       console.log('calling searchApi with payload and signal of abort req.');
 
-      const data = await SearchApi({ ...payload, query }, { signal: controller.signal });
+      const data = await SearchApi({ ...payload, query });
 
       // canonical chat record: query first, then results, then metadata
       const newChat = {
@@ -78,8 +64,7 @@ export const useSearch = () => {
         createdAt: new Date().toISOString(),
       };
       console.log(`updating chats state with new chat_data: ${newChat}`);
-
-      setChats((prev) => [newChat, ...prev].slice(0, MAX_HISTORY));
+      setAllChats((prev) => [newChat, ...prev]);
 
       return newChat;
     } catch (err) {
@@ -88,17 +73,9 @@ export const useSearch = () => {
       }
       return null;
     } finally {
-      // only the *current* request may clear loading
-      if (abortRef.current === controller) {
-        setIsLoading(false);
-        abortRef.current = null;
-      }
+      setIsLoading(false);
     }
   }, []);
-
-  // ---- derived ----
-  const recentChats = chats.slice(0, RECENT_COUNT);
-  const oldChats = chats.slice(RECENT_COUNT);
 
   return {
     // state
@@ -108,10 +85,7 @@ export const useSearch = () => {
     isFiltersWindowOpen,
     ToggleFiltersWindow,
     error,
-    chats,
-    recentChats,
-    oldChats,
-
+    allChats,
     // actions
     executeSearch,
     HandleDeleteAllChats,
