@@ -3,7 +3,8 @@ from time import perf_counter
 import uvicorn
 from fastapi import FastAPI, Request, status
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.middleware.trustedhost import TrustedHostMiddleware
+
+# from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 
@@ -46,13 +47,13 @@ app.add_middleware(
 )
 
 
-app.add_middleware(
-    TrustedHostMiddleware,
-    allowed_hosts=[
-        project_env_settings.BACKEND_HOSTNAME,
-        project_env_settings.FRONTEND_HOSTNAME,
-    ],
-)
+# app.add_middleware(
+#     TrustedHostMiddleware,
+#     allowed_hosts=[
+#         project_env_settings.BACKEND_HOSTNAME,
+#         project_env_settings.FRONTEND_HOSTNAME,
+#     ],
+# )
 
 
 # Logging time taken for each api request
@@ -66,7 +67,7 @@ async def log_response_time(request: Request, call_next):
     )
     return response
 
-
+# routers
 app.include_router(router=search_router)
 
 
@@ -77,12 +78,6 @@ def health_checks_route():
 
 
 if __name__ == "__main__":
-    logger.info(
-        "Starting leely Backend on http://%s:%s/",
-        project_env_settings.APP_HOST,
-        str(project_env_settings.APP_PORT),
-    )
-
     uvicorn.run(
         app, host=project_env_settings.APP_HOST, port=project_env_settings.APP_PORT
     )
