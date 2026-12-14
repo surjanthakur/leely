@@ -11,6 +11,7 @@ import Navbar from './Navbar.jsx';
 import AgentLoader from './AgentLoader.jsx';
 import SettingsPopupWindow from './settingsWindow.jsx';
 import FiltersWindow from './FiltersWindow.jsx';
+import UserChats from './UserChats.jsx';
 
 export {
   SettingsPopupWindow,
@@ -22,4 +23,5 @@ export {
   HeroPage,
   Features,
   FinalCTA,
+  UserChats,
 };
