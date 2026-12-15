@@ -59,7 +59,8 @@ export default function SearchForm() {
     }
     try {
       console.log('search form: executing executeSearch function.');
-      await executeSearch(payload);
+      const newchat = await executeSearch(payload);
+      console.log(newchat.results);
     } catch {
       alert(error);
     }
