@@ -6,7 +6,6 @@ const SearchApi = async (payload) => {
   const response = await ApiClient.post('/search', payload);
 
   const data = response.data;
-  console.log(data);
 
   //response validation.
   if (!data || !Array.isArray(data)) {
@@ -15,7 +14,6 @@ const SearchApi = async (payload) => {
       status: 502,
     });
   }
-  console.log('returning response from fastapi server.');
   return data;
 };
 

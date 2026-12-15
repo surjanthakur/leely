@@ -38,8 +38,6 @@ export const useSearch = () => {
 
   // ---- main api call action ----
   const executeSearch = useCallback(async (payload) => {
-    console.log('checking if user query exists or not');
-
     const query = payload?.query?.trim();
 
     if (!query) {
@@ -51,9 +49,7 @@ export const useSearch = () => {
     setError(null);
 
     try {
-      console.log('calling searchApi with payload and signal of abort req.');
-
-      const data = await SearchApi({ ...payload, query });
+      const data = await SearchApi({ ...payload });
 
       // canonical chat record: query first, then results, then metadata
       const newChat = {
@@ -63,7 +59,9 @@ export const useSearch = () => {
         results_from: payload.include_domains,
         createdAt: new Date().toISOString(),
       };
-      console.log(`updating chats state with new chat_data: ${newChat}`);
+
+      console.log(`new chat created: ${newChat}`);
+
       setAllChats((prev) => [newChat, ...prev]);
 
       return newChat;

@@ -30,19 +30,19 @@ export default function Dashboard() {
         </Link>
       </header>
 
+      {/* User Articles / Reading Shelf */}
+      <main className="min-h-0 flex-1 overflow-y-auto px-4 py-6 sm:px-8 sm:py-8">
+        <div className="mx-auto w-full max-w-7xl">
+          <UserChats />
+        </div>
+      </main>
+
       {/* Main Content */}
       <div className="relative z-10 flex min-h-0 flex-1 flex-col">
         {/* Search Section */}
         <div className="relative z-20 shrink-0 border-b border-neutral-100 bg-white/90 dark:border-neutral-900 dark:bg-neutral-950/90">
           <SearchForm />
         </div>
-
-        {/* User Articles / Reading Shelf */}
-        <main className="min-h-0 flex-1 overflow-y-auto px-4 py-6 sm:px-8 sm:py-8">
-          <div className="mx-auto w-full max-w-7xl">
-            <UserChats />
-          </div>
-        </main>
       </div>
     </section>
   );
