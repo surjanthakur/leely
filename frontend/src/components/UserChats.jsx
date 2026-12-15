@@ -109,12 +109,7 @@ export default function UserChats() {
 
               {/* Article link */}
               {chat.link && (
-                <a
-                  href={chat.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex shrink-0 items-center gap-2 rounded-full border-2 border-blue-700 bg-blue-600 px-4 py-2 font-mono text-xs font-bold text-white shadow-[2px_3px_0_#172554] transition-all hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-[3px_4px_0_#172554] active:translate-y-0 active:shadow-none"
-                >
+                <a href={chat.link} target="_blank" rel="noopener noreferrer" className="button">
                   Read article
                   <span aria-hidden="true">↗</span>
                 </a>

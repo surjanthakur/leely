@@ -10,9 +10,9 @@ export const useSearch = () => {
 
   const [allChats, setAllChats] = useState(() => {
     try {
-      const stored = localStorage.getItem('leely_chats');
-      const parsed = stored ? JSON.parse(stored) : [];
-      return Array.isArray(parsed) ? parsed : [];
+      const storedChats = localStorage.getItem('leely_chats');
+      const parsedchats = storedChats ? JSON.parse(storedChats) : [];
+      return Array.isArray(parsedchats) ? parsedchats : [];
     } catch {
       alert('Failed to load chats:');
       return [];
