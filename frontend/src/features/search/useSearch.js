@@ -62,8 +62,6 @@ export const useSearch = () => {
 
       setAllChats((prev) => [newChat, ...prev]);
 
-      console.log(`new chat resources: ${newChat}`);
-
       return newChat;
     } catch (err) {
       if (err.name !== 'AbortError') {

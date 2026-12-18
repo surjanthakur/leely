@@ -143,7 +143,7 @@ export default function UserChats() {
                 </div>
 
                 <h3 className="font-serif text-xl leading-snug text-slate-950 sm:text-2xl">
-                  {chat.query || 'Untitled search'}
+                  your query: {chat.query || 'Untitled search'}
                 </h3>
 
                 <div className="mt-4 flex flex-wrap items-center gap-2">
