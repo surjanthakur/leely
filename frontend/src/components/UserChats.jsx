@@ -127,7 +127,7 @@ export default function UserChats() {
 
           return (
             <article
-              key={`${chat.createdAt ?? chat.query ?? 'search'}-${chatIndex}`}
+              key={`${chatIndex}`}
               className="overflow-hidden rounded-2xl border border-slate-300 bg-white/80 shadow-[4px_4px_0_rgba(0,0,0,0.06)]"
             >
               {/* Search session header */}
@@ -180,7 +180,7 @@ export default function UserChats() {
 
                       return (
                         <div
-                          key={article?.link ?? `${chatIndex}-${articleIndex}`}
+                          key={`${articleIndex}`}
                           className="group flex flex-col rounded-2xl border border-slate-200 bg-[#f7faff] p-5 transition-all duration-200 hover:-translate-y-1 hover:border-black hover:shadow-[4px_5px_0_rgba(0,0,0,0.10)]"
                         >
                           {/* Article top section */}
