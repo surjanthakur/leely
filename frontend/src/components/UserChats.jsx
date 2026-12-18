@@ -3,7 +3,13 @@ import { useSearch } from '../features/indexfeatures';
 export default function UserChats() {
   const { allChats, isLoading } = useSearch();
 
+  // Each item represents one search session.
   const chats = Array.isArray(allChats) ? allChats : [];
+
+  // Total number of articles across every search session.
+  const totalArticles = chats.reduce((total, chat) => {
+    return total + (Array.isArray(chat?.results) ? chat.results.length : 0);
+  }, 0);
 
   // Convert score from 0–1 into a percentage.
   const formatScore = (score) => {
@@ -14,18 +20,59 @@ export default function UserChats() {
     return `${(Math.min(1, Math.max(0, value)) * 100).toFixed(2)}%`;
   };
 
+  // Format the search creation date.
+  const formatDate = (date) => {
+    if (!date) return 'Unknown date';
+
+    const parsedDate = new Date(date);
+
+    if (Number.isNaN(parsedDate.getTime())) return 'Unknown date';
+
+    return new Intl.DateTimeFormat('en-IN', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+    }).format(parsedDate);
+  };
+
+  // Support both normal URLs and Markdown-style links.
+  const getSafeUrl = (value) => {
+    if (typeof value !== 'string') return null;
+
+    const markdownMatch = value.match(/^\[([^\]]+)\]\((https?:\/\/[^)]+)\)$/);
+    const candidate = markdownMatch ? markdownMatch[2] : value.trim();
+
+    try {
+      const url = new URL(candidate);
+
+      if (url.protocol === 'http:' || url.protocol === 'https:') {
+        return url.href;
+      }
+
+      return null;
+    } catch {
+      return null;
+    }
+  };
+
   if (isLoading) {
     return (
-      <section className="grid grid-cols-1 gap-5 md:grid-cols-2">
-        {Array.from({ length: 4 }).map((_, index) => (
+      <section className="space-y-6">
+        {Array.from({ length: 3 }).map((_, index) => (
           <div
             key={index}
             className="animate-pulse rounded-2xl border border-slate-300 bg-white/80 p-6 shadow-[4px_4px_0_rgba(0,0,0,0.08)]"
           >
-            <div className="mb-4 h-5 w-3/4 rounded bg-slate-200" />
+            <div className="mb-4 h-5 w-2/3 rounded bg-slate-200" />
             <div className="mb-2 h-3 w-full rounded bg-slate-200" />
-            <div className="mb-6 h-3 w-2/3 rounded bg-slate-200" />
-            <div className="h-8 w-24 rounded bg-slate-200" />
+            <div className="mb-6 h-3 w-1/3 rounded bg-slate-200" />
+
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <div className="h-36 rounded-xl bg-slate-200" />
+              <div className="h-36 rounded-xl bg-slate-200" />
+            </div>
           </div>
         ))}
       </section>
@@ -47,8 +94,8 @@ export default function UserChats() {
   }
 
   return (
-    <section className="space-y-6">
-      {/* Section heading */}
+    <section className="space-y-8">
+      {/* Library heading */}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="mb-1 font-mono text-xs font-bold uppercase tracking-[0.2em] text-blue-600">
@@ -62,61 +109,134 @@ export default function UserChats() {
           </p>
         </div>
 
-        <span className="rounded-full border border-slate-300 bg-white px-4 py-2 font-mono text-xs text-slate-600">
-          {chats.length} {chats.length === 1 ? 'ARTICLE' : 'ARTICLES'}
-        </span>
+        <div className="flex flex-wrap gap-2">
+          <span className="rounded-full border border-slate-300 bg-white px-4 py-2 font-mono text-xs text-slate-600">
+            {chats.length} {chats.length === 1 ? 'SEARCH' : 'SEARCHES'}
+          </span>
+
+          <span className="rounded-full border border-slate-300 bg-white px-4 py-2 font-mono text-xs text-slate-600">
+            {totalArticles} {totalArticles === 1 ? 'ARTICLE' : 'ARTICLES'}
+          </span>
+        </div>
       </div>
 
-      {/* Article cards */}
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-        {chats.map((chat, index) => (
-          <article
-            key={chat.id ?? chat.link ?? index}
-            className="group flex flex-col rounded-2xl border border-slate-300 bg-[#f7faff] p-6 shadow-[4px_4px_0_rgba(0,0,0,0.08)] transition-all duration-200 hover:-translate-y-1 hover:border-black hover:shadow-[5px_6px_0_rgba(0,0,0,0.12)]"
-          >
-            {/* Card top section */}
-            <div className="mb-4 flex items-center justify-between gap-3">
-              <span className="rounded-lg border border-black bg-[#b9f45b] px-3 py-1.5 font-mono text-xs font-bold text-black">
-                #{String(index + 1).padStart(2, '0')}
-              </span>
+      {/* Search sessions */}
+      <div className="space-y-8">
+        {chats.map((chat, chatIndex) => {
+          const results = Array.isArray(chat?.results) ? chat.results : [];
 
-              <span className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 font-mono text-xs font-bold text-blue-700">
-                {formatScore(chat.score)}
-              </span>
-            </div>
+          return (
+            <article
+              key={`${chat.createdAt ?? chat.query ?? 'search'}-${chatIndex}`}
+              className="overflow-hidden rounded-2xl border border-slate-300 bg-white/80 shadow-[4px_4px_0_rgba(0,0,0,0.06)]"
+            >
+              {/* Search session header */}
+              <div className="border-b border-slate-200 bg-[#f7faff] p-5 sm:p-6">
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+                  <span className="rounded-lg border border-black bg-[#b9f45b] px-3 py-1.5 font-mono text-xs font-bold text-black">
+                    SEARCH #{String(chatIndex + 1).padStart(2, '0')}
+                  </span>
 
-            {/* Title */}
-            <h3 className="font-serif text-xl leading-snug text-slate-950 transition-colors group-hover:text-blue-700">
-              {chat.title || 'Untitled article'}
-            </h3>
+                  <span className="font-mono text-xs text-slate-500">
+                    {formatDate(chat.createdAt)}
+                  </span>
+                </div>
 
-            {/* About */}
-            <p className="mt-3 line-clamp-3 font-mono text-sm leading-6 text-slate-500">
-              {chat.about || 'No description available for this article.'}
-            </p>
+                <h3 className="font-serif text-xl leading-snug text-slate-950 sm:text-2xl">
+                  {chat.query || 'Untitled search'}
+                </h3>
 
-            {/* Metadata */}
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4">
-              <div className="min-w-0">
-                <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-slate-400">
-                  Published in
-                </p>
+                <div className="mt-4 flex flex-wrap items-center gap-2">
+                  <span className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 font-mono text-xs font-semibold text-blue-700">
+                    {chat.reasoning || 'Default reasoning'}
+                  </span>
 
-                <p className="mt-1 truncate font-mono text-sm font-medium text-slate-700">
-                  {chat.published_in || 'Unknown source'}
-                </p>
+                  <span className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-mono text-xs text-slate-600">
+                    {results.length} {results.length === 1 ? 'RESULT' : 'RESULTS'}
+                  </span>
+
+                  {Array.isArray(chat.results_from) &&
+                    chat.results_from.map((source, sourceIndex) => (
+                      <span
+                        key={`${source}-${sourceIndex}`}
+                        className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-mono text-xs text-slate-500"
+                      >
+                        {source}
+                      </span>
+                    ))}
+                </div>
               </div>
 
-              {/* Article link */}
-              {chat.link && (
-                <a href={chat.link} target="_blank" rel="noopener noreferrer" className="button">
-                  Read article
-                  <span aria-hidden="true">↗</span>
-                </a>
-              )}
-            </div>
-          </article>
-        ))}
+              {/* Articles belonging to this search */}
+              <div className="p-5 sm:p-6">
+                {results.length === 0 ? (
+                  <p className="py-6 text-center font-mono text-sm text-slate-500">
+                    No articles were found for this search.
+                  </p>
+                ) : (
+                  <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+                    {results.map((article, articleIndex) => {
+                      const articleUrl = getSafeUrl(article?.link);
+
+                      return (
+                        <div
+                          key={article?.link ?? `${chatIndex}-${articleIndex}`}
+                          className="group flex flex-col rounded-2xl border border-slate-200 bg-[#f7faff] p-5 transition-all duration-200 hover:-translate-y-1 hover:border-black hover:shadow-[4px_5px_0_rgba(0,0,0,0.10)]"
+                        >
+                          {/* Article top section */}
+                          <div className="mb-4 flex items-center justify-between gap-3">
+                            <span className="rounded-lg border border-black bg-[#b9f45b] px-3 py-1.5 font-mono text-xs font-bold text-black">
+                              #{String(articleIndex + 1).padStart(2, '0')}
+                            </span>
+
+                            <span className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 font-mono text-xs font-bold text-blue-700">
+                              {formatScore(article?.score)}
+                            </span>
+                          </div>
+
+                          {/* Article title */}
+                          <h4 className="font-serif text-lg leading-snug text-slate-950 transition-colors group-hover:text-blue-700">
+                            {article?.title || 'Untitled article'}
+                          </h4>
+
+                          {/* Article description */}
+                          <p className="mt-3 line-clamp-4 font-mono text-sm leading-6 text-slate-500">
+                            {article?.about || 'No description available for this article.'}
+                          </p>
+
+                          {/* Article metadata */}
+                          <div className="mt-auto flex flex-wrap items-end justify-between gap-3 border-t border-slate-200 pt-4">
+                            <div className="min-w-0">
+                              <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                                Published in
+                              </p>
+
+                              <p className="mt-1 truncate font-mono text-sm font-medium text-slate-700">
+                                {article?.published_in || 'Unknown source'}
+                              </p>
+                            </div>
+
+                            {articleUrl && (
+                              <a
+                                href={articleUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="button shrink-0"
+                              >
+                                Read article
+                                <span aria-hidden="true"> ↗</span>
+                              </a>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            </article>
+          );
+        })}
       </div>
     </section>
   );
