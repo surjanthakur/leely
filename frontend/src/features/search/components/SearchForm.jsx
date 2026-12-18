@@ -1,7 +1,7 @@
 // components/SearchForm.jsx
 import { useState, useRef } from 'react';
 import { useForm } from 'react-hook-form';
-import { useSearch } from '../useSearch.js';
+import { useSearch } from '../SearchContext.js';
 import { Setting2, Trash2, Filter3, Search2 } from 'reicon-react';
 import { FiltersWindow, SettingsPopupWindow } from '../../../components/indexComponents.js';
 

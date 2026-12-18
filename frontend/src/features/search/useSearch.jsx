@@ -1,8 +1,9 @@
-// hooks/useSearch.js
 import { useState, useCallback, useEffect } from 'react';
+import { SearchContext } from './SearchContext.js';
+
 import SearchApi from './searchApi.js';
 
-export const useSearch = () => {
+export function SearchProvider({ children }) {
   const [isLoading, setIsLoading] = useState(false);
   const [isSettingsOpen, setSettingsOpen] = useState(false);
   const [isFiltersWindowOpen, setIsFiltersWindowOpen] = useState(false);
@@ -11,23 +12,33 @@ export const useSearch = () => {
   const [allChats, setAllChats] = useState(() => {
     try {
       const storedChats = localStorage.getItem('leely_chats');
-      const parsedchats = storedChats ? JSON.parse(storedChats) : [];
-      return Array.isArray(parsedchats) ? parsedchats : [];
-    } catch {
-      alert('Failed to load chats:');
+      const parsedChats = storedChats ? JSON.parse(storedChats) : [];
+
+      return Array.isArray(parsedChats) ? parsedChats : [];
+    } catch (error) {
+      console.error('Failed to load chats:', error);
       return [];
     }
   });
 
-  // ---- window toggles ----
-  const HandleSettingsWindow = useCallback(() => setSettingsOpen((v) => !v), []);
+  // ---- Window toggles ----
 
-  const ToggleFiltersWindow = useCallback(() => setIsFiltersWindowOpen((v) => !v), []);
+  const HandleSettingsWindow = useCallback(() => {
+    setSettingsOpen((previous) => !previous);
+  }, []);
 
-  // ---- chat management ----
-  const HandleDeleteAllChats = useCallback(() => setAllChats([]), []);
+  const ToggleFiltersWindow = useCallback(() => {
+    setIsFiltersWindowOpen((previous) => !previous);
+  }, []);
 
-  // update chats
+  // ---- Chat management ----
+
+  const HandleDeleteAllChats = useCallback(() => {
+    setAllChats([]);
+  }, []);
+
+  // ---- Persist chats ----
+
   useEffect(() => {
     try {
       localStorage.setItem('leely_chats', JSON.stringify(allChats));
@@ -36,12 +47,13 @@ export const useSearch = () => {
     }
   }, [allChats]);
 
-  // ---- main api call action ----
+  // ---- Main API call action ----
+
   const executeSearch = useCallback(async (payload) => {
     const query = payload?.query?.trim();
 
     if (!query) {
-      alert('search query cannot be empty.');
+      alert('Search query cannot be empty.');
       return null;
     }
 
@@ -51,7 +63,6 @@ export const useSearch = () => {
     try {
       const data = await SearchApi({ ...payload });
 
-      // canonical chat record: query first, then results, then metadata
       const newChat = {
         query,
         results: data,
@@ -60,21 +71,22 @@ export const useSearch = () => {
         createdAt: new Date().toISOString(),
       };
 
-      setAllChats((prev) => [newChat, ...prev]);
+      // Update the shared React state.
+      setAllChats((previousChats) => [newChat, ...previousChats]);
 
       return newChat;
     } catch (err) {
       if (err.name !== 'AbortError') {
         setError(err.message || 'An error occurred during search');
       }
+
       return null;
     } finally {
       setIsLoading(false);
     }
   }, []);
 
-  return {
-    // state
+  const value = {
     isLoading,
     isSettingsOpen,
     setSettingsOpen,
@@ -82,9 +94,10 @@ export const useSearch = () => {
     ToggleFiltersWindow,
     error,
     allChats,
-    // actions
     executeSearch,
     HandleDeleteAllChats,
     HandleSettingsWindow,
   };
-};
+
+  return <SearchContext.Provider value={value}>{children}</SearchContext.Provider>;
+}

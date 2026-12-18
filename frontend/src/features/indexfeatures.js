@@ -1,4 +1,4 @@
 import SearchForm from './search/components/SearchForm.jsx';
-import { useSearch } from './search/useSearch.js';
+import { SearchProvider } from './search/useSearch.jsx';
 
-export { SearchForm, useSearch };
+export { SearchForm, SearchProvider };

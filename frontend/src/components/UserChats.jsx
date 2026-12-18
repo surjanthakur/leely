@@ -1,4 +1,4 @@
-import { useSearch } from '../features/indexfeatures';
+import { useSearch } from '../features/search/SearchContext.js';
 
 export default function UserChats() {
   const { allChats, isLoading } = useSearch();
