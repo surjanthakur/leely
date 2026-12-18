@@ -60,9 +60,9 @@ export const useSearch = () => {
         createdAt: new Date().toISOString(),
       };
 
-      console.log(`new chat created: ${newChat}`);
-
       setAllChats((prev) => [newChat, ...prev]);
+
+      console.log(`new chat resources: ${newChat}`);
 
       return newChat;
     } catch (err) {
