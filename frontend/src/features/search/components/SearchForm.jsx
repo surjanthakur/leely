@@ -51,16 +51,12 @@ export default function SearchForm() {
       include_domains: includeDomains,
     };
 
-    console.log(payload);
-
     if (payload.query.length > 100) {
       alert('Query exceeds maximum length of 100 characters.');
       return;
     }
     try {
-      console.log('search form: executing executeSearch function.');
-      const newchat = await executeSearch(payload);
-      console.log(newchat.results);
+      await executeSearch(payload);
     } catch {
       alert(error);
     }
@@ -97,7 +93,7 @@ export default function SearchForm() {
                   }}
                 />
                 {errors.query && (
-                  <span className="block px-4 pb-1 text-xs font-bold text-red-900">
+                  <span className="block px-4 pb-1 text-xs font-bold text-red-500">
                     {errors.query.message}
                   </span>
                 )}
