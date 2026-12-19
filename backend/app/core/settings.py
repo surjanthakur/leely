@@ -23,8 +23,6 @@ class Settings(BaseSettings):
 
     # cors configs
     FRONTEND_ORIGIN: str = "http://localhost:5173"
-    FRONTEND_HOSTNAME: str
-    BACKEND_HOSTNAME: str
 
     # logs configs
     LOG_LEVEL: str = "DEBUG"
