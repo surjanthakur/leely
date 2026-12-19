@@ -1,5 +1,5 @@
+import { toast } from 'react-toastify';
 import { ApiClient } from '../../api/apiClient.js';
-import { ApiErrorClass } from '../../api/apiError.js';
 
 const SearchApi = async (payload) => {
   console.log('calling apiclient with search api to /search');
@@ -9,12 +9,10 @@ const SearchApi = async (payload) => {
 
   //response validation.
   if (!data || !Array.isArray(data)) {
-    throw new ApiErrorClass({
-      message: 'The server returned an unexpected response.',
-      status: 502,
-    });
+    toast.error('unexcepted response from server try again');
+  } else {
+    return data;
   }
-  return data;
 };
 
 export default SearchApi;

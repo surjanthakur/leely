@@ -1,5 +1,6 @@
 import { useState, useCallback, useEffect } from 'react';
 import { SearchContext } from './SearchContext.js';
+import { toast } from 'react-toastify';
 
 import SearchApi from './searchApi.js';
 
@@ -7,7 +8,6 @@ export function SearchProvider({ children }) {
   const [isLoading, setIsLoading] = useState(false);
   const [isSettingsOpen, setSettingsOpen] = useState(false);
   const [isFiltersWindowOpen, setIsFiltersWindowOpen] = useState(false);
-  const [error, setError] = useState(null);
 
   const [allChats, setAllChats] = useState(() => {
     try {
@@ -15,14 +15,13 @@ export function SearchProvider({ children }) {
       const parsedChats = storedChats ? JSON.parse(storedChats) : [];
 
       return Array.isArray(parsedChats) ? parsedChats : [];
-    } catch (error) {
-      console.error('Failed to load chats:', error);
+    } catch {
+      toast.warning("failed to load recent chat's");
       return [];
     }
   });
 
   // ---- Window toggles ----
-
   const HandleSettingsWindow = useCallback(() => {
     setSettingsOpen((previous) => !previous);
   }, []);
@@ -32,33 +31,29 @@ export function SearchProvider({ children }) {
   }, []);
 
   // ---- Chat management ----
-
   const HandleDeleteAllChats = useCallback(() => {
     setAllChats([]);
   }, []);
 
   // ---- Persist chats ----
-
   useEffect(() => {
     try {
       localStorage.setItem('leely_chats', JSON.stringify(allChats));
-    } catch (error) {
-      console.error('Failed to save chats:', error);
+    } catch {
+      toast.warning("failed to update recent chat's");
     }
   }, [allChats]);
 
   // ---- Main API call action ----
-
   const executeSearch = useCallback(async (payload) => {
     const query = payload?.query?.trim();
 
     if (!query) {
-      alert('Search query cannot be empty.');
+      toast.info('Search query cannot be empty');
       return null;
     }
 
     setIsLoading(true);
-    setError(null);
 
     try {
       const data = await SearchApi({ ...payload });
@@ -71,16 +66,10 @@ export function SearchProvider({ children }) {
         createdAt: new Date().toISOString(),
       };
 
-      // Update the shared React state.
       setAllChats((previousChats) => [newChat, ...previousChats]);
-
       return newChat;
-    } catch (err) {
-      if (err.name !== 'AbortError') {
-        setError(err.message || 'An error occurred during search');
-      }
-
-      return null;
+    } catch (error) {
+      toast.error(`${error?.response?.status} ${error?.response?.data}`);
     } finally {
       setIsLoading(false);
     }
@@ -92,7 +81,6 @@ export function SearchProvider({ children }) {
     setSettingsOpen,
     isFiltersWindowOpen,
     ToggleFiltersWindow,
-    error,
     allChats,
     executeSearch,
     HandleDeleteAllChats,
