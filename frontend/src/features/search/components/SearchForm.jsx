@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form';
 import { useSearch } from '../SearchContext.js';
 import { Setting2, Trash2, Filter3, Search2 } from 'reicon-react';
 import { FiltersWindow, SettingsPopupWindow } from '../../../components/indexComponents.js';
+import { toast } from 'react-toastify';
 
 export default function SearchForm() {
   const [maxResults, setMaxResults] = useState(null);
@@ -21,8 +22,7 @@ export default function SearchForm() {
     setSettingsOpen,
     ToggleFiltersWindow,
     isFiltersWindowOpen,
-    error,
-  } = useSearch(); // seach hook
+  } = useSearch();
 
   const {
     register,
@@ -52,20 +52,18 @@ export default function SearchForm() {
     };
 
     if (payload.query.length > 100) {
-      alert('Query exceeds maximum length of 100 characters.');
+      toast.info('Query exceeds maximum length of 100 characters.');
       return;
     }
-    try {
-      await executeSearch(payload);
-    } catch {
-      alert(error);
-    }
+    toast.info('searching resuslts...');
+    await executeSearch(payload);
   };
 
   return (
     <>
       <div className="w-full bg-white/80 backdrop-blur-md px-4 pb-6 pt-4 text-neutral-900 transition-colors duration-300 sm:px-8 dark:bg-neutral-950/80 dark:text-neutral-100">
         <div className="mx-auto w-full max-w-3xl">
+          {/* search form */}
           <form
             onSubmit={handleSubmit(onSubmit)}
             className="relative rounded-4xl border-10 border-neutral-200 bg-white/50 p-3 shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-colors duration-300 sm:p-4 dark:border-neutral-800 dark:bg-neutral-900 dark:shadow-[0_8px_30px_rgb(0,0,0,0.2)]"
@@ -83,6 +81,7 @@ export default function SearchForm() {
                     },
                   })}
                   rows={2}
+                  disabled={isLoading}
                   placeholder="Tell us what you want to learn..."
                   className="w-full resize-none rounded-2xl border border-neutral-200 bg-transparent px-5 py-4 text-base font-medium leading-relaxed text-black outline-none ring-0 transition-colors placeholder:text-neutral-400  dark:text-white dark:placeholder:text-neutral-500"
                   onKeyDown={(e) => {
@@ -115,6 +114,7 @@ export default function SearchForm() {
               <button
                 type="button"
                 onClick={HandleSettingsWindow}
+                disabled={isLoading}
                 className="flex items-center justify-center gap-1 transition-colors hover:text-blue-500 dark:hover:text-white"
               >
                 <Setting2 size={24} />
@@ -124,6 +124,7 @@ export default function SearchForm() {
               <button
                 type="button"
                 onClick={HandleDeleteAllChats}
+                disabled={isLoading}
                 className="flex items-center justify-center gap-1 transition-colors hover:text-red-500 dark:hover:text-red-400"
               >
                 <Trash2 size={24} />
