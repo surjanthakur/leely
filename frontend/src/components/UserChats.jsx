@@ -160,11 +160,9 @@ export default function UserChats() {
                   <span className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 font-mono text-xs font-semibold text-blue-700 dark:border-blue-800 dark:bg-blue-950 dark:text-blue-300">
                     {chat.reasoning || 'Default reasoning'}
                   </span>
-
                   <span className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-mono text-xs text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">
                     {results.length} {results.length === 1 ? 'RESULT' : 'RESULTS'}
                   </span>
-
                   {Array.isArray(chat.results_from) &&
                     chat.results_from.map((source, sourceIndex) => (
                       <span
