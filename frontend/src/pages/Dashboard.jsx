@@ -7,7 +7,7 @@ export default function Dashboard() {
   return (
     <section className="relative flex h-dvh flex-col overflow-hidden bg-white font-sans text-neutral-900 transition-colors duration-300 dark:bg-neutral-950 dark:text-neutral-100">
       {/* Top Navigation Bar */}
-      <header className="relative z-10 flex h-20 shrink-0 items-center justify-between border-b border-neutral-100 bg-white/80 px-4 backdrop-blur-md transition-colors dark:border-neutral-900 dark:bg-neutral-950/80 sm:px-8">
+      <header className="relative z-10 flex h-20 shrink-0 items-center justify-between bg-white/80 px-4 backdrop-blur-md transition-colors dark:border-neutral-900 dark:bg-neutral-950/80 sm:px-8">
         <Link to="/" className="flex items-center gap-2 transition-opacity hover:opacity-80">
           <ArrowCircleLeft className="text-blue-500 hover:text-blue-700" />
 
