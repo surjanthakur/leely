@@ -149,7 +149,7 @@ export default function SearchForm() {
                   }`}
                 >
                   <Filter3 size={24} />
-                  filters
+                  apply filters
                 </button>
 
                 {/* filters window */}

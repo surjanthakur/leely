@@ -2,8 +2,8 @@
 export const MAX_RESULTS_KEY = 'leely_max_results';
 export const SEARCH_DEPTH_KEY = 'leely_search_depth';
 
-export const MAX_RESULTS_OPTIONS = [3, 5, 7, 10];
-export const DEFAULT_MAX_RESULTS = 5;
+export const MAX_RESULTS_OPTIONS = [1, 3, 5, 7, 10];
+export const DEFAULT_MAX_RESULTS = 3;
 
 export const SEARCH_DEPTH_OPTIONS = [
   { value: 'ultra-fast', label: 'ultra-fast', hint: 'Fastest possible, minimal crawl' },
