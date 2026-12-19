@@ -39,6 +39,7 @@ export function SearchProvider({ children }) {
   useEffect(() => {
     try {
       localStorage.setItem('leely_chats', JSON.stringify(allChats));
+      toast.success("recent chat's stored");
     } catch {
       toast.warning("failed to update recent chat's");
     }
