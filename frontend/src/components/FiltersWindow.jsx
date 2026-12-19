@@ -173,7 +173,7 @@ function FiltersWindow({
             {/* Search domains */}
             <FilterSection
               title="Search from"
-              description="Select the sources you'd like Leely to explore."
+              description="Select the websites you'd like Leely to explore."
             >
               {INCLUDE_DOMAINS_OPTIONS.map((opt) => (
                 <FilterOption
