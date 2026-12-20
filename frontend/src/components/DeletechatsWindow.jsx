@@ -9,28 +9,29 @@ export default function DeletechatsWindow({
   return (
     <AnimatePresence>
       {deleteChatsWindow && (
-        <>
+        <motion.div
+          key="dialog"
+          initial={{ opacity: 0, y: 12, scale: 0.96 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{
+            opacity: 0,
+            y: 8,
+            scale: 0.97,
+            transition: { duration: 0.13, ease: [0.4, 0, 1, 1] },
+          }}
+          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="
+            absolute inset-x-0 bottom-full z-50 mb-4
+            flex justify-center px-4
+          "
+        >
           {/* Dialog */}
-          <motion.div
-            key="dialog"
+          <div
             role="alertdialog"
-            aria-modal="true"
             aria-labelledby="delete-chats-title"
             aria-describedby="delete-chats-desc"
-            initial={{ opacity: 0, y: 12, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{
-              opacity: 0,
-              y: 8,
-              scale: 0.97,
-              transition: { duration: 0.13, ease: [0.4, 0, 1, 1] },
-            }}
-            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            style={{ transformOrigin: 'center' }}
             className="
-              fixed left-1/2 top-1/2 z-50
-              w-[min(26rem,calc(100vw-2rem))]
-              -translate-x-1/2 -translate-y-1/2
+              relative w-[min(26rem,100%)]
               rounded-3xl border border-slate-200/80
               bg-white p-6
               shadow-[0_16px_50px_rgba(38,78,150,0.14)]
@@ -51,47 +52,63 @@ export default function DeletechatsWindow({
                 hover:bg-[#edf5ff] hover:text-[#2450e8]
                 dark:text-slate-400
                 dark:hover:bg-neutral-800 dark:hover:text-white
-                disabled:cursor-not-allowed disabled:opacity-50
               "
             >
               <X size={19} strokeWidth={1.8} />
             </button>
 
             {/* Icon */}
-            <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-red-50 text-red-500 dark:bg-red-500/10 dark:text-red-400">
+            <div
+              className="
+              mx-auto mb-5 flex h-14 w-14
+              items-center justify-center rounded-2xl
+              bg-red-50 text-red-500
+              dark:bg-red-500/10 dark:text-red-400
+            "
+            >
               <AlertTriangle size={26} />
             </div>
 
-            {/* Header (centered) */}
+            {/* Header */}
             <div className="text-center">
               <h2
                 id="delete-chats-title"
-                className="font-serif text-2xl font-medium tracking-tight text-slate-900 dark:text-white"
+                className="
+                  font-serif text-2xl font-medium tracking-tight
+                  text-slate-900 dark:text-white
+                "
               >
                 Delete all chats?
               </h2>
 
               <p
                 id="delete-chats-desc"
-                className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-slate-400"
+                className="
+                  mt-2 text-sm leading-relaxed
+                  text-slate-500 dark:text-slate-400
+                "
               >
                 This will permanently remove every conversation. This action cannot be undone.
               </p>
             </div>
 
-            {/* Centered actions */}
-            <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+            {/* Actions */}
+            <div
+              className="
+              mt-6 flex flex-col items-center gap-3
+              sm:flex-row sm:justify-center
+            "
+            >
               <button
                 type="button"
                 onClick={() => setDeleteChatsWindow(false)}
                 className="
-                  w-full rounded-xl border border-slate-200 bg-white
-                  px-5 py-3 text-sm font-medium text-slate-600
-                  transition-all duration-200
+                  w-full rounded-xl border border-slate-200
+                  bg-white px-5 py-3 text-sm font-medium
+                  text-slate-600 transition-all duration-200
                   hover:border-slate-300 hover:bg-slate-50
-                  dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-300
-                  dark:hover:bg-slate-700
-                  disabled:cursor-not-allowed disabled:opacity-60
+                  dark:border-slate-700 dark:bg-slate-800/60
+                  dark:text-slate-300 dark:hover:bg-slate-700
                   sm:w-auto
                 "
               >
@@ -108,7 +125,6 @@ export default function DeletechatsWindow({
                   shadow-[0_4px_12px_rgba(239,68,68,0.25)]
                   transition-all duration-200
                   hover:bg-red-600 active:bg-red-700
-                  disabled:cursor-not-allowed disabled:opacity-60
                   sm:w-auto
                 "
               >
@@ -116,8 +132,8 @@ export default function DeletechatsWindow({
                 Delete all chats
               </button>
             </div>
-          </motion.div>
-        </>
+          </div>
+        </motion.div>
       )}
     </AnimatePresence>
   );

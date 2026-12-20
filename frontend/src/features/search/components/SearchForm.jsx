@@ -140,7 +140,6 @@ export default function SearchForm() {
               <button
                 type="button"
                 onClick={ToggleDeleteChatsWindow}
-                disabled={deletingChatsWindow}
                 className="flex items-center justify-center gap-1 transition-colors hover:text-red-500 dark:hover:text-red-400"
               >
                 <Trash2 size={24} />
