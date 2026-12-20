@@ -10,18 +10,6 @@ export default function DeletechatsWindow({
     <AnimatePresence>
       {deleteChatsWindow && (
         <>
-          {/* Backdrop */}
-          <motion.div
-            key="backdrop"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.15 }}
-            onClick={() => setDeleteChatsWindow(false)}
-            className="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm"
-            aria-hidden="true"
-          />
-
           {/* Dialog */}
           <motion.div
             key="dialog"
