@@ -37,20 +37,14 @@ export function SearchProvider({ children }) {
 
   // ---- Chat management ----
   const HandleDeleteAllChats = useCallback(() => {
-    setDeletingChatsWindow(true);
-    try {
-      setAllChats([]);
-      setDeletingChatsWindow(false);
-    } finally {
-      setDeletingChatsWindow(false);
-    }
-  }, []);
+    setAllChats([]);
+    setDeletingChatsWindow(false);
+  }, [setAllChats, setDeletingChatsWindow]);
 
   // ---- Persist chats ----
   useEffect(() => {
     try {
       localStorage.setItem('leely_chats', JSON.stringify(allChats));
-      toast.success("recent chat's stored");
     } catch {
       toast.warning("failed to update recent chat's");
     }

@@ -3,15 +3,21 @@ import { ToastContainer } from 'react-toastify';
 import { Navbar, Footer } from '../components/indexComponents.js';
 import HomePage from '../pages/HomePage.jsx';
 
-const selectionClasses =
-  'selection:bg-yellow-200 selection:text-black dark:selection:bg-yellow-400 dark:selection:text-black flex min-h-screen flex-col bg-white';
-
 export default function MainLayout() {
   return (
-    <main className={selectionClasses}>
-      <Navbar />
+    <>
+      <main
+        className="
+        selection:bg-yellow-200 selection:text-black
+        dark:selection:bg-yellow-400 dark:selection:text-black
+        flex min-h-screen flex-col bg-white
+      "
+      >
+        <Navbar />
+        <HomePage />
+        <Footer />
+      </main>
 
-      {/* Notifications */}
       <ToastContainer
         position="top-center"
         autoClose={3000}
@@ -19,9 +25,9 @@ export default function MainLayout() {
         closeOnClick
         pauseOnHover
         newestOnTop
+        theme="light"
+        limit={3}
       />
-      <HomePage />
-      <Footer />
-    </main>
+    </>
   );
 }
