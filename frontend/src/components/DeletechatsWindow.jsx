@@ -17,7 +17,7 @@ export default function DeletechatsWindow({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.15 }}
-            onClick={setDeleteChatsWindow(false)}
+            onClick={() => setDeleteChatsWindow(false)}
             className="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm"
             aria-hidden="true"
           />
@@ -54,8 +54,7 @@ export default function DeletechatsWindow({
             <button
               type="button"
               aria-label="Close"
-              onClick={setDeleteChatsWindow(false)}
-              disabled={deleteChatsWindow}
+              onClick={() => setDeleteChatsWindow(false)}
               className="
                 absolute right-5 top-5
                 flex h-9 w-9 items-center justify-center
@@ -96,8 +95,7 @@ export default function DeletechatsWindow({
             <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
               <button
                 type="button"
-                onClick={setDeleteChatsWindow(false)}
-                disabled={deleteChatsWindow}
+                onClick={() => setDeleteChatsWindow(false)}
                 className="
                   w-full rounded-xl border border-slate-200 bg-white
                   px-5 py-3 text-sm font-medium text-slate-600
@@ -115,7 +113,6 @@ export default function DeletechatsWindow({
               <button
                 type="button"
                 onClick={deleteAllchats}
-                disabled={deleteChatsWindow}
                 className="
                   flex w-full items-center justify-center gap-2
                   rounded-xl bg-red-500 px-5 py-3
@@ -127,17 +124,8 @@ export default function DeletechatsWindow({
                   sm:w-auto
                 "
               >
-                {deleteChatsWindow ? (
-                  <>
-                    <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />
-                    Deleting…
-                  </>
-                ) : (
-                  <>
-                    <Trash2 size={16} />
-                    Delete all chats
-                  </>
-                )}
+                <Trash2 size={16} />
+                Delete all chats
               </button>
             </div>
           </motion.div>

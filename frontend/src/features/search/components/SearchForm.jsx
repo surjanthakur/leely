@@ -130,8 +130,12 @@ export default function SearchForm() {
                 <Setting2 size={24} />
                 settings
               </button>
+
               {/* settings window */}
-              <SettingsPopupWindow isOpen={isSettingsOpen} setSettingsWindow={setSettingsOpen} />
+              <SettingsPopupWindow
+                isSettingsOpen={isSettingsOpen}
+                setSettingsWindow={setSettingsOpen}
+              />
 
               <button
                 type="button"
