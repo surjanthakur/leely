@@ -8,6 +8,7 @@ export function SearchProvider({ children }) {
   const [isLoading, setIsLoading] = useState(false);
   const [isSettingsOpen, setSettingsOpen] = useState(false);
   const [isFiltersWindowOpen, setIsFiltersWindowOpen] = useState(false);
+  const [deletingChatsWindow, setDeletingChatsWindow] = useState(false);
 
   const [allChats, setAllChats] = useState(() => {
     try {
@@ -30,9 +31,19 @@ export function SearchProvider({ children }) {
     setIsFiltersWindowOpen((previous) => !previous);
   }, []);
 
+  const ToggleDeleteChatsWindow = useCallback(() => {
+    setDeletingChatsWindow((previous) => !previous);
+  }, []);
+
   // ---- Chat management ----
   const HandleDeleteAllChats = useCallback(() => {
-    setAllChats([]);
+    setDeletingChatsWindow(true);
+    try {
+      setAllChats([]);
+      setDeletingChatsWindow(false);
+    } finally {
+      setDeletingChatsWindow(false);
+    }
   }, []);
 
   // ---- Persist chats ----
@@ -77,15 +88,18 @@ export function SearchProvider({ children }) {
   }, []);
 
   const value = {
+    allChats,
     isLoading,
     isSettingsOpen,
     setSettingsOpen,
+    HandleSettingsWindow,
     isFiltersWindowOpen,
     ToggleFiltersWindow,
-    allChats,
-    executeSearch,
+    deletingChatsWindow,
+    ToggleDeleteChatsWindow,
+    setDeletingChatsWindow,
     HandleDeleteAllChats,
-    HandleSettingsWindow,
+    executeSearch,
   };
 
   return <SearchContext.Provider value={value}>{children}</SearchContext.Provider>;

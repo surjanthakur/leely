@@ -3,7 +3,11 @@ import { useState, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { useSearch } from '../SearchContext.js';
 import { Setting2, Trash2, Filter3, Search2 } from 'reicon-react';
-import { FiltersWindow, SettingsPopupWindow } from '../../../components/indexComponents.js';
+import {
+  FiltersWindow,
+  SettingsPopupWindow,
+  DeletechatsWindow,
+} from '../../../components/indexComponents.js';
 import { toast } from 'react-toastify';
 
 export default function SearchForm() {
@@ -16,12 +20,18 @@ export default function SearchForm() {
   const {
     executeSearch,
     isLoading,
+
+    deletingChatsWindow,
+    ToggleDeleteChatsWindow,
+    setDeletingChatsWindow,
     HandleDeleteAllChats,
-    HandleSettingsWindow,
+
     isSettingsOpen,
     setSettingsOpen,
-    ToggleFiltersWindow,
+    HandleSettingsWindow,
+
     isFiltersWindowOpen,
+    ToggleFiltersWindow,
   } = useSearch();
 
   const {
@@ -120,21 +130,24 @@ export default function SearchForm() {
                 <Setting2 size={24} />
                 settings
               </button>
+              {/* settings window */}
+              <SettingsPopupWindow isOpen={isSettingsOpen} setSettingsWindow={setSettingsOpen} />
 
               <button
                 type="button"
-                onClick={HandleDeleteAllChats}
-                disabled={isLoading}
+                onClick={ToggleDeleteChatsWindow}
+                disabled={deletingChatsWindow}
                 className="flex items-center justify-center gap-1 transition-colors hover:text-red-500 dark:hover:text-red-400"
               >
                 <Trash2 size={24} />
                 delete all chats
               </button>
 
-              {/* settings window */}
-              <SettingsPopupWindow
-                isSettingsOpen={isSettingsOpen}
-                setSettingsWindow={setSettingsOpen}
+              {/* delete_chats popup window */}
+              <DeletechatsWindow
+                deleteChatsWindow={deletingChatsWindow}
+                setDeleteChatsWindow={setDeletingChatsWindow}
+                deleteAllchats={HandleDeleteAllChats}
               />
 
               {/* Filters button + popup (popup must live inside this relative wrapper) */}
