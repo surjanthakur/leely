@@ -11,7 +11,7 @@ export default function ComponentFallbackError({ error, resetErrorBoundary }) {
     >
       {/* user friendly message */}
       <div className="flex items-center gap-2">
-        <AlertTriangle2 className="text-red-500" size={24} />
+        <AlertTriangle2 weight="Filled" className="text-red-500" size={30} />
         <h2 className="font-serif text-2xl text-slate-950 dark:text-white">Something went wrong</h2>
       </div>
 
