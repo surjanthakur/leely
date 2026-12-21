@@ -9,7 +9,7 @@ export default function Dashboard() {
       {/* Top Navigation Bar */}
       <header className="relative z-10 flex h-20 shrink-0 items-center justify-between bg-white/80 px-4 backdrop-blur-md transition-colors dark:border-neutral-900 dark:bg-neutral-950/80 sm:px-8">
         <Link to="/" className="flex items-center gap-2 transition-opacity hover:opacity-80">
-          <ArrowCircleLeft className="text-blue-500 hover:text-blue-700" />
+          <ArrowCircleLeft fill="fill" className="text-white hover:text-blue-200" />
 
           <span className="text-sm font-light tracking-tight">Go To Home</span>
         </Link>
