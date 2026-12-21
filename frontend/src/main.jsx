@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext.jsx';
 import { SearchProvider } from './features/indexfeatures.js';
+import { Analytics } from '@vercel/analytics/react';
 
 import './index.css';
 
@@ -12,6 +13,7 @@ export const AboutPage = lazy(() => import('./pages/AboutPage.jsx'));
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
+    <Analytics />
     <SearchProvider>
       <ThemeProvider>
         <BrowserRouter>
