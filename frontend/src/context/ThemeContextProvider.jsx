@@ -1,7 +1,5 @@
-import { createContext, useLayoutEffect, useState } from 'react';
-
-// eslint-disable-next-line react-refresh/only-export-components
-export const ThemeContext = createContext(null);
+import { useLayoutEffect, useState } from 'react';
+import { ThemeContext } from './useThemeContext.js';
 
 const THEME_STORAGE_KEY = 'leely-theme';
 

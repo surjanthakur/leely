@@ -1,7 +1,8 @@
 import { lazy, StrictMode, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { ThemeProvider } from './context/ThemeContext.jsx';
+import { ThemeProvider } from './context/ThemeContextProvider.jsx';
+import ToastProvider from './context/ToastProvider.jsx';
 import { SearchProvider } from './features/indexfeatures.js';
 import { Analytics } from '@vercel/analytics/react';
 
@@ -14,27 +15,29 @@ export const AboutPage = lazy(() => import('./pages/AboutPage.jsx'));
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <Analytics />
-    <SearchProvider>
-      <ThemeProvider>
-        <BrowserRouter>
-          <Suspense
-            fallback={
-              <div
-                className="p-10 align-middle bg-white/90 justify-center text-center"
-                role="status"
-              >
-                Wait Loading Page...
-              </div>
-            }
-          >
-            <Routes>
-              <Route path="/" element={<MainLayout />} />
-              <Route path="/dashboard" element={<Dashboard />} />
-              <Route path="/why" element={<AboutPage />} />
-            </Routes>
-          </Suspense>
-        </BrowserRouter>
-      </ThemeProvider>
-    </SearchProvider>
+    <ToastProvider>
+      <SearchProvider>
+        <ThemeProvider>
+          <BrowserRouter>
+            <Suspense
+              fallback={
+                <div
+                  className="p-10 align-middle bg-white/90 justify-center text-center"
+                  role="status"
+                >
+                  Wait Loading Page...
+                </div>
+              }
+            >
+              <Routes>
+                <Route path="/" element={<MainLayout />} />
+                <Route path="/dashboard" element={<Dashboard />} />
+                <Route path="/why" element={<AboutPage />} />
+              </Routes>
+            </Suspense>
+          </BrowserRouter>
+        </ThemeProvider>
+      </SearchProvider>
+    </ToastProvider>
   </StrictMode>
 );

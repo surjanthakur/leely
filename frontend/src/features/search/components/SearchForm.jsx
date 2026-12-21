@@ -4,7 +4,7 @@ import { useForm } from 'react-hook-form';
 import { useSearch } from '../SearchContext.js';
 import { Trash2, Filter3, Search2 } from 'reicon-react';
 import { FiltersWindow, DeletechatsWindow } from '../../../components/indexComponents.js';
-import { toast } from 'react-toastify';
+import { useToast } from '../../../context/toastContext.js';
 
 export default function SearchForm() {
   const [maxResults, setMaxResults] = useState(null);
@@ -12,6 +12,7 @@ export default function SearchForm() {
   const [includeDomains, setIncludeDomains] = useState([]);
 
   const filtersWrapperRef = useRef(null);
+  const showToast = useToast();
 
   const {
     executeSearch,
@@ -54,10 +55,9 @@ export default function SearchForm() {
     };
 
     if (payload.query.length > 100) {
-      toast.info('Query exceeds maximum length of 100 characters.');
       return;
     }
-    toast.info('searching resuslts...');
+    showToast('executing api request');
     await executeSearch(payload);
   };
 

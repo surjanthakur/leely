@@ -3,18 +3,21 @@ import { SearchForm } from '../features/indexfeatures.js';
 import { Link } from 'react-router-dom';
 import { UserChats } from '../components/indexComponents.js';
 import useThemeContext from '../context/useThemeContext.js';
+import { ErrorBoundary } from 'react-error-boundary';
+import { ComponentFallbackError } from '../error/indexerrors.js';
 
 export default function Dashboard() {
   const { theme, setTheme } = useThemeContext();
   return (
     <section className="relative flex h-dvh flex-col overflow-hidden bg-white font-sans text-neutral-900 transition-colors duration-300 dark:bg-neutral-950 dark:text-neutral-100">
-      {/* Top Navigation Bar */}
+      {/* header */}
       <header className="relative z-10 flex h-20 shrink-0 items-center justify-between bg-white/80 px-4 backdrop-blur-md transition-colors dark:border-neutral-900 dark:bg-neutral-950/80 sm:px-8">
         <Link to="/" className="flex items-center gap-2 transition-opacity hover:opacity-80">
           <ArrowCircleLeft fill="fill" className="text-white hover:text-blue-200" />
 
           <span className="text-sm font-light tracking-tight">Go To Home</span>
         </Link>
+
         {/* theme toggle button */}
         <button
           type="button"
@@ -27,15 +30,19 @@ export default function Dashboard() {
           <span>toggle to&nbsp;{theme == 'light' ? 'dark' : 'light'}</span>
         </button>
       </header>
+
       {/* Main Content */}
-      <div className="relative z-10 flex min-h-0 flex-1 flex-col">
+      <section className="relative z-10 flex min-h-0 flex-1 flex-col">
         {/* User Articles / Reading Shelf */}
-        <main className="min-h-0 flex-1 overflow-y-auto px-4 py-6 sm:px-8 sm:py-8">
+        <div className="min-h-0 flex-1 overflow-y-auto px-4 py-6 sm:px-8 sm:py-8">
           <div className="mx-auto w-full max-w-7xl">
-            <UserChats />
+            <ErrorBoundary FallbackComponent={(props) => <ComponentFallbackError {...props} />}>
+              <UserChats />
+            </ErrorBoundary>
           </div>
-        </main>
-      </div>
+        </div>
+      </section>
+
       {/* Search Section */}
       <div className="relative z-20 shrink-0 border-b border-neutral-100 bg-white/90 dark:border-neutral-900 dark:bg-neutral-950/90">
         <SearchForm />
