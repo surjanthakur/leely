@@ -1,4 +1,5 @@
 import CustomToastError from './CustomToastError';
 import ComponentFallbackError from './ComponentFallbackError';
+import RenderErrorBoundary from './RenderErrorBoundary';
 
-export { CustomToastError, ComponentFallbackError };
+export { CustomToastError, ComponentFallbackError, RenderErrorBoundary };

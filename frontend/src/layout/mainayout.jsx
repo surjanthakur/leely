@@ -1,5 +1,6 @@
 import { Navbar, Footer } from '../components/indexComponents.js';
 import HomePage from '../pages/HomePage.jsx';
+import { RenderErrorBoundary } from '../error/indexerrors.js';
 
 export default function MainLayout() {
   return (
@@ -10,7 +11,9 @@ export default function MainLayout() {
         "
     >
       <Navbar />
-      <HomePage />
+      <RenderErrorBoundary>
+        <HomePage />
+      </RenderErrorBoundary>
       <Footer />
     </main>
   );

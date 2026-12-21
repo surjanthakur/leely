@@ -1,7 +1,12 @@
 import { useSearch } from '../features/search/SearchContext.js';
 
 export default function UserChats() {
-  const { allChats, isLoading } = useSearch();
+  const { allChats, isLoading, fetchError } = useSearch();
+
+  // Error boundaries only catch render errors, so a failed search is rethrown here.
+  if (!isLoading && fetchError) {
+    throw fetchError;
+  }
 
   // Each item represents one search session.
   const chats = Array.isArray(allChats) ? allChats : [];

@@ -3,11 +3,18 @@ import { SearchForm } from '../features/indexfeatures.js';
 import { Link } from 'react-router-dom';
 import { UserChats } from '../components/indexComponents.js';
 import useThemeContext from '../context/useThemeContext.js';
-import { ErrorBoundary } from 'react-error-boundary';
-import { ComponentFallbackError } from '../error/indexerrors.js';
+import { useSearch } from '../features/search/SearchContext.js';
+import { RenderErrorBoundary } from '../error/indexerrors.js';
 
 export default function Dashboard() {
   const { theme, setTheme } = useThemeContext();
+  const { fetchError, clearFetchError, retryLastSearch } = useSearch();
+
+  const handleChatsReset = () => {
+    const shouldRetry = Boolean(fetchError);
+    clearFetchError();
+    if (shouldRetry) retryLastSearch();
+  };
   return (
     <section className="relative flex h-dvh flex-col overflow-hidden bg-white font-sans text-neutral-900 transition-colors duration-300 dark:bg-neutral-950 dark:text-neutral-100">
       {/* header */}
@@ -36,9 +43,9 @@ export default function Dashboard() {
         {/* User Articles / Reading Shelf */}
         <div className="min-h-0 flex-1 overflow-y-auto px-4 py-6 sm:px-8 sm:py-8">
           <div className="mx-auto w-full max-w-7xl">
-            <ErrorBoundary FallbackComponent={(props) => <ComponentFallbackError {...props} />}>
+            <RenderErrorBoundary onReset={handleChatsReset} resetKeys={[fetchError]}>
               <UserChats />
-            </ErrorBoundary>
+            </RenderErrorBoundary>
           </div>
         </div>
       </section>

@@ -1,21 +1,31 @@
 import { ArrowsRotate, AlertTriangle2 } from 'reicon-react';
 
+// show the react component render error message
 export default function ComponentFallbackError({ error, resetErrorBoundary }) {
+  const message = error?.message || 'This section failed to load. Please try again.';
+
   return (
-    <div role="alert" className="flex flex-col items-center gap-3 p-6">
-      <h2 className="text-xl font-bold">
+    <div
+      role="alert"
+      className="mx-auto flex min-h-64 w-full max-w-xl flex-col items-center justify-center gap-4 rounded-2xl border border-red-200 bg-white p-8 text-center shadow-[4px_4px_0_rgba(0,0,0,0.06)] dark:border-red-900 dark:bg-neutral-950 dark:shadow-[4px_4px_0_rgba(255,255,255,0.06)]"
+    >
+      {/* user friendly message */}
+      <div className="flex items-center gap-2">
         <AlertTriangle2 className="text-red-500" size={24} />
-        Something went wrong!
-      </h2>
+        <h2 className="font-serif text-2xl text-slate-950 dark:text-white">Something went wrong</h2>
+      </div>
 
-      <p className="text-orange-500">{error.message}</p>
+      {/* raw user specific message */}
+      <p className="font-mono text-sm leading-6 text-orange-600 dark:text-orange-400">{message}</p>
 
+      {/* re-render component again */}
       <button
+        type="button"
         onClick={resetErrorBoundary}
-        className=" flex flex-col rounded-lg bg-blue-600 px-4 py-2 text-white"
+        className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700"
       >
-        Try Again&nbsp;
-        <ArrowsRotate size={24} />
+        <ArrowsRotate size={18} />
+        Try again
       </button>
     </div>
   );
