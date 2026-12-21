@@ -2,12 +2,8 @@
 import { useState, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { useSearch } from '../SearchContext.js';
-import { Setting2, Trash2, Filter3, Search2 } from 'reicon-react';
-import {
-  FiltersWindow,
-  SettingsPopupWindow,
-  DeletechatsWindow,
-} from '../../../components/indexComponents.js';
+import { Trash2, Filter3, Search2 } from 'reicon-react';
+import { FiltersWindow, DeletechatsWindow } from '../../../components/indexComponents.js';
 import { toast } from 'react-toastify';
 
 export default function SearchForm() {
@@ -25,10 +21,6 @@ export default function SearchForm() {
     ToggleDeleteChatsWindow,
     setDeletingChatsWindow,
     HandleDeleteAllChats,
-
-    isSettingsOpen,
-    setSettingsOpen,
-    HandleSettingsWindow,
 
     isFiltersWindowOpen,
     ToggleFiltersWindow,
@@ -121,22 +113,6 @@ export default function SearchForm() {
 
             {/* Action links */}
             <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-neutral-100 px-3 pt-3 text-xs font-semibold tracking-wide text-neutral-500 sm:text-sm dark:border-neutral-800 dark:text-neutral-400">
-              <button
-                type="button"
-                onClick={HandleSettingsWindow}
-                disabled={isLoading}
-                className="flex items-center justify-center gap-1 transition-colors hover:text-blue-500 dark:hover:text-white"
-              >
-                <Setting2 size={24} />
-                settings
-              </button>
-
-              {/* settings window */}
-              <SettingsPopupWindow
-                isSettingsOpen={isSettingsOpen}
-                setSettingsWindow={setSettingsOpen}
-              />
-
               <button
                 type="button"
                 onClick={ToggleDeleteChatsWindow}

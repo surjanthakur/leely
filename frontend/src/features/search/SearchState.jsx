@@ -6,7 +6,6 @@ import SearchApi from './searchApi.js';
 
 export function SearchProvider({ children }) {
   const [isLoading, setIsLoading] = useState(false);
-  const [isSettingsOpen, setSettingsOpen] = useState(false);
   const [isFiltersWindowOpen, setIsFiltersWindowOpen] = useState(false);
   const [deletingChatsWindow, setDeletingChatsWindow] = useState(false);
 
@@ -23,10 +22,6 @@ export function SearchProvider({ children }) {
   });
 
   // ---- Window toggles ----
-  const HandleSettingsWindow = useCallback(() => {
-    setSettingsOpen((previous) => !previous);
-  }, []);
-
   const ToggleFiltersWindow = useCallback(() => {
     setIsFiltersWindowOpen((previous) => !previous);
   }, []);
@@ -84,9 +79,6 @@ export function SearchProvider({ children }) {
   const value = {
     allChats,
     isLoading,
-    isSettingsOpen,
-    setSettingsOpen,
-    HandleSettingsWindow,
     isFiltersWindowOpen,
     ToggleFiltersWindow,
     deletingChatsWindow,
