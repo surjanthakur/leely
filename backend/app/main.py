@@ -40,12 +40,12 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[project_env_settings.FRONTEND_ORIGIN],
     allow_credentials=True,
-    allow_methods=["*"],
+    allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
 
 
-# Logging time taken for each api request
+# validate time for every req
 @app.middleware("http")
 async def log_response_time(request: Request, call_next):
     start_time = perf_counter()
