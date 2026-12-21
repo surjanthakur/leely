@@ -12,8 +12,8 @@ export default function Dashboard() {
 
   // re-render the chats component if there is ComponentErrorBoundary
   const handleChatsReset = () => {
-    const shouldRetry = Boolean(fetchError); // true if error false if no error
-    clearFetchError(); //clear recent the fetcherror state to null {false}
+    const shouldRetry = Boolean(fetchError); // true if error and false if no error
+    clearFetchError(); //clear the recent fetcherror state to null {false}
     if (shouldRetry) retryLastSearch(); // retry last search query if ComponentErrorBoundary or error get while api call
   };
 

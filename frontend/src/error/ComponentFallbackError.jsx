@@ -1,6 +1,6 @@
 import { ArrowsRotate, AlertTriangle2 } from 'reicon-react';
 
-// show the react component render error message
+// display error UI to client if componentRenderError occur
 export default function ComponentFallbackError({ error, resetErrorBoundary }) {
   const message = error?.message || 'This section failed to load. Please try again.';
 

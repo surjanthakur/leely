@@ -6,8 +6,8 @@ export default function RenderErrorBoundary({ children, onReset, resetKeys }) {
   return (
     <ErrorBoundary
       FallbackComponent={ComponentFallbackError}
-      onReset={onReset}
-      resetKeys={resetKeys}
+      onReset={onReset} // after errorboundary UI displays {ComponentFallbackError} it notifly when to reset the errornoundary component to retry failed render or api call {basically re-render the somponent again}
+      resetKeys={resetKeys} // this key reset the triggered errorboundary
     >
       {children} {/* do not block child components  */}
     </ErrorBoundary>
