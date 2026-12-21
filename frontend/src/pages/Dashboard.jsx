@@ -21,17 +21,10 @@ export default function Dashboard() {
           aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
           aria-pressed={theme === 'dark'}
           onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
-          className="flex h-10 items-center gap-1 rounded-full border border-neutral-200 bg-neutral-100 p-1 transition-colors dark:border-neutral-800 dark:bg-neutral-900"
+          className="flex h-10 items-center gap-1 rounded-lg px-4 py-4 border border-neutral-200 bg-neutral-100 p-1 transition-colors dark:border-neutral-800 dark:bg-neutral-900 cursor-pointer"
         >
-          {theme === 'light' ? (
-            <span className="grid h-8 w-8 place-items-center rounded-full bg-white text-neutral-900 shadow-sm">
-              <Sun size={16} />
-            </span>
-          ) : (
-            <span className="grid h-8 w-8 place-items-center rounded-full bg-neutral-800 text-neutral-100 shadow-sm">
-              <Moon3 size={16} />
-            </span>
-          )}
+          {theme === 'light' ? <Sun size={16} /> : <Moon3 size={16} />}
+          <span>toggle to&nbsp;{theme == 'light' ? 'dark' : 'light'}</span>
         </button>
       </header>
       {/* Main Content */}

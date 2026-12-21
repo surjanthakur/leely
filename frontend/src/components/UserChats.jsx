@@ -85,16 +85,14 @@ export default function UserChats() {
 
   if (chats.length === 0) {
     return (
-      <section
-        className={`flex min-h-64 flex-col items-center justify-center rounded-2xl border border-slate-300 bg-white/70 px-6 py-12 text-center shadow-[4px_4px_0_rgba(0,0,0,0.06)] dark:border-slate-700 dark:bg-black dark:shadow-[4px_4px_0_rgba(255,255,255,0.06)] ${selectionClasses}`}
-      >
+      <section className={`flex min-h-64 flex-col items-center mt-20 justify-center text-center`}>
         <span className="mb-4 text-4xl">📚</span>
 
-        <h2 className="font-serif text-2xl text-slate-900 dark:text-white">
+        <h2 className="font-serif text-3xl text-slate-900 dark:text-white">
           Your reading shelf is empty
         </h2>
 
-        <p className="mt-2 max-w-md font-mono text-sm leading-6 text-slate-500 dark:text-slate-400">
+        <p className="mt-2 max-w-md font-mono text-sm leading-6 text-slate-500 dark:text-slate-300">
           Search for something you're curious about and your articles will appear here.
         </p>
       </section>
