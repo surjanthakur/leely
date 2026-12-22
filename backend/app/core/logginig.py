@@ -40,7 +40,7 @@ def setup_sentry() -> None:
 def setup_logging() -> None:
     """Configure application logging for development and production."""
 
-    environment = project_env_settings.ENVIRONMENT.lower()
+    environment = project_env_settings.APP_ENVIRONMENT.lower()
     log_level = (project_env_settings.LOG_LEVEL or "INFO").upper()
 
     handlers = {
