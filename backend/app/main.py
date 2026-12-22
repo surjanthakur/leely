@@ -68,6 +68,4 @@ def health_checks_route():
 
 
 if __name__ == "__main__":
-    uvicorn.run(
-        app, host=project_env_settings.APP_HOST, port=project_env_settings.APP_PORT
-    )
+    uvicorn.run(app)

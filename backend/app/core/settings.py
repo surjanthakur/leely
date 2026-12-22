@@ -22,7 +22,7 @@ class Settings(BaseSettings):
     APP_PORT: str
 
     # cors configs
-    FRONTEND_ORIGIN: str = "http://localhost:5173"
+    FRONTEND_PREFIX_ORIGIN: str = "https://www.leely.fun"
 
     # logs configs
     LOG_LEVEL: str = "DEBUG"

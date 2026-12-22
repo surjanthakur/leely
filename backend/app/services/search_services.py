@@ -47,9 +47,8 @@ async def search_resources_service(
                 if not item["published_date"]
                 else item["published_date"],
             )
-            logger.info(f"adding resource '{resource.title}' in sorted resources")
             sorted_resources.append(resource)
-        logger.info("sorted resources by score.")
+
         sorted_resources.sort(key=lambda resource: resource.score or 0, reverse=True)
 
     return sorted_resources

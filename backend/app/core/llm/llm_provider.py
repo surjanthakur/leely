@@ -54,7 +54,7 @@ class LlmModelProvider:
         except AuthenticationError as exc:
             raise LeelyBaseError(
                 error_codes=LeelyErrorCodes.LLM_PROVIDER_ERROR,
-                detail=f"{exc.message}",
+                detail=f"{exc.message.strip()}",
             ) from exc
 
         except RateLimitError as exc:
