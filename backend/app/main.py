@@ -3,8 +3,6 @@ from time import perf_counter
 import uvicorn
 from fastapi import FastAPI, Request, status
 from fastapi.middleware.cors import CORSMiddleware
-from slowapi import _rate_limit_exceeded_handler
-from slowapi.errors import RateLimitExceeded
 
 from .core import (
     get_logger,
@@ -31,7 +29,6 @@ app = FastAPI(
 )
 
 
-app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 register_leely_exception_handlers(app)
 
 
