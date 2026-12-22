@@ -32,6 +32,9 @@ dependencies = [
     "fastapi[standard]>=0.165.0",
     "fastapi-cloud-cli>=0.29.3",
     "sentry-sdk>=3.0.2",
+    "groq>=1.7.0",
+    "langchain>=1.7.1",
+    "langchain-groq>=1.2.1",
 ]
 
 [project.urls]
