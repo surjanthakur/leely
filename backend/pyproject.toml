@@ -1,6 +1,6 @@
 [project]
 
-name = "leely-backend"
+name = "backend"
 version = "0.2.0"
 
 description = "A custom search provider to find and read articles and blogs."
