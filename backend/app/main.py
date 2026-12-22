@@ -35,7 +35,7 @@ register_leely_exception_handlers(app)
 # CORS middleware
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[project_env_settings.FRONTEND_ORIGIN],
+    allow_origins=[project_env_settings.FRONTEND_PREFIX_ORIGIN],
     allow_credentials=True,
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
