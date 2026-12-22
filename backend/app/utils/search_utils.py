@@ -18,9 +18,6 @@ logger = logging.getLogger(__name__)
 def llm_queries_parser(req_data: str) -> ParsedQueriesResponse:
     try:
         parsed_queries = json.loads(req_data)
-        logger.info(
-            msg=f"parsed json structured queries: {ParsedQueriesResponse(queries=parsed_queries)}"
-        )
         return ParsedQueriesResponse(queries=parsed_queries)
     except ValueError:
         raise LeelyBaseError(
@@ -45,8 +42,6 @@ async def executes_queries_parallely(
     for query_results in all_queries_resources:
         if not isinstance(query_results, BaseException):
             continue
-
-        logger.error("tavily query failed: %r", query_results, exc_info=query_results)
 
         if isinstance(query_results, asyncio.CancelledError):
             raise query_results
@@ -78,13 +73,13 @@ async def executes_queries_parallely(
             raise LeelyBaseError(
                 error_codes=LeelyErrorCodes.SERVICE_UNAVAILABLE,
                 status_code_override=status,
-                detail=f"tavily returned: {status}",
+                detail=f"{LeelyErrorCodes.standardaized_status_code(http_status_code=status)}",
                 extra={"error": repr(query_results)},
             )
 
         raise LeelyBaseError(
             error_codes=LeelyErrorCodes.INTERNAL_ERROR,
-            detail="unexpected error while running coroutine func.",
+            detail="unexpected error while running search request.",
             extra={"error": repr(query_results)},
         )
 

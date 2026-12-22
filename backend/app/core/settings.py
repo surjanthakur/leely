@@ -18,8 +18,6 @@ class Settings(BaseSettings):
     VERSION: str
     APP_ENVIRONMENT: str
     API_V2_PATH: str
-    APP_HOST: str
-    APP_PORT: str
 
     # cors configs
     FRONTEND_PREFIX_ORIGIN: str = "https://www.leely.fun"

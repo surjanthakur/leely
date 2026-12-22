@@ -5,7 +5,7 @@ from pydantic import BaseModel, Field
 
 class SearchQueryRequest(BaseModel):
     query: str = Field(..., min_length=1, max_length=100)
-    max_results: int = Field(default=5, gt=0, le=10)
+    max_results: int = Field(default=1, gt=0, le=10)
     search_depth: Literal["advanced", "basic", "fast", "ultra-fast"] = Field(
         default="fast"
     )
@@ -21,5 +21,5 @@ class ResourceResponse(BaseModel):
 
 
 class ParsedQueriesResponse(BaseModel):
-    queries: list[str] = Field(..., min_length=1, max_length=10)
+    queries: list[str]
 
