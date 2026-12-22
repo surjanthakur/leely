@@ -28,6 +28,10 @@ classifiers = [
     "Programming Language :: Python :: 3.11",
     "Intended Audience :: Developers",
 ]
+dependencies = [
+    "fastapi>=0.165.0",
+    "sentry-sdk>=3.0.2",
+]
 
 [project.urls]
 
