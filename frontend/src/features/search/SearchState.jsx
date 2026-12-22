@@ -87,6 +87,10 @@ export function SearchProvider({ children }) {
       setAllChats((previousChats) => [newChat, ...previousChats]);
       return newChat;
     } catch (error) {
+      if (error?.response?.status == 500) {
+        showToast('Internal Server Error Try Again Later!');
+        setFetchError(new Error(toErrorMessage(error)));
+      }
       setFetchError(new Error(toErrorMessage(error)));
       return null;
     } finally {
