@@ -29,7 +29,8 @@ classifiers = [
     "Intended Audience :: Developers",
 ]
 dependencies = [
-    "fastapi>=0.165.0",
+    "fastapi[standard]>=0.165.0",
+    "fastapi-cloud-cli>=0.29.3",
     "sentry-sdk>=3.0.2",
 ]
 
