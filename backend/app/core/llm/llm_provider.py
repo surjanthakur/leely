@@ -54,7 +54,7 @@ class LlmModelProvider:
         except AuthenticationError as exc:
             raise LeelyBaseError(
                 error_codes=LeelyErrorCodes.LLM_PROVIDER_ERROR,
-                detail=f"{exc.message.strip()}",
+                detail=f"{exc.message}",
             ) from exc
 
         except RateLimitError as exc:
@@ -69,19 +69,19 @@ class LlmModelProvider:
 
         except APIConnectionError as exc:
             raise LeelyBaseError(
-                error_codes=LeelyErrorCodes.LLM_PROVIDER_ERROR,
+                error_codes=LeelyErrorCodes.SERVICE_UNAVAILABLE,
                 detail=f"{exc.message}",
             ) from exc
 
         except APIStatusError as exc:
             raise LeelyBaseError(
-                error_codes=LeelyErrorCodes.LLM_PROVIDER_ERROR,
+                error_codes=LeelyErrorCodes.standardaized_status_code(http_status_code=int(exc.status_code)),
                 detail=f"{exc.message}",
                 status_code_override=exc.status_code,
             ) from exc
 
         except Exception as exc:
             raise LeelyBaseError(
-                error_codes=LeelyErrorCodes.LLM_PROVIDER_ERROR,
-                detail="unexpected error",
+                error_codes=LeelyErrorCodes.INTERNAL_ERROR,
+                detail="something went wrong agent can't generate response.",
             ) from exc
