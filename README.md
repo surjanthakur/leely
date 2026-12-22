@@ -3,18 +3,18 @@
 | |    | ____|| ____|| |     \ \ / /
 | |    |  _|  |  _|  | |      \ V /
 | |___ | |___ | |___ | |___    | |
-|_____||_____||_____||_____|   |_|
+|_____||_____||_____||_____|   |_| ❤️
 ```
 
-# Leely Agent
+# Leely Search
 
 Leely helps people find good articles, blogs, and web resources quickly.
-You tell it what you want to learn, and it finds useful links for you.
+You tell it what you want to learn, and it finds useful url's to read for you.
 
 This project has two parts:
 
-- Frontend: React app for the interface
-- Backend: FastAPI API for search and data handling
+- Frontend: React app for the interface.
+- Backend: FastAPI API for search and data handling.
 
 ## Project idea
 
@@ -27,7 +27,6 @@ Instead of opening many tabs and searching one link at a time, it helps you coll
 leely/
 ├── backend/      # API and search logic
 ├── frontend/     # website UI
-├── LICENSE       # project license
 └── README.md     # project overview
 ```
 
@@ -45,7 +44,9 @@ uv sync
 uv run fastapi dev
 ```
 
-You will need a Tavily API key in `backend/.env` for search to work.
+## ENV CONFIG'S
+
+- read `backend/.env.example` for environment variables need to setup the project config's.
 
 ## Frontend
 
@@ -62,10 +63,10 @@ bun run dev
 
 ## Simple flow
 
-1. User enters a topic or learning goal.
+1. User enters a topic or learning goal and the curstom filters to search resource accurately.
 2. Frontend sends the request to the backend.
-3. Backend searches the web.
-4. Results are cleaned and shown to the user.
+3. Backend searches the web using tavily search api provider.
+4. Results are cleaned,Sorted and shown to the user.
 
 ## Notes
 
@@ -83,4 +84,4 @@ For local work:
 
 This project is simple and focused on helping users read better and faster.
 
-## build with ❤️ by surjan
+## build with ❤️ by surjan Thakur

@@ -6,31 +6,54 @@ setup, configuration, the current source layout, and contribution basics.
 
 ## Backend layout
 
-```text
 backend/
-├── .env.example              # Safe starter template for local configuration
-├── .python-version           # Python version selected by uv (3.11)
-├── pyproject.toml            # Project dependencies and tool configuration
-├── uv.lock                   # Pinned dependency resolution
+├── .env.example # Safe starter template for local configuration
+├── .gitignore # Files and folders excluded from Git
+├── .python-version # Python version selected by uv
+├── pyproject.toml # Project metadata, dependencies, and tool configuration
+├── uv.lock # Locked dependency versions (if present)
+│
 └── app/
-    ├── main.py               # FastAPI app, middleware, and health route
-    ├── core/
-    │   ├── settings.py       # Loads settings from backend/.env
-    │   ├── logginig.py       # Logging and optional Sentry setup
-    │   └── tools_provider.py # Tavily client and search configuration
-    ├── routes/
-    │   └── search_routes.py  # Search HTTP endpoint
-    ├── schema/
-    │   └── search_query_model.py # Search request/response validation
-    ├── services/
-    │   └── search_services.py    # Search orchestration and result mapping
-    └── utils/
-        └── rate_limiter.py  # Shared request rate limiter
-```
+├── main.py # FastAPI application entry point
+│
+├── core/
+│ ├── **init**.py
+│ ├── settings.py # Application configuration and environment settings
+│ ├── logging.py # Logging configuration
+│ │
+│ ├── errors/
+│ │ ├── **init**.py
+│ │ ├── error_codes.py # Application error codes
+│ │ └── exceptions.py # Custom application exceptions
+│ │
+│ ├── llm/
+│ │ ├── **init**.py
+│ │ ├── llm_provider.py # LLM provider integration
+│ │ └── system_prompt.py # System prompts for the LLM
+│ │
+│ └── tavily/
+│ ├── **init**.py
+│ └── tavily_search_provider.py # Tavily search integration
+│
+├── routes/
+│ ├── **init**.py
+│ └── search.py # Search API endpoint
+│
+├── schema/
+│ ├── **init**.py
+│ └── search_model.py # Search request/response schemas
+│
+├── services/
+│ ├── **init**.py
+│ └── search_services.py # Search orchestration and business logic
+│
+└── utils/
+├── **init**.py
+└── search_utils.py # Shared search utility functions
 
 The `.venv/`, `.env`, and generated `app.log` are local files and should not be
 committed. There is currently no database or authentication flow in this
-backend.
+backend right now.
 
 ## Prerequisites
 
@@ -57,16 +80,19 @@ Tavily account. Keep real API keys and Sentry DSNs private; `.env` is ignored by
 Git. Do not overwrite an existing `.env` if it already contains your local
 settings.
 
-| Variable           | Required | Purpose                                                                                       |
-| ------------------ | -------- | --------------------------------------------------------------------------------------------- |
-| `ENVIRONMENT`      | Yes      | Runtime environment name, for example `development` or `production`.                          |
-| `APP_NAME`         | Yes      | Application name used by FastAPI and Sentry metadata.                                         |
-| `VERSION`          | Yes      | Application version used by FastAPI and Sentry metadata.                                      |
-| `LOG_LEVEL`        | Yes      | Python logging level, for example `INFO` or `DEBUG`.                                          |
-| `API_V1_STR`       | Yes      | API prefix used for the OpenAPI schema and search router (default `/api/v1`).                 |
-| `FRONTEND_ORIGINS` | Yes      | One allowed frontend origin for CORS, such as `http://localhost:5173`; do not include a path. |
-| `TRAVILY_API_KEY`  | Yes      | API key used by the Tavily search client.                                                     |
-| `SENTRY_URL`       | No       | Sentry DSN. Leave empty to disable sending events to Sentry during local development.         |
+| Variable                 | Required | Purpose                                                                                        |
+| ------------------------ | -------- | ---------------------------------------------------------------------------------------------- |
+| `APP_NAME`               | Yes      | Application name used by FastAPI and Sentry metadata.                                          |
+| `VERSION`                | Yes      | Application version used by FastAPI and Sentry metadata.                                       |
+| `APP_ENVIRONMENT`        | Yes      | Runtime environment name, for example `development` or `production`.                           |
+| `LOG_LEVEL`              | Yes      | Python logging level, for example `INFO` or `DEBUG`.                                           |
+| `API_V2_PATH`            | Yes      | API v2 prefix used by application routers, for example `/api/v2`.                              |
+| `FRONTEND_PREFIX_ORIGIN` | Yes      | Allowed frontend origin for CORS, such as `https://www.leely.fun`; do not include a URL path.  |
+| `PRODUCTION_SENTRY_URL`  | No       | Sentry DSN used for production error monitoring. Leave empty to disable Sentry reporting.      |
+| `TRAVILY_API_KEY`        | Yes      | API key used to authenticate requests to the Tavily search client.                             |
+| `GROQ_API_KEY`           | Yes      | API key used to authenticate requests to the Groq LLM API.                                     |
+| `MODEL_NAME`             | Yes      | Name of the LLM model used by the application, for example `openai/gpt-oss-20b`.               |
+| `LLM_TEMPERATURE`        | Yes      | Controls the randomness of LLM responses. Higher values generally produce more varied outputs. |
 
 The settings loader reads `backend/.env` regardless of the current working
 directory. Process environment variables can also provide settings and take
@@ -107,7 +133,7 @@ disabled when `ENVIRONMENT=production`.
 ### Health check
 
 ```http
-GET /api/v1/health
+GET /api/v2/health
 ```
 
 Example response:
@@ -117,44 +143,6 @@ Example response:
 ```
 
 The health check is limited to 10 requests per minute per client IP.
-
-### Search for resources
-
-```http
-POST /api/v1/agent/asks
-Content-Type: application/json
-```
-
-Request body:
-
-```json
-{ "user_query": "Database design articles" }
-```
-
-`user_query` must contain 1–100 characters. The endpoint calls Tavily and
-returns normalized search results:
-
-```json
-{
-  "found_resources": [
-    {
-      "title": "Example resource",
-      "url": "https://example.com/article",
-      "score": 0.9,
-      "content": "A short extract from the resource."
-    }
-  ]
-}
-```
-
-The search endpoint is limited to 20 requests per minute per client IP and
-requires a working `TRAVILY_API_KEY`.
-
-Quick local health check:
-
-```sh
-curl -i http://localhost:8000/api/v1/health
-```
 
 ## Run tests
 

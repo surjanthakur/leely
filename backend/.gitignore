@@ -2,3 +2,4 @@
 .env
 app.log
 .pytest_cache
+.DS_Store

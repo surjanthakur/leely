@@ -1,9 +1,42 @@
 [project]
-name = "backend"
+
+name = "leely-backend"
 version = "0.2.0"
-description = "Leely finds the best blogs or articles for users."
+
+description = "A custom search provider to find and read articles and blogs."
+
 readme = "README.md"
+license = "MIT"
+
 requires-python = ">=3.11"
+
+authors = [
+    { name = "Surjan Thakur", email = "tsurjan506.com" },
+]
+
+keywords = [
+    "AI",
+    "article-discovery",
+    "research-assistant",
+    "AI-agents",
+    "FastAPI",
+    "LLM",
+]
+
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Intended Audience :: Developers",
+]
+
+[project.urls]
+
+Homepage = "https://www.leely.fun"
+Repository = "https://github.com/surjanthakur/leely"
+Issues = "https://github.com/surjanthakur/leely/issues"
+Documentation = "https://github.com/surjanthakur/leely/blob/main/README.md"
+
+
 dependencies = [
     "fastapi[standard]>=0.141.1",
     "greenlet>=3.2.4",

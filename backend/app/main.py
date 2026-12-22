@@ -62,7 +62,11 @@ app.include_router(router=search_router)
 
 
 # health check route
-@app.get("/api/v1/health", status_code=status.HTTP_200_OK, tags=["health_check route"])
+@app.get(
+    f"{project_env_settings.API_V2_PATH}/health",
+    status_code=status.HTTP_200_OK,
+    tags=["health_check route"],
+)
 def health_checks_route():
     return {"status": "ok"}
 
