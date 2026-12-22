@@ -35,6 +35,7 @@ dependencies = [
     "groq>=1.7.0",
     "langchain>=1.7.1",
     "langchain-groq>=1.2.1",
+    "tavily-python>=0.8.5",
 ]
 
 [project.urls]
