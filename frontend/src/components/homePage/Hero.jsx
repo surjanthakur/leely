@@ -1,8 +1,8 @@
-import { useRef } from 'react';
-import { motion, useScroll, useMotionValue, useMotionValueEvent } from 'framer-motion';
+import { useRef } from "react";
+import { motion, useScroll, useMotionValue, useMotionValueEvent } from "framer-motion";
 
-import DashboardRedirectButton from '../DashboardRedirectButton';
-import { PeaceHandSticker, NazarSticker, CuriousGlobeSticker } from 'stick-it-up';
+import DashboardRedirectButton from "../DashboardRedirectButton";
+import { PeaceHandSticker, NazarSticker, CuriousGlobeSticker } from "stick-it-up";
 
 // Reusable animation variants
 const containerVariants = {
@@ -18,7 +18,7 @@ const itemVariants = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, ease: 'easeOut' },
+    transition: { duration: 0.6, ease: "easeOut" },
   },
 };
 
@@ -32,7 +32,7 @@ export default function HeroPage() {
   const targetRadius = useMotionValue(9999);
 
   // Detect scroll direction
-  useMotionValueEvent(scrollY, 'change', (latest) => {
+  useMotionValueEvent(scrollY, "change", (latest) => {
     const previous = scrollY.getPrevious();
 
     if (previous === undefined) return;
@@ -68,10 +68,10 @@ export default function HeroPage() {
           className="font-serif text-4xl font-normal leading-[1.1] tracking-tight text-gray-900 text-balance sm:text-6xl lg:text-[72px] lg:tracking-[-2px]"
         >
           <PeaceHandSticker size={80} peel />
-          Tell us what you want to learn.
+          Tell us what <span className="bg-yellow-200 px-2 py-2">you want to learn</span>
           <br />
           <span className="mt-2 inline px-3 py-1 [-webkit-box-decoration-break:clone] [box-decoration-break:clone]">
-            Leely finds the best bl
+            Leely the best bl
             <CuriousGlobeSticker size={55} />
             gs or articles for you.
             <NazarSticker size={80} peel />
@@ -82,9 +82,10 @@ export default function HeroPage() {
           variants={itemVariants}
           className="mx-auto mt-8 max-w-xl text-base leading-relaxed text-gray-600 sm:text-lg"
         >
-          Read the best articles and blogs out there.
-          <br className="hidden sm:block" /> Don't dig through the internet — we'll find them for
-          you.
+          Read the <span className="bg-yellow-200 px-2 py-2">best articles and blogs</span> out
+          there.
+          <br className="hidden sm:block" /> Don't dig through the internet —{" "}
+          <spa className="bg-yellow-200 px-2 py-2">Leely finds them for you</spa>
         </motion.p>
 
         {/* Buttons */}

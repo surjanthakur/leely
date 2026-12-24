@@ -1,6 +1,6 @@
-import { DashboardRedirectButton } from '../indexComponents.js';
-import { Reveal } from './homeShared.jsx';
-import { PipThinkingSticker } from 'stick-it-up';
+import { DashboardRedirectButton } from "../indexComponents.js";
+import { Reveal } from "./homeShared.jsx";
+import { PipThinkingSticker } from "stick-it-up";
 
 export default function FinalCTA() {
   return (
@@ -13,7 +13,7 @@ export default function FinalCTA() {
           Start reading.
         </h2>
         <p className="mt-6 max-w-lg font-mono text-sm leading-6 text-black/65">
-          Tell Leely what you want to learn and get a ranked, de-duplicated reading list in seconds.
+          Tell Leely what you want to learn and get a ranked reading list in seconds.
         </p>
         <div className="mt-9">
           <DashboardRedirectButton />
