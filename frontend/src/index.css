@@ -1,18 +1,18 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@400;500;700;800;900&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@400;500;700;800;900&display=swap");
 
-@import 'tailwindcss';
+@import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* Global font configuration */
 @theme {
-  --font-sans: 'Inter', sans-serif;
-  --font-heading: 'DM Sans', sans-serif;
-  --font-display: 'Cinzel', serif;
-  --font-poppins: 'Poppins', sans-serif;
-  --font-montserrat: 'Montserrat', sans-serif;
-  --font-roboto: 'Roboto', sans-serif;
-  --font-open-sans: 'Open Sans', sans-serif;
-  --font-lato: 'Lato', sans-serif;
+  --font-sans: "Inter", sans-serif;
+  --font-heading: "DM Sans", sans-serif;
+  --font-display: "Cinzel", serif;
+  --font-poppins: "Poppins", sans-serif;
+  --font-montserrat: "Montserrat", sans-serif;
+  --font-roboto: "Roboto", sans-serif;
+  --font-open-sans: "Open Sans", sans-serif;
+  --font-lato: "Lato", sans-serif;
 }
 
 /* Universal reset */
@@ -48,7 +48,6 @@ body {
   color: #111827;
 }
 
-/* React root */
 #root {
   min-height: 100vh;
 }
